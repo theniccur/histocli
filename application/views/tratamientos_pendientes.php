@@ -2,61 +2,20 @@
 <html>
 <head>
     
-    <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/media/css/jquery.dataTables.css" >
-    <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/css/dataTables.responsive.css" >             	
     <link rel="stylesheet" href="<?=base_url();?>js/bootstrap3-dialog-master/dist/css/bootstrap-dialog.min.css" >              
 
     <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/media/js/jquery.dataTables.js"></script>
-    <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/js/dataTables.responsive.min.js"></script>
     <script src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script>   
-        
+         
     <script>    
-        var urlBase = "<?php echo base_url(); ?>";    
-        var urlTratDet;
+        var urlBase = "<?php echo base_url(); ?>";          
         var idPacienteJs;
         var nombrePaciente;        
         $(document).ready(function() {
-            idPacienteJs =  <?php echo $idPaciente;?>; 
+            idPacienteJs =  <?php echo $paciente->idPaciente;?>; 
             //console.log(idPacienteJs);
-            nombrePaciente = "<?php echo $nombre.' '.$apellido;?>"; 
+            nombrePaciente = "<?php echo $paciente->nombre.' '.$paciente->apellido;?>"; 
             //console.log(nombrePaciente);
-            
-            
-            //-- TABLA TRATAMIENTOS PENDIENTES ----------------------------------------------------------------------------------------------------------------------------------------------------
-            var dt = $('#pendientes').DataTable({                
-                "sAjaxSource": urlBase + "tratamientos/load_pendientes/"+idPacienteJs, 
-                "sAjaxDataProp": "",
-                "info": false,
-                "ordering": false,
-                select: {
-                    style:    'os',
-                    selector: 'td:first-child'
-                },
-                language: {
-                    "sProcessing":     "Procesando...",
-                    "sZeroRecords":    "No se encontraron resultados",
-                    "sEmptyTable":     "No hay registros" ,
-                    "search": "_INPUT_",	
-                    "searchPlaceholder": "Buscar..."													
-                },
-                "responsive": false,
-                "scrollY": 150,     
-                "paging": false,
-                "columns": [
-                   {
-                       data:   null,
-                       render: function ( data, type, row ) {
-                           if ( type === 'display' ) {
-                               return '<input type="checkbox" name="activo" class="inputPendientes">';
-                           }
-                           return data;
-                       }
-                   },
-                 
-                   { "data": "profesional" },
-                   { "data": "turno" }
-                ]
-                });
                 //FIN TABLA TRATAMIENTOS PENDIENTES ------------------------  
                 //          
                  $('#eliminar').on('click', function(){  
@@ -167,30 +126,31 @@
             <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">   
                 <div class="panel panel-default" id="fichaTabla">
                     <div class="panel-heading">
-                        <h4>Tratamientos pendientes de <b><?php echo $nombre.' '.$apellido;?></b> </h4>
+                        <h4>Tratamientos pendientes de <b><?php echo $paciente->nombre.' '.$paciente->apellido;?></b> </h4>
                     </div>
                     <div class="panel-body">
-                        <!--En esta parte de la pantalla mostrar una tabla con los tratamientos pendientes. Los campos seran:
-                            <b>intervenci&oacute;n, sesi&oacute;n </b>y <b>turno</b>
-                            Cuando se presione un boton de <b>"agregar"</b> de paquete o intervencion se debera mostrar un popup emergente por unos segundos con fade aclarando lo que se agrega y la cantidad de
-                            sesiones que lleva agragadas. Los registros deben tener checkbox.
-                            Debajo de la tabla estaran los botones <b>"turno", "agregar historia clinica"</b>. Estos botones trabajaran con los registros seleccinados de esta tabla
-                            Si se oprime un boton y no hay nada seleccionado, mostrar msg de error.
-                            El boton turno direccionara a agenda llevando un array con las intervenciones seleccionadas. La agenda debera ir consumiendo la lista del array segun
-                            se vallan asignado el/los turnos. Una vez consumida toda la lista y habiendo oprimido el boton <b>confirmar turno</b> se regresara a esta pantalla denuevo
-                            y se refrescara la tabla.
-                            La tabla muestra solo los tratamientos pendientes, por lo cual si se ingresa al boton <b>"agregar historia clinica"</b> se eliminaran de la tabla los registros 
-                            previamente seleccionados                           
-                        -->
                         <div>
-                            <table id="pendientes" class="display" cellspacing="0" width="100%">
+                            <table class="table table-hover">
                                 <thead>
-                                    <tr>
-                                        <th></th>                                        
-                                        <th>Profesional</th>
-                                        <th>Turno</th>
-                                    </tr>
+                                  <tr>
+                                    <th></th>
+                                    <th>Profesional</th>
+                                    <th>Turno</th>
+                                    <th>Descripcion</th>
+                                  </tr>
                                 </thead>
+                                <tbody>
+                                   <?php
+                                   foreach ($pendientes as $value) {
+                                        echo "<tr>";
+                                        echo    "<td> boton </td>";
+                                        echo    "<td>".$value->profesional ."</td>"    ;
+                                        echo    "<td>".$value->turno."</td>";
+                                        echo    "<td>".$value->descripcion."</td>";
+                                        echo "</tr>";
+                                    } 
+                                   ?>
+                                </tbody>
                             </table>
                         </div>                        
                     </div>

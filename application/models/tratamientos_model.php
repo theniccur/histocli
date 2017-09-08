@@ -69,15 +69,13 @@ class Tratamientos_model extends CI_Model{
         $select = "a.id,
                   a.id_paciente,                  
                   a.id_profesional,
-                  c.id_intervencion,
-		  DATE_FORMAT(a.turno '%Y-%m-%dT%H:%i:%s') as turno,                   
-                  b.nombre intervencion,
-		  d.nombre profesional,
+                  a.turno as turno,                   
+                  d.nombre profesional,
                   a.descripcion";        
         $this->db->select($select,FALSE);
         $this->db->where('a.id_paciente = '.$idPaciente.' and a.id_histo Is Null and '.
-                         'a.id = c.id_trat_paciente and b.id = c.id_intervencion and a.id_profesional = d.id');
-        $this->db->from("trat_paciente as a, trat_paciente_inter c, intervencion as b, profesional as d");
+                         'a.id_profesional = d.id');
+        $this->db->from("trat_paciente as a, profesional as d");
         $this->db->order_by("a.turno");
         $query = $this->db->get();		
 	return $query->result(); 

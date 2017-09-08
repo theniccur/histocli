@@ -58,10 +58,17 @@ class Tratamientos extends CI_Controller {
 	  
     function tratamientos_paciente($idPaciente)
     {
-        $paciente = $this->Fichapacientes_model->get_paciente_data($idPaciente);  
+        $paciente = $this->Fichapacientes_model->get_paciente_data($idPaciente); 
+        $resultado = $this->Tratamientos_model->load_pendientes_paciente($idPaciente);  
+        $data["paciente"] = $paciente;
+        $data["pendientes"] = $resultado;
         
+        //echo '<pre>';
+       // print_r($amex);        
+       //var_dump(json_encode($data));
+        //exit;	
         $this->load->view('encabezado');
-        $this->load->view('tratamientos_pendientes',$paciente);        
+        $this->load->view('tratamientos_pendientes',$data);        
     } 
     
     function load_pendientes($idPaciente){
