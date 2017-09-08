@@ -1,0 +1,144 @@
+<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+
+class Tratamientos extends CI_Controller {
+    
+    function __construct() 
+    {
+		parent::__construct();		
+		$this->load->library('session');				
+		$this->load->helper('url');
+                $this->load->model('Tratamientos_model');
+                $this->load->model('Fichapacientes_model');
+                $this->load->model('Calendar_model');
+		
+		$user_logged = $this->session->userdata("usuario");
+		if (isset($user_logged) and $user_logged!='') {							
+		} else {
+			redirect("login");
+		}
+		
+    }
+ 
+    function index()
+    {
+		$this->load->view('encabezado');
+		$this->load->view('tratamientos_pendientes');
+               
+    }
+    
+    function load_tratamientos()
+    {      
+        $estado = $this->input->post('estado');  
+		$resultado = $this->Tratamientos_model->load_Tratamientos_cab();  
+		echo json_encode($resultado);
+
+       //echo '<pre>';
+       // print_r($amex);        
+       // var_dump(json_encode($resultado));
+       // exit;		
+     }
+    function load_tratamiento_det($cabecera)
+    {        
+		
+        $resultado = $this->Tratamientos_model->load_Tratamiento_det($cabecera);  
+		echo json_encode($resultado);	
+     }	 
+    
+    function load_tratamiento_det_precios()
+    {      
+        $id_det = $this->input->post('idDet');          
+        $resultado = $this->Tratamientos_model->load_tratamiento_det_precio($id_det);  
+	echo json_encode($resultado);
+
+       //echo '<pre>';
+       // print_r($amex);        
+       //var_dump(json_encode($resultado));
+       // exit;		
+     }     
+	  
+    function tratamientos_paciente($idPaciente)
+    {
+        $paciente = $this->Fichapacientes_model->get_paciente_data($idPaciente);  
+        
+        $this->load->view('encabezado');
+        $this->load->view('tratamientos_pendientes',$paciente);        
+    } 
+    
+    function load_pendientes($idPaciente){
+        $resultado = $this->Tratamientos_model->load_pendientes_paciente($idPaciente);  
+        echo json_encode($resultado);        
+    }
+    function load_profesionales(){
+        $resultado = $this->Tratamientos_model->load_profesionales();  
+        echo json_encode($resultado);        
+    }
+    function load_pendientes_turnos($idPaciente){
+        $resultado = $this->Tratamientos_model->load_pendientes_paciente_turnos($idPaciente);  
+        echo json_encode($resultado);        
+    }    
+    function asignarCI(){
+        $data["idPaciente"] = $this->input->post('id');  
+        $data["nombre"] = $this->input->post('nombre');         
+        $rand = rand(1,1000000);
+        $data["clave"] = $rand;
+        $dataSession[$rand] = $data;
+        $this->session->set_userdata($dataSession);
+        echo json_encode(array("clave_random"=>$rand));
+    }
+//    function asignarCITurno(){
+//        $data["idPaciente"] = $this->input->post('idPaciente');        
+//        $rand = rand(1,1000000);
+//        $data["clave"] = $rand;
+//        $dataSession[$rand] = $data;
+//        $this->session->set_userdata($dataSession);
+//        echo json_encode(array("clave_random"=>$rand));
+//    }    
+    function dar_turno($idPaciente){
+        
+        $data["idPaciente"] = $idPaciente;
+	        
+        $profs = $this->Calendar_model->get_Prof();  
+	$data["profesionales"] = json_encode($profs);
+                
+        $this->load->view('encabezado');
+        $this->load->view('calendar',$data); 
+        
+    }    
+    function asignar($clave){
+        $data =  $this->session->userdata($clave);        
+        //$this->session->unset_userdata($clave);
+        
+        $this->load->view('encabezado');
+        $this->load->view('asignar_tratamientos',$data); 
+        
+    }
+    
+    function agregar_tratamientos()
+    {
+        $clave = $this->input->post('clave');       
+        $data["profesional"] = $this->input->post('profesional');
+        $data["intervenciones"] = $this->input->post('intervenciones');
+        $data["descripcion"] = $this->input->post('descripcion');
+        $data["turno"] = $this->input->post('turno');
+        $data["paciente"] = $this->session->userdata($clave);
+        
+        $this->session->unset_userdata($clave);
+ 
+       // 
+//       $paciente = $data["paciente"];
+       // $resultado = $this->Tratamientos_model->agregar_tratamiento_paciente($paciente['idPaciente']);
+        $resultado = $this->Tratamientos_model->agregar_tratamiento_paciente($data);        
+        return json_encode($resultado);
+  //            echo '<pre>';
+//       // print_r($amex);        
+//      var_dump(json_encode($data));
+//        exit;	
+    }      
+    function eliminar_tratamientos_paciente($idPaciente){
+        $data["tratamientos"] = $this->input->post('data'); 
+        $resultado = $this->Tratamientos_model->eliminar_tratamientos_paciente($data,$idPaciente); 
+
+        return json_encode($resultado);
+    }         
+}
+?>
