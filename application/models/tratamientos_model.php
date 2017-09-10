@@ -69,16 +69,28 @@ class Tratamientos_model extends CI_Model{
         $select = "a.id,
                   a.id_paciente,                  
                   a.id_profesional,
-                  a.turno as turno,                   
+                  a.turno as turno,                        
                   d.nombre profesional,
-                  a.descripcion";        
+                  a.descripcion,
+                  null as intervenciones";        
         $this->db->select($select,FALSE);
         $this->db->where('a.id_paciente = '.$idPaciente.' and a.id_histo Is Null and '.
                          'a.id_profesional = d.id');
         $this->db->from("trat_paciente as a, profesional as d");
         $this->db->order_by("a.turno");
-        $query = $this->db->get();		
-	return $query->result(); 
+        $query = $this->db->get();
+        $intervenciones = $query->result();         
+        if($intervenciones){
+            foreach ($intervenciones as $row) {
+                $this->db->select("a.id, b.nombre intervencion",FALSE);
+                $this->db->where("a.id_trat_paciente = ".$row->id." and"
+                        . "       b.id = a.id_intervencion");
+                $this->db->from("trat_paciente_inter as a, intervencion as b");
+                $query = $this->db->get();
+                $row->intervenciones = $query->result();                
+            }
+        }
+	return $intervenciones; 
     }
     public function load_pendientes_paciente_turnos($idPaciente){
         $select = "a.id,
@@ -174,7 +186,9 @@ class Tratamientos_model extends CI_Model{
         $IdsIntervenciones =  $data["intervenciones"];  
         $idProfesional =  $data["profesional"];  
         $descripcion =  $data["descripcion"];  
-        $turno =  $data["turno"]; 
+       // STR_TO_DATE('20/09/2017 8:09:00 PM', '%e/%c/%Y %r')
+        //$turno =  "STR_TO_DATE('''".$data["turno"]."''','''%e/%c/%Y %r''')"; 
+        $turno = "STR_TO_DATE('''20/09/2017 8:09:00 PM''', '''%e/%c/%Y %r''')";
         $insertar_trat_paciente = array('id_paciente' =>$idPaciente,
                                         'descripcion' => $descripcion,
                                         'id_profesional' =>$idProfesional,

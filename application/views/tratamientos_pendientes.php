@@ -137,6 +137,7 @@
                                     <th>Profesional</th>
                                     <th>Turno</th>
                                     <th>Descripcion</th>
+                                    <th>Intervenciones</th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -147,6 +148,12 @@
                                         echo    "<td>".$value->profesional ."</td>"    ;
                                         echo    "<td>".$value->turno."</td>";
                                         echo    "<td>".$value->descripcion."</td>";
+                                        echo    "<td>";
+                                            foreach($value->intervenciones as $inter){
+                                                echo "<span class='badge badge-pill badge-info'>".$inter->intervencion."</span>";                                                
+                                                echo "&nbsp;";
+                                            }                                            
+                                        echo    "</td>";
                                         echo "</tr>";
                                     } 
                                    ?>

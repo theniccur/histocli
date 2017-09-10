@@ -130,16 +130,14 @@ class Tratamientos extends CI_Controller {
         $data["paciente"] = $this->session->userdata($clave);
         
         $this->session->unset_userdata($clave);
- 
-       // 
-//       $paciente = $data["paciente"];
-       // $resultado = $this->Tratamientos_model->agregar_tratamiento_paciente($paciente['idPaciente']);
+       //       echo '<pre>';
+       // print_r(json_encode($data));       
+      //var_dump(json_encode($data));
+        //exit;	
+        
         $resultado = $this->Tratamientos_model->agregar_tratamiento_paciente($data);        
         return json_encode($resultado);
-  //            echo '<pre>';
-//       // print_r($amex);        
-//      var_dump(json_encode($data));
-//        exit;	
+
     }      
     function eliminar_tratamientos_paciente($idPaciente){
         $data["tratamientos"] = $this->input->post('data'); 

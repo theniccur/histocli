@@ -68,7 +68,7 @@
                 });
                 
                 $('#turno').datetimepicker({
-                    format: 'DD/MM/YYYY hh:mm A'
+                    format: 'DD/MM/YYYY HH:mm A'
                 });
                  
                 $('#aceptar').on('click', function () {
@@ -76,6 +76,7 @@
                      var inter = $("#intervencion").val();
                      var turno = $("#turno").find("input").val();
                      var descripcion = $("#descripcion").val();
+                     alert(turno);
 
                      var url = urlBase + "tratamientos/agregar_tratamientos";
                      var parametros = {"clave": clave,"profesional":prof,"turno":turno,"intervenciones":inter,"descripcion":descripcion};
