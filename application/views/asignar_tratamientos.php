@@ -68,7 +68,7 @@
                 });
                 
                 $('#turno').datetimepicker({
-                    format: 'DD/MM/YYYY HH:mm A'
+                    format: 'DD/MM/YYYY hh:mm A'
                 });
                  
                 $('#aceptar').on('click', function () {
@@ -76,26 +76,32 @@
                      var inter = $("#intervencion").val();
                      var turno = $("#turno").find("input").val();
                      var descripcion = $("#descripcion").val();
-                     alert(turno);
-
                      var url = urlBase + "tratamientos/agregar_tratamientos";
-                     var parametros = {"clave": clave,"profesional":prof,"turno":turno,"intervenciones":inter,"descripcion":descripcion};
-                     $.ajax({                         
-                         type: "POST",
-                          url: url,
-                          data: parametros,                          
-                          dataType: "json",
-                          async: false,
-                          error: function(err){
-                              if(err.status == 200){
-                                  console.log('no hay error1');
-                                  window.location.href = urlBase +'tratamientos/tratamientos_paciente/'+idPacienteJs;
-                              }else console.log('hay error2');
-                          },                          
-                          success: function(data){                              
-                                window.location.href = urlBase +'tratamientos/tratamientos_paciente/'+data.idPaciente;
-                               }                          
-                      });       
+                     if(!turno || !prof ||(!descripcion&&!inter)){
+                          BootstrapDialog.show({
+                            type:BootstrapDialog.TYPE_WARNING,
+                            title: 'Atenci&oacute;n!',
+                            message:'Debe completar los datos.'
+                        });
+                    }else{
+                            var parametros = {"clave": clave,"profesional":prof,"turno":turno,"intervenciones":inter,"descripcion":descripcion};
+                            $.ajax({                         
+                                type: "POST",
+                                 url: url,
+                                 data: parametros,                          
+                                 dataType: "json",
+                                 async: false,
+                                 error: function(err){
+                                     if(err.status == 200){
+                                         console.log('no hay error1');
+                                         window.location.href = urlBase +'tratamientos/tratamientos_paciente/'+idPacienteJs;
+                                     }else console.log('hay error2');
+                                 },                          
+                                 success: function(data){                              
+                                       window.location.href = urlBase +'tratamientos/tratamientos_paciente/'+data.idPaciente;
+                                      }                          
+                             }); 
+                         }
                 }); 
             });
         </script>	

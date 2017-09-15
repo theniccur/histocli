@@ -1,7 +1,7 @@
 <?php
 
 class Tratamientos_model extends CI_Model{
-   
+   //ACTIVE RECORD
 	
      function __construct() 
     {
@@ -69,9 +69,11 @@ class Tratamientos_model extends CI_Model{
         $select = "a.id,
                   a.id_paciente,                  
                   a.id_profesional,
-                  a.turno as turno,                        
+                  concat(date_format(a.turno,'%d/%m/%Y - %H:%i'),'Hs') as turno, 
+                  a.turno as turno_original,
                   d.nombre profesional,
                   a.descripcion,
+                  if((DATE_ADD(NOW(), INTERVAL 1 HOUR) >=  turno),'warning','ok') estado,
                   null as intervenciones";        
         $this->db->select($select,FALSE);
         $this->db->where('a.id_paciente = '.$idPaciente.' and a.id_histo Is Null and '.
@@ -185,10 +187,9 @@ class Tratamientos_model extends CI_Model{
         $idPaciente = $paciente['idPaciente'];
         $IdsIntervenciones =  $data["intervenciones"];  
         $idProfesional =  $data["profesional"];  
-        $descripcion =  $data["descripcion"];  
-       // STR_TO_DATE('20/09/2017 8:09:00 PM', '%e/%c/%Y %r')
-        //$turno =  "STR_TO_DATE('''".$data["turno"]."''','''%e/%c/%Y %r''')"; 
-        $turno = "STR_TO_DATE('''20/09/2017 8:09:00 PM''', '''%e/%c/%Y %r''')";
+        $descripcion =  $data["descripcion"];        
+        $turno =  $data["turno"];
+        
         $insertar_trat_paciente = array('id_paciente' =>$idPaciente,
                                         'descripcion' => $descripcion,
                                         'id_profesional' =>$idProfesional,

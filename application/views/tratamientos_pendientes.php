@@ -143,11 +143,16 @@
                                 <tbody>
                                    <?php
                                    foreach ($pendientes as $value) {
+                                       if($value->estado == "warning"){
+                                        echo "<tr class='danger'>";   
+                                       }else{ 
                                         echo "<tr>";
+                                       }
                                         echo    "<td> boton </td>";
                                         echo    "<td>".$value->profesional ."</td>"    ;
                                         echo    "<td>".$value->turno."</td>";
                                         echo    "<td>".$value->descripcion."</td>";
+                                        echo    "<td class='idTrat' style='display:none;'>".$value->id."</td>";
                                         echo    "<td>";
                                             foreach($value->intervenciones as $inter){
                                                 echo "<span class='badge badge-pill badge-info'>".$inter->intervencion."</span>";                                                

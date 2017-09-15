@@ -123,18 +123,25 @@ class Tratamientos extends CI_Controller {
     function agregar_tratamientos()
     {
         $clave = $this->input->post('clave');       
+        $turno = $this->input->post('turno');
+        $turnoArray = explode(" ",$turno);
+        $fechaArray = explode("/",$turnoArray[0]);
+        $fecha = $fechaArray[2]."-".$fechaArray[1]."-".$fechaArray[0];
+        $horaArray = explode(":",$turnoArray[1]);
+        $hora = $horaArray[0];
+        $hora = ($turnoArray[2] == 'PM' ?$hora+12:$hora);
+        $min = $horaArray[1];
+        $seg = $horaArray[2];
+        $fecha = $fecha." ".$hora.":".$min.":".$seg;
+        
         $data["profesional"] = $this->input->post('profesional');
         $data["intervenciones"] = $this->input->post('intervenciones');
         $data["descripcion"] = $this->input->post('descripcion');
-        $data["turno"] = $this->input->post('turno');
+        $data["turno"] = $fecha;
         $data["paciente"] = $this->session->userdata($clave);
         
         $this->session->unset_userdata($clave);
-       //       echo '<pre>';
-       // print_r(json_encode($data));       
-      //var_dump(json_encode($data));
-        //exit;	
-        
+     
         $resultado = $this->Tratamientos_model->agregar_tratamiento_paciente($data);        
         return json_encode($resultado);
 
