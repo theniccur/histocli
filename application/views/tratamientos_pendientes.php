@@ -102,13 +102,7 @@
                                },
                           dataType: "json"
                       });
-                  });  
-                  
-            $('#pendientes').on( 'change', 'input.inputPendientes', function () {
-                    if(this.checked){
-                        $(this).parent().parent().addClass('selected');
-                    }else $(this).parent().parent().removeClass('selected');
-                } ); 
+                  }); 
         });
     </script>	
 </head>
@@ -122,15 +116,15 @@
 <body>
     <div id="wrapper">
         <div id="page-wrapper">
-            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12"></div>
-            <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">   
+            <div class="col-lg-1 col-md-1 col-sm-1 col-xs-12"></div>
+            <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">   
                 <div class="panel panel-default" id="fichaTabla">
                     <div class="panel-heading">
                         <h4>Tratamientos pendientes de <b><?php echo $paciente->nombre.' '.$paciente->apellido;?></b> </h4>
                     </div>
                     <div class="panel-body">
                         <div>
-                            <table class="table table-hover">
+                            <table class="table table-hover" id="pendientes">
                                 <thead>
                                   <tr>
                                     <th></th>
@@ -148,7 +142,11 @@
                                        }else{ 
                                         echo "<tr>";
                                        }
-                                        echo    "<td> boton </td>";
+                                        echo    "<td> "
+                                       . "               <button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button>"
+                                       . "               <button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>"
+                                       . "               <button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button>"
+                                       . "       </td>";
                                         echo    "<td>".$value->profesional ."</td>"    ;
                                         echo    "<td>".$value->turno."</td>";
                                         echo    "<td>".$value->descripcion."</td>";
@@ -171,18 +169,21 @@
                             <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12">
                                 <button id="nuevo_tratamiento" type="button" class="btn btn-primary" >Agregar</button>
                             </div>
-                            <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>
-                            <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12">
-                                <button id="eliminar" type="button" class="btn btn-primary">Eliminar</button>
-                                <button id="hc" type="button" class="btn btn-primary">HC</button>
-                            </div>
+                            <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>              
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12"></div>  
+            <div class="col-lg-1 col-md-1 col-sm-1 col-xs-12"></div>  
         </div>
     </div>
 </body>
+<script>
+  $('#pendientes tbody').on( 'click', 'button.eliminar', function (e) { 
+      
+    alert('id '+$(this).closest('tr').children('td.idTrat').text());    
+        alert(rowData['id']);   
+     }); 
+</script>
 </html>	
       
