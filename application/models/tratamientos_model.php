@@ -74,7 +74,7 @@ class Tratamientos_model extends CI_Model{
                   d.nombre profesional,
                   a.descripcion,
                   if((DATE_ADD(NOW(), INTERVAL 1 HOUR) >=  turno),'warning','ok') estado,
-                  null as intervenciones";        
+                  null as intervenciones";    
         $this->db->select($select,FALSE);
         $this->db->where('a.id_paciente = '.$idPaciente.' and a.id_histo Is Null and '.
                          'a.id_profesional = d.id');
@@ -84,15 +84,17 @@ class Tratamientos_model extends CI_Model{
         $intervenciones = $query->result();         
         if($intervenciones){
             foreach ($intervenciones as $row) {
-                $this->db->select("a.id, b.nombre intervencion",FALSE);
+                $this->db->select("a.id, b.id id_intervencion, b.nombre intervencion",FALSE);
                 $this->db->where("a.id_trat_paciente = ".$row->id." and"
                         . "       b.id = a.id_intervencion");
                 $this->db->from("trat_paciente_inter as a, intervencion as b");
                 $query = $this->db->get();
-                $row->intervenciones = $query->result();                
-            }
+                $row->intervenciones = $query->result();   
+            }           
         }
+     
 	return $intervenciones; 
+    
     }
     public function load_pendientes_paciente_turnos($idPaciente){
         $select = "a.id,
@@ -213,16 +215,11 @@ class Tratamientos_model extends CI_Model{
                 
         }
         
- public function eliminar_tratamientos_paciente($data, $idPaciente){
-        $tratamientos = $data["tratamientos"]; 
-        $this->db->where_in('id',$tratamientos);
+ public function eliminar_tratamientos_paciente($idTrat){
+        $this->db->where('id_trat_paciente',$idTrat);
+        $this->db->delete('trat_paciente_inter');
+        $this->db->where('id',$idTrat);
         $this->db->delete('trat_paciente');
-        
-        $this->db->where("id_paciente = ".$idPaciente." and "
-                        . "Not exists (Select id_turno "
-                                     . "from trat_paciente "
-                                    . "Where id_paciente = ".$idPaciente." and id_turno = turno.id)");
-        $this->db->delete("turno");
 
         if ($this->db->_error_message()) {
          return array('valido'=>false);

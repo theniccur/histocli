@@ -85,21 +85,28 @@ class Tratamientos extends CI_Controller {
     }    
     function asignarCI(){
         $data["idPaciente"] = $this->input->post('id');  
-        $data["nombre"] = $this->input->post('nombre');         
+        $data["nombre"] = $this->input->post('nombre');     
+        $data["idTrat"] = null;
         $rand = rand(1,1000000);
         $data["clave"] = $rand;
         $dataSession[$rand] = $data;
         $this->session->set_userdata($dataSession);
         echo json_encode(array("clave_random"=>$rand));
-    }
-//    function asignarCITurno(){
-//        $data["idPaciente"] = $this->input->post('idPaciente');        
-//        $rand = rand(1,1000000);
-//        $data["clave"] = $rand;
-//        $dataSession[$rand] = $data;
-//        $this->session->set_userdata($dataSession);
-//        echo json_encode(array("clave_random"=>$rand));
-//    }    
+    }   
+     function asignarCITrat($idTrat){
+        $data["idPaciente"] = $this->input->post('id');  
+        $data["nombre"] = $this->input->post('nombre');     
+        $data["idTrat"] = $idTrat;
+        $data["turno"] = $this->input->post('turno');  
+        $data["inter"] = $this->input->post('inter');  
+        $data["descrip"] = $this->input->post('descrip');  
+        $data["prof"] = $this->input->post('prof');  
+        $rand = rand(1,1000000);
+        $data["clave"] = $rand;
+        $dataSession[$rand] = $data;
+        $this->session->set_userdata($dataSession);
+        echo json_encode(array("clave_random"=>$rand));
+    } 
     function dar_turno($idPaciente){
         
         $data["idPaciente"] = $idPaciente;
@@ -146,9 +153,9 @@ class Tratamientos extends CI_Controller {
         return json_encode($resultado);
 
     }      
-    function eliminar_tratamientos_paciente($idPaciente){
-        $data["tratamientos"] = $this->input->post('data'); 
-        $resultado = $this->Tratamientos_model->eliminar_tratamientos_paciente($data,$idPaciente); 
+    function eliminar_tratamientos_paciente($idTrat){
+        
+        $resultado = $this->Tratamientos_model->eliminar_tratamientos_paciente($idTrat); 
 
         return json_encode($resultado);
     }         

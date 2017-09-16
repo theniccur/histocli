@@ -16,81 +16,6 @@
             //console.log(idPacienteJs);
             nombrePaciente = "<?php echo $paciente->nombre.' '.$paciente->apellido;?>"; 
             //console.log(nombrePaciente);
-                //FIN TABLA TRATAMIENTOS PENDIENTES ------------------------  
-                //          
-                 $('#eliminar').on('click', function(){  
-                    var vpendientes = new Array();
-                    var tabla = $('#pendientes').DataTable();   
-                    var i=0;
-                    tabla.rows('.selected').every( function ( rowIdx, tableLoop, rowLoop ) {
-                        i = i + 1;
-                        var data = this.data();
-                           vpendientes.push(data.id);                                                
-                    });
-                    var vmensaje;
-                    if(i>1){
-                        vmensaje = "Confirma eliminar los tratamientos seleccionados?";
-                    }else if(i==1){
-                        vmensaje = "Confirma eliminar el tratamiento seleccionado?";
-                    }else{
-                        BootstrapDialog.show({
-                            type:BootstrapDialog.TYPE_INFO,
-                            title: 'Atenci&oacute;n!',
-                            message:'No ha seleccionado ning&uacute;n tratamiento para eliminar.'
-                        });
-                    }
-                    if(vmensaje){                        
-                        BootstrapDialog.show({
-                                type: BootstrapDialog.TYPE_WARNING,
-                                title: 'Atenci&oacute;n!!',
-                                message: vmensaje,
-                                draggable: true,								
-                                buttons: [{
-                                            label: 'Si',
-                                            action: function(dialogRef){   
-                                                    var url = urlBase + "tratamientos/eliminar_tratamientos_paciente/"+idPacienteJs; 
-                                                    var parametros = {"data":vpendientes};
-                                                    $.ajax({
-                                                            type: "POST",
-                                                            dataType: "json",
-                                                            url: url,
-                                                            data: parametros,
-                                                            error: function(err){
-                                                                      if(err.status == 200){
-                                                                          console.log('no hay error');
-                                                                          tabla.ajax.reload(null);
-                                                                      }else console.log('hay error');
-                                                                  },                          
-                                                            success:  function (data) {
-                                                                if(!data.valido){
-                                                                  BootstrapDialog.show({
-                                                                            type: BootstrapDialog.TYPE_DANGER,
-                                                                            title: 'Error!!',
-                                                                            message: 'No se pudo eliminar el tratamiento',
-                                                                            draggable: true,								
-                                                                            buttons: [{
-                                                                                        label: 'Ok',
-                                                                                        action: function(dialogRef){dialogRef.close();}
-                                                                                      }]
-                                                                    });  
-                                                                }else{
-                                                                    tabla.ajax.reload(null);
-                                                                }                                                            
-                                                            }
-                                                    });
-                                                    dialogRef.close();
-                                                }
-                                          },
-                                          {
-                                            label: 'No',
-                                            action: function(dialogRef){dialogRef.close();}
-                                          }
-                                      ]
-                        });
-                    };
-                });
-                
-
                 $('#nuevo_tratamiento').on('click', function(){  
                    var arrayPaciente = {"id":idPacienteJs,"nombre":nombrePaciente}; 
                    var url = urlBase + "tratamientos/asignarCI";
@@ -149,14 +74,23 @@
                                        . "       </td>";
                                         echo    "<td>".$value->profesional ."</td>"    ;
                                         echo    "<td>".$value->turno."</td>";
-                                        echo    "<td>".$value->descripcion."</td>";
-                                        echo    "<td class='idTrat' style='display:none;'>".$value->id."</td>";
+                                        echo    "<td>".$value->descripcion."</td>";                                         
+                                        $ids="";
                                         echo    "<td>";
                                             foreach($value->intervenciones as $inter){
+                                                if(strlen($ids) > 0){
+                                                    $ids = $ids.",";
+                                                }
+                                                $ids = $ids.$inter->id_intervencion;
                                                 echo "<span class='badge badge-pill badge-info'>".$inter->intervencion."</span>";                                                
                                                 echo "&nbsp;";
                                             }                                            
                                         echo    "</td>";
+                                        echo    "<td class='idTrat' style='display:none;'>".$value->id."</td>";
+                                        echo    "<td class='idProf' style='display:none;'>".$value->id_profesional."</td>";
+                                        echo    "<td class='turno' style='display:none;'>".$value->turno."</td>";
+                                        echo    "<td class='descrip' style='display:none;'>".$value->descripcion."</td>";
+                                        echo    "<td class='inter' style='display:none;'>".$ids."</td>";
                                         echo "</tr>";
                                     } 
                                    ?>
@@ -180,10 +114,72 @@
 </body>
 <script>
   $('#pendientes tbody').on( 'click', 'button.eliminar', function (e) { 
-      
-    alert('id '+$(this).closest('tr').children('td.idTrat').text());    
-        alert(rowData['id']);   
+     var idTrat = $(this).closest('tr').children('td.idTrat').text();
+                    BootstrapDialog.show({
+                                type: BootstrapDialog.TYPE_WARNING,
+                                title: 'Atenci&oacute;n!!',
+                                message: "Confirma eliminar el tratamiento seleccionado?",
+                                draggable: true,								
+                                buttons: [{
+                                            label: 'Si',
+                                            action: function(dialogRef){   
+                                                    var url = urlBase + "tratamientos/eliminar_tratamientos_paciente/"+idTrat;                                                     
+                                                    $.ajax({
+                                                            type: "DELETE",
+                                                            dataType: "json",
+                                                            url: url,
+                                                            error: function(err){
+                                                                      if(err.status == 200){
+                                                                          console.log('no hay error'); 
+                                                                          location.reload();
+                                                                      }else console.log('hay error');
+                                                                  },                          
+                                                            success:  function (data) {
+                                                                if(!data.valido){
+                                                                  BootstrapDialog.show({
+                                                                            type: BootstrapDialog.TYPE_DANGER,
+                                                                            title: 'Error!!',
+                                                                            message: 'No se pudo eliminar el tratamiento',
+                                                                            draggable: true,								
+                                                                            buttons: [{
+                                                                                        label: 'Ok',
+                                                                                        action: function(dialogRef){dialogRef.close();}
+                                                                                      }]
+                                                                    });  
+                                                                }else{                                                                   
+                                                                   location.reload();
+                                                                }                                                            
+                                                            }
+                                                    });
+                                                    dialogRef.close();
+                                                }
+                                          },
+                                          {
+                                            label: 'No',
+                                            action: function(dialogRef){dialogRef.close();}
+                                          }
+                                      ]
+                        });
+     
      }); 
+    $('#pendientes tbody').on( 'click', 'button.editar', function (e) { 
+         var idTrat = $(this).closest('tr').children('td.idTrat').text();
+         var prof = $(this).closest('tr').children('td.idProf').text();
+         var descrip = $(this).closest('tr').children('td.descrip').text();
+         var inter = $(this).closest('tr').children('td.inter').text();
+         var turno = $(this).closest('tr').children('td.turno').text(); 
+         var url = urlBase + "tratamientos/asignarCITrat/"+idTrat;
+         
+         var trat = {"prof":prof,"descrip":descrip,"turno":turno,"inter":inter}; 
+                  $.ajax({type: "POST",
+                          url: url,
+                          data: trat,
+                          success: function(data){
+                                window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>"+data.clave_random;
+                               },
+                          dataType: "json"
+                      });
+    });
 </script>
 </html>	
       

@@ -16,11 +16,17 @@
             var profesionales;
             var intervenciones;
             var source;
+            var idTrat;
             
             $(document).ready(function () {
                 idPacienteJs = <?php echo $idPaciente; ?>;
                 //console.log(idPacienteJs);
                 nombrePaciente = "<?php echo $nombre; ?>";
+                idTrat = <?php echo $idTrat; ?>;
+                if(idTrat){
+                    alert("Entra por EDITAR");
+                }else alert("Entra por AGREGAR");
+                    
                 //console.log(nombrePaciente);
                 clave = "<?php echo $clave; ?>";
             
