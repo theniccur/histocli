@@ -16,16 +16,24 @@
             var profesionales;
             var intervenciones;
             var source;
-            var idTrat;
-            
+            var trat;
+            var prof;
+            var inter;
+            var descrip;
             $(document).ready(function () {
+                trat = "<?php echo $idTrat; ?>";
                 idPacienteJs = <?php echo $idPaciente; ?>;
-                //console.log(idPacienteJs);
                 nombrePaciente = "<?php echo $nombre; ?>";
-                idTrat = <?php echo $idTrat; ?>;
-                if(idTrat){
-                    alert("Entra por EDITAR");
-                }else alert("Entra por AGREGAR");
+                prof = "<?php $prof; ?>";
+                inter = "<?php $inter; ?>";
+                descrip = "<?php $descrip; ?>";
+                turno = "<?php $turno; ?>";
+                if(trat){                    
+                    $("#profesional").val(prof);
+                    $("#intervencion").val(inter);
+                    $("#descripcion").val(descrip);
+                    $("#turno").val(turno);
+                }
                     
                 //console.log(nombrePaciente);
                 clave = "<?php echo $clave; ?>";

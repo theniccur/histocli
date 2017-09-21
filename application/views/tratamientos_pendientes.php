@@ -168,9 +168,10 @@
          var descrip = $(this).closest('tr').children('td.descrip').text();
          var inter = $(this).closest('tr').children('td.inter').text();
          var turno = $(this).closest('tr').children('td.turno').text(); 
-         var url = urlBase + "tratamientos/asignarCITrat/"+idTrat;
-         
-         var trat = {"prof":prof,"descrip":descrip,"turno":turno,"inter":inter}; 
+         var idPacienteId =  <?php echo $paciente->idPaciente;?>; 
+         var nombrePaciente = "<?php echo $paciente->nombre.' '.$paciente->apellido;?>"; 
+         var url = urlBase + "tratamientos/asignarCITrat";
+         var trat = {"id":idPacienteId,"nombre":nombrePaciente,"prof":prof,"descrip":descrip,"turno":turno,"inter":inter,"idTrat":idTrat}; 
                   $.ajax({type: "POST",
                           url: url,
                           data: trat,

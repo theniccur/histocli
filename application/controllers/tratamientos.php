@@ -93,18 +93,23 @@ class Tratamientos extends CI_Controller {
         $this->session->set_userdata($dataSession);
         echo json_encode(array("clave_random"=>$rand));
     }   
-     function asignarCITrat($idTrat){
+     function asignarCITrat(){
+         
         $data["idPaciente"] = $this->input->post('id');  
         $data["nombre"] = $this->input->post('nombre');     
-        $data["idTrat"] = $idTrat;
+        $trat = $this->input->post('idTrat'); 
+        $data["idTrat"] = strval($trat);
         $data["turno"] = $this->input->post('turno');  
         $data["inter"] = $this->input->post('inter');  
         $data["descrip"] = $this->input->post('descrip');  
         $data["prof"] = $this->input->post('prof');  
         $rand = rand(1,1000000);
         $data["clave"] = $rand;
+         
         $dataSession[$rand] = $data;
         $this->session->set_userdata($dataSession);
+
+
         echo json_encode(array("clave_random"=>$rand));
     } 
     function dar_turno($idPaciente){
