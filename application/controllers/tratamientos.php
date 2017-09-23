@@ -87,6 +87,10 @@ class Tratamientos extends CI_Controller {
         $data["idPaciente"] = $this->input->post('id');  
         $data["nombre"] = $this->input->post('nombre');     
         $data["idTrat"] = null;
+        $data["turno"] = null;
+        $data["inter"] = null;
+        $data["descrip"] = null;
+        $data["prof"] = null;
         $rand = rand(1,1000000);
         $data["clave"] = $rand;
         $dataSession[$rand] = $data;
@@ -97,8 +101,7 @@ class Tratamientos extends CI_Controller {
          
         $data["idPaciente"] = $this->input->post('id');  
         $data["nombre"] = $this->input->post('nombre');     
-        $trat = $this->input->post('idTrat'); 
-        $data["idTrat"] = strval($trat);
+        $data["idTrat"] = $this->input->post('idTrat'); 
         $data["turno"] = $this->input->post('turno');  
         $data["inter"] = $this->input->post('inter');  
         $data["descrip"] = $this->input->post('descrip');  
@@ -125,8 +128,12 @@ class Tratamientos extends CI_Controller {
     }    
     function asignar($clave){
         $data =  $this->session->userdata($clave);        
-        //$this->session->unset_userdata($clave);
-        
+       // $this->session->unset_userdata($clave);
+//        
+//          echo "<pre>";
+//        //print_r($amex);        
+//       var_dump(json_encode($data));
+//        exit;	
         $this->load->view('encabezado');
         $this->load->view('asignar_tratamientos',$data); 
         

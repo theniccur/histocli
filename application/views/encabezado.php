@@ -10,7 +10,7 @@
                                 
 		<link href="<?=base_url();?>css/encabezado.css" rel="stylesheet" type="text/css">
 
-		<link rel="stylesheet" href="<?=base_url();?>css/bootstrap.css" >
+		<link rel="stylesheet" href="<?=base_url();?>css/bootstrap.min.css" >
 		<link rel="stylesheet" href="<?=base_url();?>js/bootstrap3-dialog-master/dist/css/bootstrap-dialog.min.css" >
 			
 	        <link rel="stylesheet" href="<?=base_url();?>js/jqwidgets/styles/jqx.base.css" type="text/css" />
@@ -25,10 +25,10 @@
 		<script type="text/javascript" src="<?=base_url();?>js/jquery-1.10.2.min.js"></script> 
 
 		<!-- Bootstrap Core JavaScript -->
-		<script src="<?=base_url();?>js/bootstrap.min.js"></script> 
-		<script src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script> 
-		<script src="<?=base_url();?>js/metisMenu.min.js"></script>
-	    <script src="<?=base_url();?>js/sb-admin-2.js"></script>
+		<script type="text/javascript" src="<?=base_url();?>js/bootstrap.min.js"></script> 
+		<script type="text/javascript" src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script> 
+		<script type="text/javascript" src="<?=base_url();?>js/metisMenu.min.js"></script>
+	    <script type="text/javascript" src="<?=base_url();?>js/sb-admin-2.js"></script>
 		
 	 	<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxcore.js"></script>
         <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxdata.js"></script>
@@ -52,10 +52,10 @@
 	
 	<!-- bootstrap-select https://silviomoreto.github.io/bootstrap-select/ -->
 	<!-- Latest compiled and minified CSS -->
-	<link rel="stylesheet" href="<?=base_url();?>js/bootstrap-select-1.10.0/dist/css/bootstrap-select.css">
+	<link rel="stylesheet" href="<?=base_url();?>js/bootstrap-select-1.12.4/dist/css/bootstrap-select.css">
 
 	<!-- Latest compiled and minified JavaScript -->
-	<script src="<?=base_url();?>js/bootstrap-select-1.10.0/js/bootstrap-select.js"></script>
+	<script src="<?=base_url();?>js/bootstrap-select-1.12.4/js/bootstrap-select.js"></script>
 
         <!--
         <script>

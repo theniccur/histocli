@@ -84,7 +84,7 @@
                                                 $ids = $ids.$inter->id_intervencion;
                                                 echo "<span class='badge badge-pill badge-info'>".$inter->intervencion."</span>";                                                
                                                 echo "&nbsp;";
-                                            }                                            
+                                            }  
                                         echo    "</td>";
                                         echo    "<td class='idTrat' style='display:none;'>".$value->id."</td>";
                                         echo    "<td class='idProf' style='display:none;'>".$value->id_profesional."</td>";
@@ -162,7 +162,7 @@
                         });
      
      }); 
-    $('#pendientes tbody').on( 'click', 'button.editar', function (e) { 
+    $('#pendientes tbody').on( 'click', 'button.editar', function (e) {        
          var idTrat = $(this).closest('tr').children('td.idTrat').text();
          var prof = $(this).closest('tr').children('td.idProf').text();
          var descrip = $(this).closest('tr').children('td.descrip').text();
@@ -170,16 +170,17 @@
          var turno = $(this).closest('tr').children('td.turno').text(); 
          var idPacienteId =  <?php echo $paciente->idPaciente;?>; 
          var nombrePaciente = "<?php echo $paciente->nombre.' '.$paciente->apellido;?>"; 
-         var url = urlBase + "tratamientos/asignarCITrat";
+         var url = urlBase + "tratamientos/asignarCITrat";         
          var trat = {"id":idPacienteId,"nombre":nombrePaciente,"prof":prof,"descrip":descrip,"turno":turno,"inter":inter,"idTrat":idTrat}; 
-                  $.ajax({type: "POST",
-                          url: url,
-                          data: trat,
-                          success: function(data){
-                                window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>"+data.clave_random;
-                               },
-                          dataType: "json"
-                      });
+       
+        $.ajax({type: "POST",
+                url: url,
+                data: trat,
+                success: function(data){
+                      window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>"+data.clave_random;
+                     },
+                dataType: "json"
+            });
     });
 </script>
 </html>	

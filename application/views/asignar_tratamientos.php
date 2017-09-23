@@ -24,19 +24,12 @@
                 trat = "<?php echo $idTrat; ?>";
                 idPacienteJs = <?php echo $idPaciente; ?>;
                 nombrePaciente = "<?php echo $nombre; ?>";
-                prof = "<?php $prof; ?>";
-                inter = "<?php $inter; ?>";
-                descrip = "<?php $descrip; ?>";
-                turno = "<?php $turno; ?>";
-                if(trat){                    
-                    $("#profesional").val(prof);
-                    $("#intervencion").val(inter);
-                    $("#descripcion").val(descrip);
-                    $("#turno").val(turno);
-                }
-                    
-                //console.log(nombrePaciente);
+                prof = "<?php echo $prof; ?>";                
+                descrip = "<?php echo preg_replace("/\r\n|\r|\n/",'\n',$descrip); ?>";
+                turno = "<?php echo $turno; ?>";
+                inter = "<?php echo $inter; ?>";               
                 clave = "<?php echo $clave; ?>";
+                inter = inter.split(",");       
             
                 //Obtener lista de profesionales ajax
                  $.ajax({
@@ -61,6 +54,7 @@
                 //cargar la lista de intervenciones
                 var dpto ="";
                 var intervencionSelect="";
+                var existe;
                 $.each(intervenciones,function(key, value){
                     if(dpto != value.departamento){
                         if(dpto.length!=0){
@@ -69,15 +63,36 @@
                          dpto = value.departamento;
                          intervencionSelect = intervencionSelect+' <optgroup label='+value.departamento+'>';
                      }  
-                     intervencionSelect = intervencionSelect+' <option value=' + value.id_intervencion + '>' + value.nombre + '</option>';
+                     if(trat){  
+                         existe = true;
+                        for (var i = 0; i < inter.length; i++) {
+                            if(inter[i]==value.id_intervencion){
+                                intervencionSelect = intervencionSelect+' <option value=' + value.id_intervencion + ' selected="selected">' + value.nombre + '</option>';
+                                existe = false;
+                                break;
+                            }
+                        }
+                        if(existe){
+                            intervencionSelect = intervencionSelect+' <option value=' + value.id_intervencion + '>' + value.nombre + '</option>';
+                        }
+                     }else{
+                        intervencionSelect = intervencionSelect+' <option value=' + value.id_intervencion + '>' + value.nombre + '</option>';
+                    }
                 });
                 if(dpto.length!=0){
                           intervencionSelect = intervencionSelect+' </optgroup>';
                 }
                 $("#intervencion").append(intervencionSelect);
               
-                $('#cancelar').on('click', function () {
+                if(trat){
+                     $("#descripcion").val(descrip);
+                    // $("#turno").val(turno);           
+                    $("#profesional").selectpicker('val', prof);
+                    console.log(inter);
+                 }
                 
+                 
+                $('#cancelar').on('click', function () {                
                     parent.history.back();
                 });
                 
