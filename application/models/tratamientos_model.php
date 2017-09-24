@@ -69,7 +69,7 @@ class Tratamientos_model extends CI_Model{
         $select = "a.id,
                   a.id_paciente,                  
                   a.id_profesional,
-                  concat(date_format(a.turno,'%d/%m/%Y - %H:%i'),'Hs') as turno, 
+                  concat(date_format(a.turno,'%d/%m/%Y - %H:%i'),'Hs') as turno,                  
                   a.turno as turno_original,
                   d.nombre profesional,
                   a.descripcion,
@@ -96,6 +96,7 @@ class Tratamientos_model extends CI_Model{
 	return $intervenciones; 
     
     }
+    
     public function load_pendientes_paciente_turnos($idPaciente){
         $select = "a.id,
                   a.id_paciente,
@@ -229,5 +230,29 @@ class Tratamientos_model extends CI_Model{
             return array('valido'=>true);
         }
 
-    }        
+    }
+    
+    public function update_tratamientos_paciente($data2,$data){        
+            $this->db->where('id', $data2["idTrat"]);    
+            $resul = $this->db->update('trat_paciente', $data); 	
+            $validar = false;
+             if($resul){
+                $this->db->where('id_trat_paciente',$data2["idTrat"]); 
+                $this->db->delete('trat_paciente_inter');
+                 if ($this->db->_error_message()) {
+                        $validar = false;                
+                 } else {
+                     foreach ($data2["inter"] as $i) {
+                        $insertar_trat_paciente_inter = array('id_intervencion' => $i,
+                                                          'id_trat_paciente' => $data2["idTrat"]);            
+                        $this->db->insert('trat_paciente_inter',$insertar_trat_paciente_inter); 
+                    }
+                        $validar = true;                    
+                 } 
+             }
+             if($validar){
+                 return array('valido'=>true,
+                               'id' => $data2["idTrat"] );
+              }else return array('valido'=>false,'id' => $data2["idTrat"]);
+    }
 }

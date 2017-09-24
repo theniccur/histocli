@@ -101,8 +101,8 @@ class Tratamientos extends CI_Controller {
          
         $data["idPaciente"] = $this->input->post('id');  
         $data["nombre"] = $this->input->post('nombre');     
-        $data["idTrat"] = $this->input->post('idTrat'); 
-        $data["turno"] = $this->input->post('turno');  
+        $data["idTrat"] = $this->input->post('idTrat');
+        $data["turno"] = $this->input->post('turno');
         $data["inter"] = $this->input->post('inter');  
         $data["descrip"] = $this->input->post('descrip');  
         $data["prof"] = $this->input->post('prof');  
@@ -111,7 +111,6 @@ class Tratamientos extends CI_Controller {
          
         $dataSession[$rand] = $data;
         $this->session->set_userdata($dataSession);
-
 
         echo json_encode(array("clave_random"=>$rand));
     } 
@@ -170,6 +169,27 @@ class Tratamientos extends CI_Controller {
         $resultado = $this->Tratamientos_model->eliminar_tratamientos_paciente($idTrat); 
 
         return json_encode($resultado);
-    }         
+    }  
+    function editar_tratamientos_paciente($idTrat){
+        $turno = $this->input->post('turno');
+        $turnoArray = explode(" ",$turno);
+        $fechaArray = explode("/",$turnoArray[0]);
+        $fecha = $fechaArray[2]."-".$fechaArray[1]."-".$fechaArray[0];
+        $horaArray = explode(":",$turnoArray[1]);
+        $hora = $horaArray[0];
+        $hora = ($turnoArray[2] == 'PM' ?$hora+12:$hora);
+        $min = $horaArray[1];
+        $seg = $horaArray[2];
+        $fecha = $fecha." ".$hora.":".$min.":".$seg;
+        $data["turno"] = $fecha;
+        $data2["inter"] = $this->input->post('inter');  
+        $data2["idTrat"] = $idTrat;
+        $data["descripcion"] = $this->input->post('descrip');  
+        $data["id_profesional"] = $this->input->post('prof'); 
+                
+        $resultado = $this->Tratamientos_model-> update_tratamientos_paciente($data2,$data); 
+
+        return json_encode($resultado);
+    }     
 }
 ?>

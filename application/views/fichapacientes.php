@@ -40,7 +40,6 @@
                         className: "center",
                 defaultContent: '<div class= "row">\n\
                                     <div class="col-lg-11 col-sm-11 col-xs-12">\n\
-                                        <button type="button" class="turno btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Nuevo turno"><i class="fa fa-calendar-plus-o fa-lg" style="color:#286090"></i></button>\n\
                                         <button type="button" class="historia btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Historia clínica"><i class="fa fa-hospital-o fa-lg" style="color:#286090"></i></button>\n\
                                         <button type="button" class="tratamientos btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Tratamientos"><i class="fa fa-medkit fa-lg" style="color:#286090"></i></button>\n\
                                     </div>\n\

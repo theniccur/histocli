@@ -20,6 +20,8 @@
             var prof;
             var inter;
             var descrip;
+            var urlAjax;
+            var parametrosAjax;
             $(document).ready(function () {
                 trat = "<?php echo $idTrat; ?>";
                 idPacienteJs = <?php echo $idPaciente; ?>;
@@ -84,40 +86,42 @@
                 }
                 $("#intervencion").append(intervencionSelect);
               
-                if(trat){
-                     $("#descripcion").val(descrip);
-                    // $("#turno").val(turno);           
-                    $("#profesional").selectpicker('val', prof);
-                    console.log(inter);
-                 }
-                
-                 
                 $('#cancelar').on('click', function () {                
                     parent.history.back();
                 });
-                
+                 if(trat){
+                    $("#descripcion").val(descrip);;
+                    $('#turno').datetimepicker({
+                        date: new Date(turno),
+                        format: 'DD/MM/YYYY hh:mm A'
+                    });
+                     $("#profesional").selectpicker('val', prof);
+                 } 
+                 
                 $('#turno').datetimepicker({
                     format: 'DD/MM/YYYY hh:mm A'
                 });
-                 
-                $('#aceptar').on('click', function () {
-                     var prof = $("#profesional").val();
-                     var inter = $("#intervencion").val();
-                     var turno = $("#turno").find("input").val();
-                     var descripcion = $("#descripcion").val();
-                     var url = urlBase + "tratamientos/agregar_tratamientos";
-                     if(!turno || !prof ||(!descripcion&&!inter)){
+                
+              
+                $('#aceptar').on('click', function () {  
+                    if(!trat){
+                        urlAjax = urlBase + "tratamientos/agregar_tratamientos";
+                        parametrosAjax = {"clave": clave,"profesional":$("#profesional").val(),"turno":$("#turno").find("input").val(),"intervenciones":$("#intervencion").val(),"descripcion":$("#descripcion").val()};
+                    }else{
+                        urlAjax = urlBase + "tratamientos/editar_tratamientos_paciente/"+trat;
+                        parametrosAjax = {"prof":$("#profesional").val(),"turno":$("#turno").find("input").val(),"inter":$("#intervencion").val(),"descrip":$("#descripcion").val()};
+                    }    
+                     if(!$("#turno").find("input").val() || !$("#profesional").val() ||(!$("#descripcion").val()&&!$("#intervencion").val())){
                           BootstrapDialog.show({
                             type:BootstrapDialog.TYPE_WARNING,
                             title: 'Atenci&oacute;n!',
                             message:'Debe completar los datos.'
                         });
                     }else{
-                            var parametros = {"clave": clave,"profesional":prof,"turno":turno,"intervenciones":inter,"descripcion":descripcion};
                             $.ajax({                         
                                 type: "POST",
-                                 url: url,
-                                 data: parametros,                          
+                                 url: urlAjax,
+                                 data: parametrosAjax,                          
                                  dataType: "json",
                                  async: false,
                                  error: function(err){

@@ -5,8 +5,8 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/home/nicolas/webs/histocli/application/models/tratamientos_model.php</file>
+            <file>file:/home/nicolas/webs/histocli/application/views/fichapacientes.php</file>
             <file>file:/home/nicolas/webs/histocli/application/controllers/tratamientos.php</file>
-            <file>file:/home/nicolas/webs/histocli/application/views/tratamientos_pendientes.php</file>
             <file>file:/home/nicolas/webs/histocli/application/views/asignar_tratamientos.php</file>
         </group>
     </open-files>
