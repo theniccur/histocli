@@ -184,5 +184,29 @@ class Histo_model extends CI_Model{
             return array('valido'=>true);
         }
     }
+    public function get_histo($id_paciente){
+        $this->db->select("a.id,"
+                         . "a.fecha,"
+                         . "a.descrip_intervencion,"
+                         . "b.nombre profesional,"
+                         . "null intervenciones ",false);
+        $this->db->from("histo as a, profesional as b");
+        $this->db->where("a.id_paciente = ".$id_paciente." and "
+                       . "b.id = a.id_profesional");
+        $this->db->order_by("a.fecha");
+        $query = $this->db->get();		
+	$histo = $query->result(); 
+        if($histo){
+            foreach ($histo as $row) {
+                $this->db->select("a.id, b.id id_intervencion, b.nombre intervencion",FALSE);
+                $this->db->where("c.id_histo = ".$row->id." and "
+                                . "a.id_trat_paciente = c.id and"
+                                . "b.id = a.id_intervencion");
+                $this->db->from("trat_paciente as c, trat_paciente_inter as a, intervencion as b");
+                $query = $this->db->get();
+                $row->intervenciones = $query->result();   
+            }
+        }
+    }
 
 }

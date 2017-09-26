@@ -71,7 +71,7 @@
                                         echo "<tr>";
                                        }
                                         echo    "<td> "
-                                       . "               <button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button>"
+                                       . "               <button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Agregar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button>"
                                        . "               <button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>"
                                        . "               <button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button>"
                                        . "       </td>";
