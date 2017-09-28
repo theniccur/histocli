@@ -294,9 +294,18 @@
                                 </div>
                                 <div class="panel-body">
                                     <div class="row">
-                                        <div class="col-lg-6">
-                                          Aca pongo el form de tratamientos
-                                        </div>
+                                        <table class="table table-hover" id="pendientes">
+                                            <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>Fecha</th>
+                                                    <th>Descripci&oacute;n</th>
+                                                    <th>Profesional</th>
+                                                    <th>Intervenciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tratBody"></tbody>
+                                        </table>
                                     </div>
                                 </div>                               
                             </div> 
@@ -422,6 +431,7 @@
              var tableMedidas = null;
              var validateDecimal = true;
              var idMedida = null;
+             var tratamientos;
                        
 
             $(document).ready(function () { 
@@ -624,9 +634,57 @@
 //                    //readURL(this);  
 //                    alert(this.files);
 //                    $('#fotoPerfil').attr('src',this.value);
-//                });   
-                
-//                             
+//                });                   
+//                                       
+//                     $.ajax({type:"GET",
+//                        async: false,
+//                        url: urlBase + "histo/load_tratamientos/"+idPacienteJs,
+//                         error: function(err){
+//                                     if(err.status == 200){
+//                                         console.log('no hay error'); 
+//                                     }else console.log('hay error '+err.status+err.);
+//                                 },   
+//                        success: function (data, status, xhr) {                              
+//                            tratamientos = $.parseJSON(data);                            
+//                        }
+//                    }); 
+                        tratamientos = $.get(urlBase+"histo/load_tratamientos/"+idPacienteJs, function() {})
+                          .done(function() {
+                          })
+                          .fail(function(xhr, status, error) {
+                                alert(xhr.responseText);
+                          })
+                          .always(function() {
+                          });
+                    
+                //cargar la tabla de tratamientos
+                var content;
+                var interIds;
+                $.each(tratamientos,function(key, value){
+                     interIds = "";
+                     content = "<tr>";
+                     content =+"<td>"+value.fecha+"</td>";
+                     content =+"<td>"+value.descrip_intervencion+"</td>";
+                     content =+"<td>"+value.profesional+"</td>";
+                     content =+"<td>";
+                     $.each(value.intervenciones,function(key, inter){
+                          if(interIds){
+                              interIds =+",";
+                           };
+                        interIds =+ inter.id_intervencion;
+                        content =+ "<span class='badge badge-pill badge-info'>"+inter.intervencion+"</span>"; 
+                        content =+ "&nbsp;";
+                     });
+                     content =+"</td>";
+                     content =+"<td class='idHisto' style='display:none;'>"+value.id+"</td>";
+                     content =+"<td class='idProf' style='display:none;'>"+value.id_profesional+"</td>";
+                     content =+"<td class='idsInter' style='display:none;'>"+interIds+"</td>";
+                     content =+"</tr>";                    
+                });
+                if(!content){
+                  content = "<div>No se registran tratamientos realizados</div>";  
+                }
+                $("#tratBody").append(content);
                 
             });
         </script>	

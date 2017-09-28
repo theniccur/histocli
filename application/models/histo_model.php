@@ -186,9 +186,10 @@ class Histo_model extends CI_Model{
     }
     public function get_histo($id_paciente){
         $this->db->select("a.id,"
-                         . "a.fecha,"
+                         . "date_format(a.fecha,'%d/%m/%Y') fecha,"
                          . "a.descrip_intervencion,"
                          . "b.nombre profesional,"
+                         . "a.id_profesional,"
                          . "null intervenciones ",false);
         $this->db->from("histo as a, profesional as b");
         $this->db->where("a.id_paciente = ".$id_paciente." and "
@@ -200,13 +201,14 @@ class Histo_model extends CI_Model{
             foreach ($histo as $row) {
                 $this->db->select("a.id, b.id id_intervencion, b.nombre intervencion",FALSE);
                 $this->db->where("c.id_histo = ".$row->id." and "
-                                . "a.id_trat_paciente = c.id and"
+                                . "a.id_trat_paciente = c.id and "
                                 . "b.id = a.id_intervencion");
                 $this->db->from("trat_paciente as c, trat_paciente_inter as a, intervencion as b");
                 $query = $this->db->get();
                 $row->intervenciones = $query->result();   
             }
         }
+        return $histo;
     }
 
 }
