@@ -636,50 +636,49 @@
 //                    $('#fotoPerfil').attr('src',this.value);
 //                });                   
 //                                       
-//                     $.ajax({type:"GET",
-//                        async: false,
-//                        url: urlBase + "histo/load_tratamientos/"+idPacienteJs,
-//                         error: function(err){
-//                                     if(err.status == 200){
-//                                         console.log('no hay error'); 
-//                                     }else console.log('hay error '+err.status+err.);
-//                                 },   
-//                        success: function (data, status, xhr) {                              
-//                            tratamientos = $.parseJSON(data);                            
-//                        }
-//                    }); 
-                        tratamientos = $.get(urlBase+"histo/load_tratamientos/"+idPacienteJs, function() {})
-                          .done(function() {
-                          })
-                          .fail(function(xhr, status, error) {
-                                alert(xhr.responseText);
-                          })
-                          .always(function() {
-                          });
-                    
+                     $.ajax({type:"GET",
+                        async: false,
+                        url: urlBase + "histo/load_tratamientos/"+idPacienteJs,
+                         error: function(err){
+                                     if(err.status == 200){
+                                         console.log('no hay error'); 
+                                     }else console.log('hay error ');
+                                 },   
+                        success: function (data, status, xhr) {                              
+                            tratamientos = $.parseJSON(data);                            
+                        }
+                    }); 
+    
                 //cargar la tabla de tratamientos
                 var content;
                 var interIds;
-                $.each(tratamientos,function(key, value){
+            
+                
+                //console.log('tratamientos ' + JSON.stringify(tratamientos) );
+                
+                $.each(tratamientos,function(key, value){                    
                      interIds = "";
                      content = "<tr>";
-                     content =+"<td>"+value.fecha+"</td>";
-                     content =+"<td>"+value.descrip_intervencion+"</td>";
-                     content =+"<td>"+value.profesional+"</td>";
-                     content =+"<td>";
-                     $.each(value.intervenciones,function(key, inter){
-                          if(interIds){
-                              interIds =+",";
-                           };
-                        interIds =+ inter.id_intervencion;
-                        content =+ "<span class='badge badge-pill badge-info'>"+inter.intervencion+"</span>"; 
-                        content =+ "&nbsp;";
-                     });
-                     content =+"</td>";
-                     content =+"<td class='idHisto' style='display:none;'>"+value.id+"</td>";
-                     content =+"<td class='idProf' style='display:none;'>"+value.id_profesional+"</td>";
-                     content =+"<td class='idsInter' style='display:none;'>"+interIds+"</td>";
-                     content =+"</tr>";                    
+                     content += "<td>botones</td>";
+                     content +="<td>"+value.fecha+"</td>";
+                     content +="<td>"+value.descrip_intervencion+"</td>";
+                     content +="<td>"+value.profesional+"</td>";
+                     content +="<td>";
+                     if(value.intervenciones){
+                        $.each(value.intervenciones,function(key2, inter){
+                             if(interIds){
+                                 interIds +=",";
+                              };
+                           interIds += inter.id_intervencion;
+                           content += "<span class='badge badge-pill badge-info'>"+inter.intervencion+"</span>"; 
+                           content += "&nbsp;";
+                        });
+                    }
+                     content +="</td>";
+                     content +="<td class='idHisto' style='display:none;'>"+value.id+"</td>";
+                     content +="<td class='idProf' style='display:none;'>"+value.id_profesional+"</td>";
+                     content +="<td class='idsInter' style='display:none;'>"+interIds+"</td>";
+                     content +="</tr>";                    
                 });
                 if(!content){
                   content = "<div>No se registran tratamientos realizados</div>";  

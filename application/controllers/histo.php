@@ -310,7 +310,7 @@ class Histo extends CI_Controller {
         echo json_encode($resultado); 
     }
     function load_tratamientos($idPaciente){
-        $resultado = $this->Histo_model->get_histo($idPaciente); 
+        $resultado = $this->Histo_model->get_histo($idPaciente);      
         echo json_encode($resultado);
     }
 }
