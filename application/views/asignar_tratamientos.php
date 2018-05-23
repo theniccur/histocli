@@ -166,23 +166,19 @@
                                 </div> 
                             </div>
                             <div class="form-group row">
-                                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                               <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
                                     <label>Descripci&oacute;n:</label>
-                                </div>
-                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
-                                    <textarea id="descripcion" class="form-control" rows="3">                                        
+                                    <textarea id="descripcion" class="form-control" rows="3" >                                        
                                     </textarea>
                                 </div>
-                                <div class="col-lg-1 col-md-1 col-sm-1 col-xs-12">
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
                                     <label>Turno:</label> 
-                                </div>
-                                <div class="col-lg-5 col-md-5 col-sm-5 col-xs-12">
-                                        <div class='input-group date' id='turno'>
+                                     <div class='input-group date' id='turno'>
                                             <input type='text' class="form-control"/>
                                             <span class="input-group-addon">
                                                 <span class="glyphicon glyphicon-calendar"></span>
                                             </span>
-                                        </div>                                   
+                                     </div>   
                                 </div>
                             </div>
                         </div>

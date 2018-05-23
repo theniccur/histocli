@@ -10,6 +10,7 @@
     <script type="text/javascript" src="<?=base_url();?>js/rating-star/star-rating.min.js"></script>
 
     <script>
+        var anterior = 0;
         $(document).ready(function() {	
             $('#altas').on('click', function(){
                 var url = "<?php echo base_url().'histo/new_histo';?>";
@@ -30,13 +31,25 @@
                     "searchPlaceholder": "Buscar..."													
                 },
                 "responsive": true,
-                "scrollY": 250,     
+                "scrollY": 300,     
                 "paging": false,
                 "columns": [
-            //{ "data": "idPaciente" },
                     {
+                     "className": 'details-control',
+                     "orderable": false,
+                     "data": null,
+                     "defaultContent": '',
+                     "render": function () {
+                         return '<i class="glyphicon glyphicon-arrow-down" aria-hidden="true"></i>';
+                     },
+                     width:"15px"
+                     },
+                    { "data": "nombre" },
+                    { "data": "apellido" },
+                    { "data": "telefono", "orderable": false },
+                    { "orderable": false, 
                         data: null,
-                        width: 80,
+                        width: 50,
                         className: "center",
                 defaultContent: '<div class= "row">\n\
                                     <div class="col-lg-11 col-sm-11 col-xs-12">\n\
@@ -44,14 +57,50 @@
                                         <button type="button" class="tratamientos btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Tratamientos"><i class="fa fa-medkit fa-lg" style="color:#286090"></i></button>\n\
                                     </div>\n\
                                 </div>'
-                    },
-                    { "data": "nombre" },
-                    { "data": "apellido" },
-                    { "data": "telefono" },
-                    { "data": "fecha_nac" },                                               
-                    { "data": "email" }						
+                    }
                 ]
             }) ;
+            
+             $('#pacientes tbody').on('click', 'td.details-control', function () {
+                var tr = $(this).closest('tr');
+                var tdi = tr.find("i.glyphicon");
+                var row = table.row(tr);
+                   
+                if (row.child.isShown()) {
+                    // This row is already open - close it
+                    row.child.hide();
+                    tr.removeClass('shown');
+                    tdi.first().removeClass('glyphicon-arrow-up');
+                    tdi.first().addClass('glyphicon-arrow-down');
+                }
+                else {
+                    // Open this row
+                    if(anterior != 0 && anterior != tr){
+                        var rowant = table.row(anterior);
+                        var tdiant = anterior.find("i.glyphicon");
+                        rowant.child.hide();                        
+                        anterior.removeClass('shown');
+                        tdiant.first().removeClass('glyphicon-arrow-up');
+                        tdiant.first().addClass('glyphicon-arrow-down');                    
+                    }; 
+                    anterior = tr;
+                    row.child(format(row.data())).show();
+                    tr.addClass('shown');
+                    tdi.first().removeClass('glyphicon-arrow-down');
+                    tdi.first().addClass('glyphicon-arrow-up');
+                }
+             });
+
+            table.on("user-select", function (e, dt, type, cell, originalEvent) {
+             if ($(cell.node()).hasClass("details-control")) {
+                 e.preventDefault();
+             }
+            });
+            function format(d){        
+                // `d` is the original data object for the row
+                return '<div>' + d.notas + '</div>';
+           }
+            
         });
 	</script>	
 </head>
@@ -64,7 +113,16 @@
         .modal-dialog {
             max-width: 300px;
         }
-    }      
+    }  
+    td.details-control {
+            text-align:center;
+            color:forestgreen;
+    cursor: pointer;
+    }
+    tr.shown td.details-control {
+        text-align:center; 
+        color:red;
+    }
 </style>
 <body>
     <div id="wrapper">
@@ -83,8 +141,7 @@
                                         <th>Nombre</th>
                                         <th>Apellido</th>
                                         <th>Tel&eacute;fono</th>
-                                        <th>Fec.Nac.</th>                                                
-                                        <th>Email</th>						
+                                        <th>Operaciones</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
@@ -95,75 +152,13 @@
                         <button id="altas" type="button" class="btn btn-primary" >Nuevo Paciente</button>
                     </div>
                 </div>
-            </div>
-            <!-- Modal -->
-            <div class="modal fade" id="foto-paciente" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                <div class="modal-dialog" >
-                    <div class="modal-content well well-lg">
-                        <div class="modal-header">
-                            <div class="row">
-                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                                    <h2 class="modal-title" id="myModalLabel"></h2>
-                                </div>
-                            </div>                            
-                        </div>                                        
-                        <div class="modal-body">
-                            <div class="row">
-                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                    <div class="well well-sm">
-                                        <span id="foto-perfil"></span>
-                                        <div><p id="notas"></p></div>   
-                                    </div>
-                                </div>
-                                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2"></div>
-                                <div class="col-lg-10 col-md-10 col-sm-10 col-xs-12">
-                                    <div id="contRank"><input id="rating-input" type="number" /></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <div class="row">
-                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">   
-                                    <!--<button type="button" class="btn btn-primary" >Historia Cl&iacute;nica</button>
-                                    <div class="col-md-6 col-sm-6 col-xs-6"><span id="botonTurno"></span></div> 
-                                    -->
-                                    <div><span id="botonHisto"></span></div>
-                                </div>
-                            </div>
-                        </div> 
-                    </div>
-                    <!-- /.modal-content -->
-                </div>
-                <!-- /.modal-dialog -->
-            </div>
+            </div>           
         </div>
     </div>
 </body>
 <script>
     var paciente;
-    //var tabla = $('#pacientes').DataTable();
-      $('#rating-input').rating({
-              min: 0,
-              max: 5,
-              step: 1,
-              size: 'sm',
-              showClear: false,
-              showCaption: false
-           });
-        $('#rating-input').on('rating.change', function(event, value, caption) {                       
-            $.ajax({
-                    type: "POST",
-                    dataType: "json",
-                    url: "<?=base_url();?>fichapacientes/ratePaciente",
-                    data: {"paciente" : paciente,
-                           "rank" : value},
-                    success:  function (data) {
-                        var tabla = $('#pacientes').DataTable();
-                        tabla.ajax.reload();
-                }                        
-            });            
-        });           
+         
     $('#pacientes tbody').on( 'click', 'button.turno', function (e) { 
         var tabla = $('#pacientes').DataTable();
         var parentRow = $(this).parent().parent().parent().parent();
@@ -186,32 +181,7 @@
         var rowData = tabla.row( parentRow ).data(); 
         window.location.href = "<?php echo base_url().'tratamientos/tratamientos_paciente/';?>"+rowData['idPaciente'];
     }); 
-    $('#pacientes tbody').on( 'click', 'td:not(:first-child)', function (e) {
-        e.preventDefault();                              
-        var tabla = $('#pacientes').DataTable();
-        //var parentRow = $(this).parent().parent().parent().parent();  
-        var parentRow = $(this).parent();
-        var rowData = tabla.row( parentRow ).data();
-       
-        var rowJson = JSON.stringify(rowData);
-        var nota = rowData["notas"];
-        if (nota == null){
-            nota = "";
-        }else nota = "<br>"+ nota;
-        
-        paciente = rowData['idPaciente'];
-        console.log(rowData["ranking"]);
-        
-        $('#rating-input').rating('clear');
-        $('#rating-input').rating('update', rowData["ranking"]);
-        $("#foto-paciente").modal();
-        $("#myModalLabel").html(rowData["nombre"]+" "+rowData["apellido"]);
-        $("#foto-perfil").html("<img src='<?=base_url();?>img/"+rowData["foto"]+"'class='img-responsive center-block' />");
-        $("#notas").html(nota);
-//                    $("#botonHisto").html("<a href='<?=base_url();?>histo/load_histo/"+rowData['idPaciente']+"' class='btn btn-primary' role='button'>Historia Cl&iacute;nica</a>");
-//                    $("#botonTurno").html("<a href='<?=base_url();?>calendar/turno_paciente/"+rowData['idPaciente']+"' class='btn btn-primary' role='button'>Nuevo Turno</a>");	
-
-    }); 
+     
 </script>
 </html>	
       
