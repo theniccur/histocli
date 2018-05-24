@@ -5,6 +5,7 @@ function newFiliatorio(){
     var dd = today.getDate();
     var mm = today.getMonth()+1; //January is 0!
     var yyyy = today.getFullYear();
+    var urlBase = "<?php echo base_url(); ?>";
     if(dd<10) {
         dd='0'+dd
     } 
@@ -49,6 +50,7 @@ function loadFiliatorio(){
         });
 
     cambioFiliatorio = false;
+    $("#nombreH4").html(jsonFiliatorio.nombre+' '+jsonFiliatorio.apellido);
     $("#txtNombre").val(jsonFiliatorio.nombre);
     $("#txtApellido").val(jsonFiliatorio.apellido);
     $("#fec_nac").val(jsonFiliatorio.fecha_nac);   
@@ -173,19 +175,24 @@ $("#formFiliatorio").jqxValidator({
                     BootstrapDialog.show({
                             onshown: function(dialogRef){
                                             setTimeout(function(){
-                                            dialogRef.close();
+                                                dialogRef.close();                                                
                                             }, 2000);
                                     },
+                            onhide: function(dialogRefh){
+                                window.location = urlBase+'fichapacientes';
+                            },
                             type: BootstrapDialog.TYPE_SUCCESS,
                             title: 'Informaci&oacute;n',
                             message: 'Los cambios fueron salvados satisfactoriamente',
                             draggable: true,								
                             buttons: [{
                                         label: 'Ok',
-                                        action: function(dialogRef){dialogRef.close();}
+                                        action: function(dialogRef){
+                                            dialogRef.close(); 
+                                        }
                                     }]
-                    });                                                                															   
-                }
+                    });                     
+                 }
            }
         });
   }                                

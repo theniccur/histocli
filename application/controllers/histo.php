@@ -53,6 +53,12 @@ class Histo extends CI_Controller {
             $this->load->view('histo',$data);               
          }
          
+     function load_filiatorio($idPaciente)
+	{            
+            $data["idPaciente"] = $idPaciente;  
+            $this->load->view('encabezado');
+            $this->load->view('filiatorio',$data);               
+         }         
     function new_histo()
 	{   
            

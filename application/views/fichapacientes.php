@@ -11,6 +11,7 @@
 
     <script>
         var anterior = 0;
+        var paciente = 0;
         $(document).ready(function() {	
             $('#altas').on('click', function(){
                 var url = "<?php echo base_url().'histo/new_histo';?>";
@@ -30,7 +31,7 @@
                     "search": "_INPUT_",	
                     "searchPlaceholder": "Buscar..."													
                 },
-                "responsive": true,
+                "responsive": false,
                 "scrollY": 300,     
                 "paging": false,
                 "columns": [
@@ -39,17 +40,19 @@
                      "orderable": false,
                      "data": null,
                      "defaultContent": '',
+                     "orderable": false,
                      "render": function () {
                          return '<i class="glyphicon glyphicon-arrow-down" aria-hidden="true"></i>';
                      },
                      width:"15px"
                      },
+                    { "data": "idPaciente"},    
                     { "data": "nombre" },
                     { "data": "apellido" },
                     { "data": "telefono", "orderable": false },
                     { "orderable": false, 
                         data: null,
-                        width: 50,
+                        width: 90,
                         className: "center",
                 defaultContent: '<div class= "row">\n\
                                     <div class="col-lg-11 col-sm-11 col-xs-12">\n\
@@ -58,6 +61,13 @@
                                     </div>\n\
                                 </div>'
                     }
+                ],
+                "columnDefs": [
+                    {
+                        "targets": [ 1 ],
+                        "visible": false,
+                        "searchable": false
+                    }
                 ]
             }) ;
             
@@ -65,7 +75,7 @@
                 var tr = $(this).closest('tr');
                 var tdi = tr.find("i.glyphicon");
                 var row = table.row(tr);
-                   
+                paciente = row.data().idPaciente;
                 if (row.child.isShown()) {
                     // This row is already open - close it
                     row.child.hide();
@@ -84,7 +94,7 @@
                         tdiant.first().addClass('glyphicon-arrow-down');                    
                     }; 
                     anterior = tr;
-                    row.child(format(row.data())).show();
+                    row.child(format(row.data())).show();                    
                     tr.addClass('shown');
                     tdi.first().removeClass('glyphicon-arrow-down');
                     tdi.first().addClass('glyphicon-arrow-up');
@@ -98,9 +108,39 @@
             });
             function format(d){        
                 // `d` is the original data object for the row
-                return '<div>' + d.notas + '</div>';
-           }
-            
+                var retorno ='<div class="panel panel-default">';
+                if(d.notas){
+                    retorno = retorno + '<div class="panel-body">'+d.notas+'</div>';          
+                }  
+                retorno = retorno + '<div class="panel-footer">\n\
+                                        <div class="btn-group btn-group-justified btn-group-md">\n\
+                                            <div class="btn-group"><button type="button" class="btn btn-success btn-datos">Datos</button></div>\n\
+                                            <div class="btn-group"><button type="button" class="btn btn-success btn-anamnesis">Anamnesis</button></div>\n\
+                                            <div class="btn-group"><button type="button" class="btn btn-success btn-medidas">Medidas</button></div>\n\
+                                            <div class="btn-group"><button type="button" class="btn btn-success btn-imagenes">Imagenes</button></div>\n\
+                                        </div>\n\
+                                    </div>';                
+                return retorno+'</div>';             
+                
+           }            
+         $('#pacientes tbody').on('click', '.btn-datos', function (e) {  
+         
+             window.location.href = "<?php echo base_url().'histo/load_filiatorio/';?>"+paciente;
+             return false;
+         });  
+         $('#pacientes tbody').on('click', '.btn-anamnesis', function (e) {
+            alert('anamnesis de!');
+            return false;
+         }); 
+         $('#pacientes tbody').on('click', '.btn-medidas', function (e) {
+            alert('medidas de!');
+            return false;
+         }); 
+         $('#pacientes tbody').on('click', '.btn-imagenes', function (e) {
+            alert('imagenes de!');
+            return false;
+         }); 
+         
         });
 	</script>	
 </head>
@@ -123,6 +163,16 @@
         text-align:center; 
         color:red;
     }
+    table {
+        table-layout:fixed;
+      }
+    table td {
+      word-wrap: break-word;
+      max-width: 400px;
+    }
+    #pacientes td {
+      white-space:inherit;
+    }
 </style>
 <body>
     <div id="wrapper">
@@ -138,10 +188,11 @@
                                 <thead>
                                     <tr>
                                         <th></th>
+                                        <th></th>
                                         <th>Nombre</th>
                                         <th>Apellido</th>
                                         <th>Tel&eacute;fono</th>
-                                        <th>Operaciones</th>
+                                        <th>operaciones</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
