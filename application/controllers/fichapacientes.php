@@ -52,7 +52,19 @@ class Fichapacientes extends CI_Controller {
         $resultado = $this->Fichapacientes_model->rate_paciente($data,$idPaciente);  
         echo json_encode($resultado);
      }
-	 
+
+  function load_filiatorio($idPaciente)
+    {            
+        $data["idPaciente"] = $idPaciente;  
+        $this->load->view('encabezado');
+        $this->load->view('filiatorio',$data);               
+     } 
+  function load_anamnesis($idPaciente)
+    {            
+        $data["idPaciente"] = $idPaciente;  
+        $this->load->view('encabezado');
+        $this->load->view('anamnesis',$data);               
+     }      
 //	function load_tratamientos()
 //    {      
 //		$paciente = $this->input->post('id_paciente');  

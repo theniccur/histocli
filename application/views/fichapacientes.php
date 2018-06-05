@@ -123,13 +123,12 @@
                 return retorno+'</div>';             
                 
            }            
-         $('#pacientes tbody').on('click', '.btn-datos', function (e) {  
-         
-             window.location.href = "<?php echo base_url().'histo/load_filiatorio/';?>"+paciente;
+         $('#pacientes tbody').on('click', '.btn-datos', function (e) {
+             window.location.href = "<?php echo base_url().'fichapacientes/load_filiatorio/';?>"+paciente;
              return false;
          });  
          $('#pacientes tbody').on('click', '.btn-anamnesis', function (e) {
-            alert('anamnesis de!');
+            window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>"+paciente;
             return false;
          }); 
          $('#pacientes tbody').on('click', '.btn-medidas', function (e) {

@@ -1,4 +1,5 @@
 function newAnamnesis(){
+    var urlBase = "<?php echo base_url(); ?>";
     cambioAnamnesis = false;
     urlAnamnesisRun = urlBase + 'histo/add_anamnesis';
     $("#txtPatologicos").val(null);
@@ -87,7 +88,6 @@ $("#formAnamnesis").jqxValidator({
     animationDuration: 500,  
     //aca agregar una rule para validar de que se haya ingresado un paciente..eu el idPaciente !=null
     onSuccess: function(){
-                      
         var parametros = { 
             "idPaciente" :idPacienteJs ,
             "patologicos" :  $("#txtPatologicos").val().trim(),
@@ -119,8 +119,7 @@ $("#formAnamnesis").jqxValidator({
                                         action: function(dialogRef){dialogRef.close();}
                                       }]
                     });
-                }else{
-                    //idPacienteJs = data.id;                                        
+                }else{                                   
                     cambioAnamnesis = false;
                     cargarAnamnesis();
                     BootstrapDialog.show({
@@ -129,6 +128,9 @@ $("#formAnamnesis").jqxValidator({
                                             dialogRef.close();
                                             }, 2000);
                                     },
+                            onhide: function(dialogRefh){
+                                window.location = urlBase+'fichapacientes';
+                            },
                             type: BootstrapDialog.TYPE_SUCCESS,
                             title: 'Informaci&oacute;n',
                             message: 'Los cambios fueron salvados satisfactoriamente',
