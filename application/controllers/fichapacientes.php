@@ -59,22 +59,27 @@ class Fichapacientes extends CI_Controller {
         $this->load->view('encabezado');
         $this->load->view('filiatorio',$data);               
      } 
-  function load_anamnesis($idPaciente)
+    function pacienteCI(){
+        $data["idPaciente"] = $this->input->post('id');  
+        $data["nombre"] = $this->input->post('nombreApe');  
+        $rand = rand(1,1000000);
+        $data["clave"] = $rand;
+        $dataSession[$rand] = $data;
+        $this->session->set_userdata($dataSession);
+        echo json_encode(array("clave_random"=>$rand));
+    }      
+  function load_anamnesis($clave)
     {            
-        $data["idPaciente"] = $idPaciente;  
+        $data =  $this->session->userdata($clave); 
         $this->load->view('encabezado');
         $this->load->view('anamnesis',$data);               
+     } 
+  function load_medidas($clave)
+    {            
+        $data =  $this->session->userdata($clave); 
+        $this->load->view('encabezado');
+        $this->load->view('medidas',$data);               
      }      
-//	function load_tratamientos()
-//    {      
-//		$paciente = $this->input->post('id_paciente');  
-//	
-//            $resultado = $this->Fichapacientes_model->get_tratamientos($paciente); 
-//			
-//            echo json_encode($resultado);
-//	
-//     }	 
- 
         
 }
 ?>

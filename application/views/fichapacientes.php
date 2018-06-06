@@ -12,6 +12,9 @@
     <script>
         var anterior = 0;
         var paciente = 0;
+        var pacienteNombre = "";
+        var urlBase = "<?php echo base_url(); ?>"; 
+        
         $(document).ready(function() {	
             $('#altas').on('click', function(){
                 var url = "<?php echo base_url().'histo/new_histo';?>";
@@ -76,6 +79,7 @@
                 var tdi = tr.find("i.glyphicon");
                 var row = table.row(tr);
                 paciente = row.data().idPaciente;
+                pacienteNombre = row.data().nombre + " " + row.data().apellido;
                 if (row.child.isShown()) {
                     // This row is already open - close it
                     row.child.hide();
@@ -128,11 +132,32 @@
              return false;
          });  
          $('#pacientes tbody').on('click', '.btn-anamnesis', function (e) {
-            window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>"+paciente;
+             
+             var pacienteArray = {"id":paciente,"nombreApe":pacienteNombre}; 
+             var url = urlBase + "fichapacientes/pacienteCI";
+             $.ajax({type: "POST",
+                 url: url,
+                 data: pacienteArray,
+                 success: function(data){
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>"+data.clave_random;
+                 },
+                 dataType: "json"
+             });
+                     
             return false;
          }); 
          $('#pacientes tbody').on('click', '.btn-medidas', function (e) {
-            alert('medidas de!');
+            var pacienteArray = {"id":paciente,"nombreApe":pacienteNombre}; 
+             var url = urlBase + "fichapacientes/pacienteCI";
+             $.ajax({type: "POST",
+                 url: url,
+                 data: pacienteArray,
+                 success: function(data){
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>"+data.clave_random;
+                 },
+                 dataType: "json"
+             });
+             
             return false;
          }); 
          $('#pacientes tbody').on('click', '.btn-imagenes', function (e) {

@@ -5,7 +5,7 @@
             <div id="page-wrapper">                    
                 <div class="panel panel-default" id="anamnesis">
                     <div class="panel-heading">
-                        <h4>Anamnesis</h4>
+                        <h4><span id="anamnesisTitle"></span></h4>
                     </div>
                     <div class="panel-body">
                         <div id="rowAnamnesis"  class="row">                                        
@@ -121,12 +121,76 @@
              var vFisica = null;
              var vAlcohol = null;
              var vTabaco = null;
-             var validateDecimal = true;
+             var validateDecimal = true;             
+             
+                $("#formAnamnesis").jqxValidator({
+
+                    hintType: 'label',
+                    animationDuration: 500,  
+                    //aca agregar una rule para validar de que se haya ingresado un paciente..eu el idPaciente !=null
+                    onSuccess: function(){
+                        var parametros = { 
+                            "idPaciente" :idPacienteJs ,
+                            "patologicos" :  $("#txtPatologicos").val().trim(),
+                            "rm" : $("#txtRm").val().trim(),
+                            "alimentario" : $("#txtAlimentario").val().trim(),
+                            "alergias" : $("#txtAlergias").val().trim(),
+                            "sueno" : $("#txtSueno").val(),
+                            "observaciones" : $("#txtObservaciones").val().trim(),
+                            "fisica" : vFisica,
+                            "alcohol" : vAlcohol,
+                            "tabaco" : vTabaco
+                        };                                    
+                        $.ajax({
+                            type: "POST",
+                            dataType: "json",
+                            url: urlAnamnesisRun,
+                            data: parametros,
+                            success:  function (data) {                                    
+                                if(!data.valido){
+                                    //idPacienteJs = 0;
+                                    cargarAnamnesis();
+                                    BootstrapDialog.show({
+                                            type: BootstrapDialog.TYPE_DANGER,
+                                            title: 'Error!!',
+                                            message: 'Los cambios no pudieron ser salvados',
+                                            draggable: true,								
+                                            buttons: [{
+                                                        label: 'Ok',
+                                                        action: function(dialogRef){dialogRef.close();}
+                                                      }]
+                                    });
+                                }else{                                   
+                                    cambioAnamnesis = false;
+                                    cargarAnamnesis();
+                                    BootstrapDialog.show({
+                                            onshown: function(dialogRef){
+                                                            setTimeout(function(){
+                                                            dialogRef.close();
+                                                            }, 2000);
+                                                    },
+                                            onhide: function(dialogRefh){
+                                                window.location = urlBase+'fichapacientes';
+                                            },
+                                            type: BootstrapDialog.TYPE_SUCCESS,
+                                            title: 'Informaci&oacute;n',
+                                            message: 'Los cambios fueron salvados satisfactoriamente',
+                                            draggable: true,								
+                                            buttons: [{
+                                                        label: 'Ok',
+                                                        action: function(dialogRef){dialogRef.close();}
+                                                    }]
+                                    });                                                                															   
+                                }
+                           }
+                        });
+                  }                                
+                }); 
              
             $(document).ready(function () { 
-                                
+                var nombre = "<?php echo $nombre;?>";                
                 idPacienteJs =  <?php echo $idPaciente ;?>;                    
-                
+                $("#anamnesisTitle").html("Anamnesis de "+ nombre);
                 cargarAnamnesis();
             // FORM ANAMNESIS ---------------------------------------------------------   
                 $('input[name="fisica"]').change(function(){
