@@ -10,7 +10,7 @@
                                 <h4><span id="medidasTitle"></span></h4>
                             </div>
                             <div class="col-lg-6">
-                                <button id="nuevaMedida" type="button" class="btn btn-danger btn-outline col-lg-offset-10"><i class="fa fa-2x fa-plus"></i></button>                                    
+                                <button id="nuevaMedida" type="button" class="btn btn-danger col-lg-offset-10"><i class="fa fa-2x fa-plus"></i></button>                                    
                             </div>
                         </div>
                     </div>
@@ -135,6 +135,7 @@
     </body>
         <script type="text/javascript" src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script>       
         <script type="text/javascript" src="<?=base_url();?>application/views/histomedidas.js"></script>  
+        <script type="text/javascript" src="<?=base_url();?>application/views/dataValidator.js"></script> 
         <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/media/js/jquery.dataTables.js"></script>
 	<script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/js/dataTables.responsive.min.js"></script>
         <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/media/css/jquery.dataTables.css" >
@@ -143,7 +144,7 @@
         <script type="text/javascript">             
              var urlBase = "<?php echo base_url(); ?>";
              var idPacienteJs = 0; 
-              
+             var idMedida; 
              
             $(document).ready(function () { 
                 idPacienteJs =  <?php echo $idPaciente ;?>;
@@ -182,12 +183,12 @@
                                     {
                                         data: null,
                                         className: "center",
-                                        defaultContent: '<button type="button" class="editarMedida btn btn-primary btn-outline"><i class="fa fa-pencil"></i></button>'
+                                        defaultContent: '<button type="button" class="editarMedida btn btn-primary"><i class="fa fa-pencil"></i></button>'
                                     },
                                     {
                                         data: null,
                                         className: "center",
-                                        defaultContent: '<button type="button" class="eliminarMedida btn btn-primary btn-outline"><i class="fa fa-trash-o"></i></button>'
+                                        defaultContent: '<button type="button" class="eliminarMedida btn btn-primary"><i class="fa fa-trash-o"></i></button>'
                                     }                                            
                                 ]                                                                                      
                     });   
