@@ -40,6 +40,11 @@
              min-width: 100px;
              max-width: 150px;
          }
+         table {
+            table-layout: fixed;
+            word-wrap: break-word;
+        }
+         
      </style>
      <body>
          <div id="wrapper">
@@ -55,11 +60,13 @@
                                  <table class="table table-hover" id="pendientes">
                                      <thead>
                                          <tr>
-                                             <th></th>
-                                             <th>Profesional</th>
-                                             <th>Turno</th>
-                                             <th>Descripcion</th>
-                                             <th>Intervenciones</th>
+                                             <th class="col-xs-1"></th>
+                                             <th class="col-xs-1"></th>
+                                             <th class="col-xs-1"></th>
+                                             <th class="col-xs-2">Profesional</th>
+                                             <th class="col-xs-2">Turno</th>
+                                             <th class="col-xs-2">Descripcion</th>
+                                             <th class="col-xs-3">Intervenciones</th>
                                          </tr>
                                      </thead>
                                      <tbody>
@@ -70,16 +77,14 @@
                                        }else{ 
                                         echo "<tr>";
                                        }
-                                        echo    "<td> "
-                                       . "               <button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Agregar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button>"
-                                       . "               <button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>"
-                                       . "               <button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button>"
-                                       . "       </td>";
+                                        echo    "<td><button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Agregar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button></td>"
+                                       . "<td><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td>"
+                                       . "<td><button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button></td>";                                       
                                         echo    "<td>".$value->profesional ."</td>"    ;
                                         echo    "<td>".$value->turno."</td>";
                                         echo    "<td>".$value->descripcion."</td>";                                         
                                         $ids="";
-                                        echo    "<td>";
+                                        echo    "<td class='col-md-3'>";
                                             foreach($value->intervenciones as $inter){
                                                 if(strlen($ids) > 0){
                                                     $ids = $ids.",";
