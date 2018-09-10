@@ -17,7 +17,8 @@
         
         $(document).ready(function() {	
             $('#altas').on('click', function(){
-                var url = "<?php echo base_url().'histo/new_histo';?>";
+                console.log('entra al boton');
+                var url = "<?php echo base_url().'fichapacientes/new_filiatorio';?>";
                 $(location).attr('href',url); 
             });
             var table = $('#pacientes').DataTable( {

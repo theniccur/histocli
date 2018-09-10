@@ -59,6 +59,15 @@ class Fichapacientes extends CI_Controller {
         $this->load->view('encabezado');
         $this->load->view('filiatorio',$data);               
      } 
+     
+  function new_filiatorio()
+	{              
+            $data['idPaciente'] = 0; ;
+            
+            $this->load->view('encabezado');
+            $this->load->view('filiatorio',$data);               
+         }     
+         
     function pacienteCI(){
         $data["idPaciente"] = $this->input->post('id');  
         $data["nombre"] = $this->input->post('nombreApe');  

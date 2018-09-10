@@ -129,8 +129,8 @@ $("#formFiliatorio").jqxValidator({
                 }
         }          
         ], 
-    onSuccess: function(){
-                        
+    onSuccess: function(){          
+          
         var parametros = { 
             "idPaciente" :idPacienteJs ,
             "nombre" :  $("#txtNombre").val().trim(),

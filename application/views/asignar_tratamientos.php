@@ -95,7 +95,6 @@
                         date: new Date(turno),
                         format: 'DD/MM/YYYY hh:mm A'
                     });
-                     $("#profesional").selectpicker('val', prof);
                  } 
                  
                 $('#turno').datetimepicker({
