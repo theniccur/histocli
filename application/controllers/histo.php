@@ -8,6 +8,7 @@ class Histo extends CI_Controller {
 		$this->load->library('session');				
 		$this->load->helper('url');
                 $this->load->model('Histo_model');
+                $this->load->model('Fichapacientes_model');
 		
 		$user_logged = $this->session->userdata("usuario");
 		if (isset($user_logged) and $user_logged!='') {							
@@ -43,12 +44,11 @@ class Histo extends CI_Controller {
     } 
     
      function load_histo($idPaciente)
-	{            
-           $data["idPaciente"] = $idPaciente;
-   //echo '<pre>';
-        //print_r(json_encode($filiatorio));        
-   //var_dump($data);
-       //exit;	       
+	{   
+            $paciente = $this->Fichapacientes_model->get_paciente_data($idPaciente);          
+            $data["idPaciente"] = $idPaciente;
+            $data["paciente"] = $paciente;
+     
             $this->load->view('encabezado');
             $this->load->view('histo',$data);               
          }
