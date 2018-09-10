@@ -17,7 +17,6 @@
         
         $(document).ready(function() {	
             $('#altas').on('click', function(){
-                console.log('entra al boton');
                 var url = "<?php echo base_url().'fichapacientes/new_filiatorio';?>";
                 $(location).attr('href',url); 
             });
