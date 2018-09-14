@@ -54,12 +54,14 @@ class Histo extends CI_Controller {
          }
                  
     function new_histo()
-	{   
-           
-            $data['idPaciente'] = 0;
+	{           
+            $data['idPaciente'] = $this->input->post('idPaciente');
+            $data['nombre'] = $this->input->post('nombre');
+            $data['apellido'] = $this->input->post('apellido'); 
+            $data['modo'] = "alta";
             
             $this->load->view('encabezado');
-            $this->load->view('histo',$data);               
+            $this->load->view('histoUpdate',$data);               
          }
          
     function update_filiatorio()
