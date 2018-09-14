@@ -5,7 +5,7 @@ function newFiliatorio(){
     var dd = today.getDate();
     var mm = today.getMonth()+1; //January is 0!
     var yyyy = today.getFullYear();
-    var urlBase = "<?php echo base_url(); ?>";
+    
     if(dd<10) {
         dd='0'+dd
     } 
@@ -14,7 +14,7 @@ function newFiliatorio(){
     } 
     today = dd+'/'+mm+'/'+yyyy;
     
-    urlFiliatorioRun = urlBase + 'histo/add_filiatorio';
+    urlFiliatorioRun = 'histo/add_filiatorio';
     $("#txtNombre").val(null);
     $("#txtApellido").val(null);
     $("#fec_nac").val(null);                                  
@@ -37,7 +37,7 @@ function newFiliatorio(){
 }
 function loadFiliatorio(){
     valido_fecha = true;
-    urlFiliatorioRun = urlBase + 'histo/update_filiatorio';
+    urlFiliatorioRun = 'histo/update_filiatorio';
     //traigo los datos filiatorios del paciente
     $.ajax({async: false,
             type: "POST",

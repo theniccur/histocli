@@ -56,7 +56,7 @@ class Histo extends CI_Controller {
     function new_histo()
 	{   
            
-            $data['idPaciente'] = 0; ;
+            $data['idPaciente'] = 0;
             
             $this->load->view('encabezado');
             $this->load->view('histo',$data);               

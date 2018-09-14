@@ -153,7 +153,7 @@
                         }          
                         ], 
                     onSuccess: function(){          
-
+                            console.log("la url es "+urlBase + urlFiliatorioRun);
                         var parametros = { 
                             "idPaciente" :idPacienteJs ,
                             "nombre" :  $("#txtNombre").val().trim(),
@@ -175,7 +175,7 @@
                         $.ajax({
                             type: "POST",
                             dataType: "json",
-                            url: urlFiliatorioRun,
+                            url: urlBase + urlFiliatorioRun,
                             data: parametros,
                             success:  function (data) {                                    
                                 if(!data.valido){
