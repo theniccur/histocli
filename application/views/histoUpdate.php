@@ -115,7 +115,7 @@
                                                             }, 2000);
                                                     },
                                             onhide: function(dialogRefh){
-                                                window.location = urlBase+'fichapacientes';
+                                                window.location = urlBase+'histo/load_histo/'+idPacienteJs;
                                             },
                                             type: BootstrapDialog.TYPE_SUCCESS,
                                             title: 'Informaci&oacute;n',
@@ -132,7 +132,21 @@
                   }                                
                 }); 
              
-            $(document).ready(function () {                 
+            $(document).ready(function () {
+                switch(modo) {
+                    case 'alta':
+                        urlHistoRun = urlBase + '/histo/addHisto'; 
+                        break;
+                    case 'altaTrat':
+                        urlHistoRun = urlBase + '/histo/addTratHisto'; 
+                        break;
+                    case 'mod':
+                        urlHistoRun = urlBase + '/histo/modHisto'; 
+                        break;
+                    default:
+                        urlHistoRun = '';
+                }
+                            
                 $("#histoTitle").html("Historia clínica de "+ nombre+" "+apellido);
                 idPacienteJs =  <?php echo $idPaciente ;?>;  
                 cargarHisto();
@@ -157,9 +171,7 @@
                     if(cambioHisto){
                         $('#formHisto').jqxValidator('validate');                       
                     }
-                });
-		
-                
+                });               
             });
         </script>	
 </html>	
