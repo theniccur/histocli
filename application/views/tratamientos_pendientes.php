@@ -66,7 +66,6 @@
                                              <th class="col-xs-2">Profesional</th>
                                              <th class="col-xs-2">Turno</th>
                                              <th class="col-xs-2">Descripcion</th>
-                                             <th class="col-xs-3">Intervenciones</th>
                                          </tr>
                                      </thead>
                                      <tbody>
@@ -84,16 +83,6 @@
                                         echo    "<td>".$value->turno."</td>";
                                         echo    "<td>".$value->descripcion."</td>";                                         
                                         $ids="";
-                                        echo    "<td class='col-md-3'>";
-                                            foreach($value->intervenciones as $inter){
-                                                if(strlen($ids) > 0){
-                                                    $ids = $ids.",";
-                                                }
-                                                $ids = $ids.$inter->id_intervencion;
-                                                echo "<span class='badge badge-pill badge-info'>".$inter->intervencion."</span>";                                                
-                                                echo "&nbsp;";
-                                            }  
-                                        echo    "</td>";
                                         echo    "<td class='idTrat' style='display:none;'>".$value->id."</td>";
                                         echo    "<td class='idProf' style='display:none;'>".$value->id_profesional."</td>";
                                         echo    "<td class='turno' style='display:none;'>".$value->turno_original."</td>";
@@ -175,12 +164,11 @@
              var idTrat = $(this).closest('tr').children('td.idTrat').text();
              var prof = $(this).closest('tr').children('td.idProf').text();
              var descrip = $(this).closest('tr').children('td.descrip').text();
-             var inter = $(this).closest('tr').children('td.inter').text();
              var turno = $(this).closest('tr').children('td.turno').text(); 
              var idPacienteId =  <?php echo $paciente->idPaciente;?>; 
              var nombrePaciente = "<?php echo $paciente->nombre.' '.$paciente->apellido;?>"; 
              var url = urlBase + "tratamientos/asignarCITrat";         
-             var trat = {"id":idPacienteId,"nombre":nombrePaciente,"prof":prof,"descrip":descrip,"turno":turno,"inter":inter,"idTrat":idTrat}; 
+             var trat = {"id":idPacienteId,"nombre":nombrePaciente,"prof":prof,"descrip":descrip,"turno":turno,"idTrat":idTrat}; 
 
              $.ajax({type: "POST",
                  url: url,

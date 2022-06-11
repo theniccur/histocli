@@ -103,7 +103,6 @@ class Tratamientos extends CI_Controller {
         $data["nombre"] = $this->input->post('nombre');     
         $data["idTrat"] = $this->input->post('idTrat');
         $data["turno"] = $this->input->post('turno');
-        $data["inter"] = $this->input->post('inter');  
         $data["descrip"] = $this->input->post('descrip');  
         $data["prof"] = $this->input->post('prof');  
         $rand = rand(1,1000000);
@@ -153,7 +152,6 @@ class Tratamientos extends CI_Controller {
         $fecha = $fecha." ".$hora.":".$min.":".$seg;
         
         $data["profesional"] = $this->input->post('profesional');
-        $data["intervenciones"] = $this->input->post('intervenciones');
         $data["descripcion"] = $this->input->post('descripcion');
         $data["turno"] = $fecha;
         $data["paciente"] = $this->session->userdata($clave);
@@ -182,7 +180,6 @@ class Tratamientos extends CI_Controller {
         $seg = $horaArray[2];
         $fecha = $fecha." ".$hora.":".$min.":".$seg;
         $data["turno"] = $fecha;
-        $data2["inter"] = $this->input->post('inter');  
         $data2["idTrat"] = $idTrat;
         $data["descripcion"] = $this->input->post('descrip');  
         $data["id_profesional"] = $this->input->post('prof'); 

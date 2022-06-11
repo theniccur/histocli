@@ -1,5 +1,6 @@
 function newAnamnesis(){
-    var urlBase = "<?php echo base_url(); ?>";
+    //var urlBase = "<?php echo base_url(); ?>";
+    console.log("nueva anamnesis urlbase "+urlBase);
     cambioAnamnesis = false;
     urlAnamnesisRun = urlBase + 'histo/add_anamnesis';
     $("#txtPatologicos").val(null);
@@ -24,6 +25,7 @@ function newAnamnesis(){
 };
 
 function loadAnamnesis(){
+    console.log("load");
     //traigo los datos anamnesis del paciente
     $.ajax({async: false,
             type: "POST",
@@ -73,11 +75,16 @@ function loadAnamnesis(){
         }        
         
     }else{
+        console.log("nueva anam");
         newAnamnesis();
     }
 };
 function cargarAnamnesis(){
     if(idPacienteJs === 0){
+        console.log("nuevo");
         newAnamnesis();
-    }else loadAnamnesis();  
+    }else{
+        console.log("refresh");
+        loadAnamnesis();
+    }  
 };

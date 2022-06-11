@@ -188,7 +188,6 @@ class Tratamientos_model extends CI_Model{
     public function agregar_tratamiento_paciente($data){
         $paciente = $data["paciente"];
         $idPaciente = $paciente['idPaciente'];
-        $IdsIntervenciones =  $data["intervenciones"];  
         $idProfesional =  $data["profesional"];  
         $descripcion =  $data["descripcion"];        
         $turno =  $data["turno"];
@@ -205,15 +204,8 @@ class Tratamientos_model extends CI_Model{
         $this->db->trans_complete();
         
         if($insert_id != null){
-            foreach ($IdsIntervenciones as $i) {
-                $insertar_trat_paciente_inter = array('id_intervencion' => $i,
-                                                  'id_trat_paciente' => $insert_id);            
-                $this->db->insert('trat_paciente_inter',$insertar_trat_paciente_inter); 
-            }
-                      
             return array('idPaciente'=>$idPaciente);
-          }else return array('valido'=>false,'id' => 0);
-                
+          }else return array('valido'=>false,'id' => 0);                
         }
         
  public function eliminar_tratamientos_paciente($idTrat){
@@ -235,21 +227,10 @@ class Tratamientos_model extends CI_Model{
     public function update_tratamientos_paciente($data2,$data){        
             $this->db->where('id', $data2["idTrat"]);    
             $resul = $this->db->update('trat_paciente', $data); 	
-            $validar = false;
-             if($resul){
-                $this->db->where('id_trat_paciente',$data2["idTrat"]); 
-                $this->db->delete('trat_paciente_inter');
-                 if ($this->db->_error_message()) {
+            $validar = true;
+            if ($this->db->_error_message()) {
                         $validar = false;                
-                 } else {
-                     foreach ($data2["inter"] as $i) {
-                        $insertar_trat_paciente_inter = array('id_intervencion' => $i,
-                                                          'id_trat_paciente' => $data2["idTrat"]);            
-                        $this->db->insert('trat_paciente_inter',$insertar_trat_paciente_inter); 
-                    }
-                        $validar = true;                    
                  } 
-             }
              if($validar){
                  return array('valido'=>true,
                                'id' => $data2["idTrat"] );

@@ -129,6 +129,8 @@
                     animationDuration: 500,  
                     //aca agregar una rule para validar de que se haya ingresado un paciente..eu el idPaciente !=null
                     onSuccess: function(){
+                        console.log(urlAnamnesisRun);
+                        console.log(idPacienteJs);
                         var parametros = { 
                             "idPaciente" :idPacienteJs ,
                             "patologicos" :  $("#txtPatologicos").val().trim(),
@@ -146,7 +148,7 @@
                             dataType: "json",
                             url: urlAnamnesisRun,
                             data: parametros,
-                            success:  function (data) {                                    
+                            success:  function (data) { 
                                 if(!data.valido){
                                     //idPacienteJs = 0;
                                     cargarAnamnesis();
@@ -189,7 +191,7 @@
              
             $(document).ready(function () { 
                 var nombre = "<?php echo $nombre;?>";                
-                idPacienteJs =  <?php echo $idPaciente ;?>;                    
+                idPacienteJs =  <?php echo $idPaciente ;?>; 
                 $("#anamnesisTitle").html("Anamnesis de "+ nombre);
                 cargarAnamnesis();
             // FORM ANAMNESIS ---------------------------------------------------------   
@@ -221,7 +223,8 @@
                    window.history.back();
                 });
 
-                $('#btnAnamnesis').on('click', function(){			
+                $('#btnAnamnesis').on('click', function(){	
+                    urlBase = "<?php echo base_url(); ?>";
                     if(cambioAnamnesis){
                         $('#formAnamnesis').jqxValidator('validate');                       
                     }

@@ -14,7 +14,6 @@
             var nombrePaciente;
             var clave;
             var profesionales;
-            var intervenciones;
             var source;
             var trat;
             var prof;
@@ -29,9 +28,7 @@
                 prof = "<?php echo $prof; ?>";                
                 descrip = "<?php echo preg_replace("/\r\n|\r|\n/",'\n',$descrip); ?>";
                 turno = "<?php echo $turno; ?>";
-                inter = "<?php echo $inter; ?>";               
                 clave = "<?php echo $clave; ?>";
-                inter = inter.split(",");       
             
                 //Obtener lista de profesionales ajax
                  $.ajax({
@@ -45,46 +42,6 @@
                 $.each(profesionales,function(key, value){
                     $("#profesional").append('<option value=' + value.idProf + '>' + value.nombre + '</option>');
                 });
-                //Obtener lista de intervenciones ajax
-                 $.ajax({
-                        async: false,
-                        url: "<?=base_url();?>intervenciones/load_intervenciones",
-                        success: function (data, status, xhr) {
-                            intervenciones = $.parseJSON(data);                            
-                        }
-                    });               
-                //cargar la lista de intervenciones
-                var dpto ="";
-                var intervencionSelect="";
-                var existe;
-                $.each(intervenciones,function(key, value){
-                    if(dpto != value.departamento){
-                        if(dpto.length!=0){
-                          intervencionSelect = intervencionSelect+' </optgroup>';
-                        }
-                         dpto = value.departamento;
-                         intervencionSelect = intervencionSelect+' <optgroup label='+value.departamento+'>';
-                     }  
-                     if(trat){  
-                         existe = true;
-                        for (var i = 0; i < inter.length; i++) {
-                            if(inter[i]==value.id_intervencion){
-                                intervencionSelect = intervencionSelect+' <option value=' + value.id_intervencion + ' selected="selected">' + value.nombre + '</option>';
-                                existe = false;
-                                break;
-                            }
-                        }
-                        if(existe){
-                            intervencionSelect = intervencionSelect+' <option value=' + value.id_intervencion + '>' + value.nombre + '</option>';
-                        }
-                     }else{
-                        intervencionSelect = intervencionSelect+' <option value=' + value.id_intervencion + '>' + value.nombre + '</option>';
-                    }
-                });
-                if(dpto.length!=0){
-                          intervencionSelect = intervencionSelect+' </optgroup>';
-                }
-                $("#intervencion").append(intervencionSelect);
               
                 $('#cancelar').on('click', function () {                
                     parent.history.back();
@@ -105,12 +62,12 @@
                 $('#aceptar').on('click', function () {  
                     if(!trat){
                         urlAjax = urlBase + "tratamientos/agregar_tratamientos";
-                        parametrosAjax = {"clave": clave,"profesional":$("#profesional").val(),"turno":$("#turno").find("input").val(),"intervenciones":$("#intervencion").val(),"descripcion":$("#descripcion").val()};
+                        parametrosAjax = {"clave": clave,"profesional":$("#profesional").val(),"turno":$("#turno").find("input").val(),"descripcion":$("#descripcion").val()};
                     }else{
                         urlAjax = urlBase + "tratamientos/editar_tratamientos_paciente/"+trat;
-                        parametrosAjax = {"prof":$("#profesional").val(),"turno":$("#turno").find("input").val(),"inter":$("#intervencion").val(),"descrip":$("#descripcion").val()};
+                        parametrosAjax = {"prof":$("#profesional").val(),"turno":$("#turno").find("input").val(),"descrip":$("#descripcion").val()};
                     }    
-                     if(!$("#turno").find("input").val() || !$("#profesional").val() ||(!$("#descripcion").val()&&!$("#intervencion").val())){
+                     if(!$("#turno").find("input").val() || !$("#profesional").val() ||!$("#descripcion").val()){
                           BootstrapDialog.show({
                             type:BootstrapDialog.TYPE_WARNING,
                             title: 'Atenci&oacute;n!',
@@ -157,12 +114,7 @@
                                     <label>Profesional:</label>
                                     <select id="profesional" class="form-control selectpicker" data-live-search="true" title="Seleccione un Profesional..." data-width="70%">                                        
                                     </select>
-                                </div>                                
-                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                                    <label>Intervenci&oacute;n:</label>
-                                    <select id="intervencion" class="form-control selectpicker" data-live-search="true" title="Seleccione intervenci&oacute;n..." multiple data-selected-text-format="count > 2" data-size="10" data-width="70%">                                        
-                                    </select>
-                                </div> 
+                                </div>
                             </div>
                             <div class="form-group row">
                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
