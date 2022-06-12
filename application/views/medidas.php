@@ -9,9 +9,6 @@
                             <div class="col-lg-6">
                                 <h4><span id="medidasTitle"></span></h4>
                             </div>
-                            <div class="col-lg-6">
-                                <button id="nuevaMedida" type="button" class="btn btn-danger col-lg-offset-10"><i class="fa fa-2x fa-plus"></i></button>                                    
-                            </div>
                         </div>
                     </div>
                     <div class="panel-body">
@@ -43,7 +40,14 @@
                             </div>
                         </div>
                     </div>
-                    <div class="panel-footer">                                    
+                    <div class="panel-footer"> 
+                        <div class="row">
+                            <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12">
+                                <button id="nuevaMedida" type="button" class="btn btn-primary" >Agregar</button>
+                                <button id="volver" type="button" class="btn btn-primary" >Volver</button>
+                            </div>
+                            <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>              
+                        </div>
                     </div>                                 
                 </div>                                 
             </div>
@@ -123,7 +127,7 @@
                                     </div>
                                 </div>
                                 <div class="modal-footer">
-                                    <button id="btnMedida" type="button" class="btn btn-primary">Aceptar</button>
+                                    <button id="btnMedida" type="button" class="btn btn-primary">Guardar</button>
                                     <button id="btnCancelMedida" type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
                                 </div>
                             </div>
@@ -145,7 +149,9 @@
              var urlBase = "<?php echo base_url(); ?>";
              var idPacienteJs = 0; 
              var idMedida; 
-             
+             $('#volver').on('click', function () {                
+                    window.location.href = "<?php echo base_url().'fichapacientes';?>";
+                });
             $(document).ready(function () { 
                 idPacienteJs =  <?php echo $idPaciente ;?>;
                 var nombre = "<?php echo $nombre;?>";  

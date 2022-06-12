@@ -31,9 +31,6 @@
                                         <div class="col-lg-6">
                                             <h4>Historia Clínica de <b><?php echo $paciente->nombre.' '.$paciente->apellido;?></b> </h4>
                                         </div>
-                                        <div class="col-lg-6">
-                                            <button id="nuevaHisto" type="button" data-toggle="tooltip" title="Nueva historia clínica" class="btn btn-danger col-lg-offset-11"><i class="fa fa-2x fa-plus"></i></button>                                    
-                                        </div>
                                     </div>
                                 </div>
                                 <div class="panel-body">
@@ -50,7 +47,16 @@
                                             <tbody id="tratBody"></tbody>
                                         </table>
                                     </div>
-                                </div>                               
+                                </div>  
+                                <div class="panel-footer"> 
+                                    <div class="row">
+                                        <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12">
+                                            <button id="nueva_historia" type="button" class="btn btn-primary" >Agregar</button>
+                                            <button id="volver" type="button" class="btn btn-primary" >Volver</button>
+                                        </div>
+                                        <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>              
+                                    </div>
+                                </div>                            
                             </div> 
                         </div>
                     </div>                        
@@ -67,7 +73,10 @@
              var idPacienteJs = 0; 
              var tratamientos;
                        
-
+            $('#volver').on('click', function () {                
+                    window.location.href = "<?php echo base_url().'fichapacientes';?>";
+                });
+                
             $(document).ready(function () { 
                                 
                 idPacienteJs =  <?php echo $idPaciente ;?>;                    
@@ -101,7 +110,6 @@
                      content +="<td>"+value.profesional+"</td>";                    
                      content +="<td class='idHisto' style='display:none;'>"+value.id+"</td>";
                      content +="<td class='idProf' style='display:none;'>"+value.id_profesional+"</td>";
-                     content +="<td class='idsInter' style='display:none;'>"+interIds+"</td>";
                      content +="</tr>";                    
                 });
                 if(!content){
