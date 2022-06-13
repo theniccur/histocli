@@ -1,4 +1,17 @@
+function pantallaEdicion(){
+    var arrayPaciente = {"id":idPacienteJs,"nombre":nombrePaciente}; 
+    var url = urlBase + "tratamientos/asignarCI";
+    $.ajax({type: "POST",
+        url: url,
+        data: arrayPaciente,
+        success: function(data){
+            window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>"+data.clave_random;
+        },
+        dataType: "json"
+    });
+}
 function loadMedida(){
+    pantallaEdicion();
     valido_fecha_medida = true;
     cambioMedida = false;
     urlMedidasRun = urlBase + 'histo/update_medida';
@@ -26,7 +39,9 @@ function loadMedida(){
     $("#txtPantorrilla").val(jsonMedida.pantorrilla);
     $("#txtTobillo").val(jsonMedida.tobillo);
 }
+
 function newMedida(){
+    pantallaEdicion();
     valido_fecha_medida = true;
     cambioMedida = false;
     urlMedidasRun = urlBase + 'histo/add_medida';

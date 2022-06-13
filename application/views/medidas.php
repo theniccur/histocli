@@ -201,7 +201,7 @@
                    $("#nuevaMedida").click(function() {
                         if(idPacienteJs !==0){
                                 newMedida();                        
-                                $("#medidasModal").modal();
+                              //  $("#medidasModal").modal();                              
                                 $("#medidasModalLabel").html("Nueva Medida");
                         }else{
                             BootstrapDialog.show({
@@ -217,21 +217,7 @@
                         }
                         
                     });     
-                    $('#fec_medida').change(function(){
-                        valido_fecha_medida = dateValidatorNN($(this));
-                        $('#formMedidas').jqxValidator('validateInput', '#fec_medida'); 
-                    });                    
-                    $('#btnMedida').on('click', function(){			
-                            if(cambioMedida){
-                                $('#formMedidas').jqxValidator('validate');
-                                tableMedidas.ajax.reload(null);
-                            }
-                    }); 
-                    $('#formMedidas input').change(function() { 
-                        if(cambioMedida===false){
-                            cambioMedida = true;
-                        }    
-                    });
+                   
             });
         </script>	
 </html>	
