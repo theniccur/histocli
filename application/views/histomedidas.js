@@ -1,14 +1,5 @@
 function pantallaEdicion(){
-    var arrayPaciente = {"id":idPacienteJs,"nombre":nombrePaciente}; 
-    var url = urlBase + "tratamientos/asignarCI";
-    $.ajax({type: "POST",
-        url: url,
-        data: arrayPaciente,
-        success: function(data){
-            window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>"+data.clave_random;
-        },
-        dataType: "json"
-    });
+    window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>";      
 }
 function loadMedida(){
     pantallaEdicion();
@@ -339,7 +330,7 @@ $('#tablaMedidas tbody').on( 'click', 'button.editarMedida', function (e) {
                     var rowData = table.row( parentRow ).data();
                     idMedida = rowData["id"];                    
                     loadMedida();                        
-                    $("#medidasModal").modal();
+                    //$("#medidasModal").modal();
                     $("#medidasModalLabel").html("Editar Medida");
                     tableMedidas.ajax.reload(null);
 
