@@ -139,9 +139,21 @@
                         var rowData = table.row( parentRow ).data();
                         idMedida = rowData["id"];                    
                         loadMedida();                        
-                        //$("#medidasModal").modal();
-                        tableMedidas.ajax.reload(null);                                                  
-                        window.location.href = "<?php echo base_url().'editar_medidas';?>";
+                        tableMedidas.ajax.reload(null);                                          
+                       
+                        //cargar la pagina de edicion
+                        var pacienteArray = {"id":idMedida}; 
+                        var url = urlBase + "editar_medidas/medidaCI";
+                        $.ajax({type: "POST",
+                            url: url,
+                            data: pacienteArray,
+                            success: function(data){
+                                window.location.href = "<?php echo base_url().'editar_medidas/load_editar_medidas/';?>"+data.clave_random;
+                            },
+                            dataType: "json"
+                        });
+                        
+                        return false;
 
                     });                    
             });

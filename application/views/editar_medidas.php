@@ -9,8 +9,11 @@
       
         <script>
             var urlBase = "<?php echo base_url(); ?>";            
-
+            var idMedida = 0;
             $(document).ready(function () {
+                idMedida =  <?php echo $idMedida ;?>;
+                if (idMedida !=== 0)
+                    $("#medidasModalLabel").html("Editar Medida");
 
                 $("#formMedidas").jqxValidator({        
                         hintType: 'label',
@@ -217,8 +220,7 @@
                     $('#cancelar').on('click', function () {                
                         parent.history.back();
                     });
-            
-            });
+                });
         </script>	
     </head>
     <style>
@@ -232,7 +234,7 @@
                 <div class="col-lg-10 col-md-10 col-sm-10 col-xs-12">                       
                     <div class="panel panel-default" id="fichaTabla">
                         <div class="panel-heading">
-                            <h4 id="medidasModalLabel"></h4>
+                            <h4 id="medidasModalLabel">Nueva Medida</h4>
                         </div>
                         <div class="panel-body"> 
                             <form id="formMedidas" role="form">
