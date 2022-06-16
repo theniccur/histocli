@@ -1,8 +1,4 @@
-function pantallaEdicion(){
-    window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>";      
-}
 function loadMedida(){
-    pantallaEdicion();
     valido_fecha_medida = true;
     cambioMedida = false;
     urlMedidasRun = urlBase + 'histo/update_medida';
@@ -32,7 +28,7 @@ function loadMedida(){
 }
 
 function newMedida(){
-    pantallaEdicion();
+    $("#medidasModalLabel").html("Nueva Medida");
     valido_fecha_medida = true;
     cambioMedida = false;
     urlMedidasRun = urlBase + 'histo/add_medida';
@@ -62,213 +58,6 @@ function newMedida(){
     $("#txtTobillo").val(null);
 }
 
-$("#formMedidas").jqxValidator({        
-    hintType: 'label',
-    animationDuration: 500,  
-    rules: [
-            {input: '#fec_medida', 
-                message: 'Fecha Incorrecta!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){                                
-                             return valido_fecha_medida;
-                        }
-            },
-            {input: '#txtBrazo', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtBusto', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtCintura', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtCaderaAlta', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtCaderaBaja', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtGluteos', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtMusloSuperior', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtMusloInferior', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtRodilla', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtPantorrilla', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            },
-            {input: '#txtTobillo', 
-                message: 'Valor Incorrecto!', 
-                action: 'keyup, blur', 
-                    rule: function(input, commit){ 
-                             var countComma = substr_count(input.val(), ',');
-                             var countDot = substr_count(input.val(), '.');
-                             if(countComma + countDot > 1 ){
-                                 return false;
-                             }
-                             return true;
-                        }
-            }
-        ],    
-    onSuccess: function(){                      
-        var parametros = { 
-            "idPaciente" :idPacienteJs ,
-            "idMedida" : idMedida,
-            "fecha" :  $("#fec_medida").val(),
-            "brazo": $("#txtBrazo").val(),
-            "busto": $("#txtBusto").val(),
-            "cintura": $("#txtCintura").val(),
-            "cadera_alta": $("#txtCaderaAlta").val(),
-            "cadera_baja": $("#txtCaderaBaja").val(),
-            "gluteos": $("#txtGluteos").val(),
-            "muslo_superior": $("#txtMusloSuperior").val(),
-            "muslo_inferior": $("#txtMusloInferior").val(),
-            "rodilla": $("#txtRodilla").val(),
-            "pantorrilla": $("#txtPantorrilla").val(),
-            "tobillo": $("#txtTobillo").val()
-        };                                    
-        $.ajax({
-            type: "POST",
-            dataType: "json",
-            url: urlMedidasRun,
-            data: parametros,
-            success:  function (data) {  
-                tableMedidas.ajax.reload(null);
-                if(!data.valido){
-                    BootstrapDialog.show({
-                            type: BootstrapDialog.TYPE_DANGER,
-                            title: 'Error!!',
-                            message: 'Los cambios no pudieron ser salvados',
-                            draggable: true,								
-                            buttons: [{
-                                        label: 'Ok',
-                                        action: function(dialogRef){dialogRef.close();}
-                                      }]
-                    });
-                }else{
-                    tableMedidas.ajax.reload(null);
-                    $('#medidasModal').modal('hide');
-                    //cargarMedidas();
-//                    BootstrapDialog.show({
-//                            onshown: function(dialogRef){
-//                                            setTimeout(function(){                                                
-//                                                $('#medidasModal').modal('hide');
-//                                                dialogRef.close();
-//                                            }, 2000);
-//                                    },
-//                            type: BootstrapDialog.TYPE_SUCCESS,
-//                            title: 'Informaci&oacute;n',
-//                            message: 'Los cambios fueron salvados satisfactoriamente',
-//                            draggable: true,								
-//                            buttons: [{
-//                                        label: 'Ok',
-//                                        action: function(dialogRef){
-//                                            dialogRef.close();
-//                                            $('#medidasModal').modal('hide');
-//                                        }
-//                                    }]
-//                    });                                                                															   
-                }
-           }
-        });
-  }                                
-}); 
 
 $('#tablaMedidas tbody').on( 'click', 'button.eliminarMedida', function (e) { 
 
@@ -321,18 +110,5 @@ $('#tablaMedidas tbody').on( 'click', 'button.eliminarMedida', function (e) {
                     tableMedidas.ajax.reload(null);
 
 }); 
-$('#tablaMedidas tbody').on( 'click', 'button.editarMedida', function (e) { 
 
-                    e.preventDefault();                              
-
-                    var table = $('#tablaMedidas').DataTable();
-                    var parentRow = $(this).parent().parent();
-                    var rowData = table.row( parentRow ).data();
-                    idMedida = rowData["id"];                    
-                    loadMedida();                        
-                    //$("#medidasModal").modal();
-                    $("#medidasModalLabel").html("Editar Medida");
-                    tableMedidas.ajax.reload(null);
-
-}); 
 

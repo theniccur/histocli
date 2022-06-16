@@ -315,7 +315,7 @@ class Histo extends CI_Controller {
         $resultado = $this->Histo_model->get_histo($idPaciente);      
         echo json_encode($resultado);
     }
-    function load_editar_medida($)
+    function load_editar_medida()
 	{   
             $this->load->view('encabezado');
             $this->load->view('editar_medidas');               
