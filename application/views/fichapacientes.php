@@ -128,7 +128,17 @@
                 
            }            
          $('#pacientes tbody').on('click', '.btn-datos', function (e) {
-             window.location.href = "<?php echo base_url().'fichapacientes/load_filiatorio/';?>"+paciente;
+             var pacienteArray = {"id":paciente,"nombreApe":pacienteNombre}; 
+             var url = urlBase + "fichapacientes/pacienteCI";
+             $.ajax({type: "POST",
+                 url: url,
+                 data: pacienteArray,
+                 success: function(data){
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_filiatorio/';?>"+data.clave_random;
+                 },
+                 dataType: "json"
+             });            
+            
              return false;
          });  
          $('#pacientes tbody').on('click', '.btn-anamnesis', function (e) {

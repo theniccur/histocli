@@ -53,11 +53,11 @@ class Fichapacientes extends CI_Controller {
         echo json_encode($resultado);
      }
 
-  function load_filiatorio($idPaciente)
+  function load_filiatorio($clave)
     {            
-        $data["idPaciente"] = $idPaciente;  
-        $this->load->view('encabezado');
-        $this->load->view('filiatorio',$data);               
+      $data =  $this->session->userdata($clave); 
+      $this->load->view('encabezado');
+      $this->load->view('filiatorio',$data);               
      } 
      
   function new_filiatorio()
