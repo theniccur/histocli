@@ -88,7 +88,7 @@
                     </div>
                     <div class="panel-footer">
                         <button id="btnFiliatorio" type="button" class="btn btn-primary">Guardar</button>
-                        <button id="btnCancelFiliatorio" type="button" class="btn btn-primary">Cancelar</button>                        
+                        <button id="btnCancelFiliatorio" type="button" class="btn btn-primary">Volver</button>                        
                     </div>
                 </div>
             </div>

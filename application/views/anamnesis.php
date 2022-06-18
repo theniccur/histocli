@@ -102,7 +102,7 @@
                     </div>
                     <div class="panel-footer">
                         <button id="btnAnamnesis" type="button" class="btn btn-primary">Guardar</button>
-                        <button id="btnCancelAnamnesis" type="button" class="btn btn-primary">Cancelar</button>
+                        <button id="btnCancelAnamnesis" type="button" class="btn btn-primary">Volver</button>
                     </div>                                
                 </div>                 
             </div>

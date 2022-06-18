@@ -136,7 +136,7 @@
                         <div class="panel-footer"> 
                             <div>
                                 <button id="aceptar" type="button" class="btn btn-primary">Guardar</button>
-                                <button id="cancelar" type="button" class="btn btn-primary" >Cancelar</button>
+                                <button id="cancelar" type="button" class="btn btn-primary" >Volver</button>
                             </div>
                         </div>
                     </div>                      
