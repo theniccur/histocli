@@ -62,12 +62,10 @@
 	    <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/css/dataTables.responsive.css" >             	
         
         <script type="text/javascript">             
-             var urlBase = "<?php echo base_url(); ?>";
-             var idPacienteJs = 0; 
+             var urlBase = "<?php echo base_url(); ?>";             
              var idMedida; 
-             $('#volver').on('click', function () {                
-                    window.location.href = "<?php echo base_url().'fichapacientes';?>";
-                });
+             var modo;
+
             $(document).ready(function () { 
                 idPacienteJs =  <?php echo $idPaciente ;?>;
                 var nombre = "<?php echo $nombre;?>";  
@@ -114,10 +112,30 @@
                                     }                                            
                                 ]                                                                                      
                     });   
+                    //tableMedidas.ajax.reload(null);
+                    $("#volver").click(function() {
+                        window.location.href = "<?php echo base_url().'fichapacientes';?>";
+                    });
                    $("#nuevaMedida").click(function() {
                         if(idPacienteJs !==0){
-                                window.location.href = "<?php echo base_url().'editar_medidas';?>";
-                                newMedida();                        
+                            idMedida = 0;     
+                            modo = "agregar";
+                            //cargar la pagina de edicion
+                            var medidaArray = {"id":idMedida,"modo":modo,"idPaciente":idPacienteJs}; 
+                            var url = urlBase + "editar_medidas/medidaCI";
+
+                            $.ajax({type: "POST",
+                                url: url,
+                                data: medidaArray, 
+                                dataType: "json",
+                                success: function(dataResul){
+                                        console.log(dataResul);
+                                        window.location.href = urlBase +'editar_medidas/load_editar_medidas/'+dataResul.clave_random;
+                                },
+                                error: function(xhr,status,error){
+                                    console.log("Hay error "+error);
+                                }
+                            });                                                       
                         }else{
                             BootstrapDialog.show({
                                 type: BootstrapDialog.TYPE_DANGER,
@@ -132,27 +150,29 @@
                         }                        
                     }); 
                     $('#tablaMedidas tbody').on( 'click', 'button.editarMedida', function (e) {    
-                        $("#medidasModalLabel").html("Editar Medida");
                         e.preventDefault();                          
                         var table = $('#tablaMedidas').DataTable();
                         var parentRow = $(this).parent().parent();
                         var rowData = table.row( parentRow ).data();
-                        idMedida = rowData["id"];                    
-                        loadMedida();                        
-                        tableMedidas.ajax.reload(null);                                          
-                       
+                        modo = "editar"
+                        idMedida = rowData["id"];
                         //cargar la pagina de edicion
-                        var pacienteArray = {"id":idMedida}; 
+                        var medidaArray = {"id":idMedida,"modo":modo,"idPaciente":idPacienteJs}; 
                         var url = urlBase + "editar_medidas/medidaCI";
                         $.ajax({type: "POST",
                             url: url,
-                            data: pacienteArray,
-                            success: function(data){
-                                window.location.href = "<?php echo base_url().'editar_medidas/load_editar_medidas/';?>"+data.clave_random;
+                            data: medidaArray, 
+                            dataType: "json",
+                            success: function(dataResul){
+                                console.log(dataResul);
+                                window.location.href = urlBase +'editar_medidas/load_editar_medidas/'+dataResul.clave_random;
                             },
-                            dataType: "json"
+                            error: function(xhr,status,error){
+                               console.log("Hay error "+error);
+                            }
                         });
-                        
+                        tableMedidas.ajax.reload(null);                                        
+
                         return false;
 
                     });                    

@@ -1,4 +1,5 @@
 function loadMedida(){
+    $("#medidasModalLabel").html("Editar Medida");
     valido_fecha_medida = true;
     cambioMedida = false;
     urlMedidasRun = urlBase + 'histo/update_medida';
