@@ -277,7 +277,7 @@
                                 });
                             }else{
                                 //parent.history.back();
-                                location.replace(document.referrer);
+                                location.replace(document.referrer); //haciendo así hace el back con el refresco de la pantalla
                             }
                         }
                     });
