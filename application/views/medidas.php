@@ -71,6 +71,7 @@
                 var nombre = "<?php echo $nombre;?>";  
                 $("#medidasTitle").html("Medidas de "+nombre+ " (en cm)");
                 
+                
                 //FORM MEDIDAS ------------------------------------------------------------
                 tableMedidas = $('#tablaMedidas').DataTable( {
                         "sAjaxSource":urlBase + "histo/get_medidas/" + idPacienteJs,
@@ -112,7 +113,6 @@
                                     }                                            
                                 ]                                                                                      
                     });   
-                    //tableMedidas.ajax.reload(null);
                     $("#volver").click(function() {
                         window.location.href = "<?php echo base_url().'fichapacientes';?>";
                     });
@@ -174,8 +174,7 @@
                         tableMedidas.ajax.reload(null);                                        
 
                         return false;
-
-                    });                    
+                    });     
             });
         </script>	
 </html>	

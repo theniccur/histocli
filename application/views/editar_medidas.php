@@ -276,7 +276,8 @@
                                                 }]
                                 });
                             }else{
-                                parent.history.back();
+                                //parent.history.back();
+                                location.replace(document.referrer);
                             }
                         }
                     });
