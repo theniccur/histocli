@@ -35,13 +35,15 @@
                                 </div>
                                 <div class="panel-body">
                                     <div class="row">
-                                        <table class="table table-hover" id="pendientes">
+                                        <table class="table table-hover" id="pendientes" style="width: 60%;" align="center">
                                             <thead>
                                                 <tr>
-                                                    <th></th>
                                                     <th>Fecha</th>
                                                     <th>Descripci&oacute;n</th>
                                                     <th>Profesional</th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
                                                 </tr>
                                             </thead>
                                             <tbody id="tratBody"></tbody>
@@ -65,17 +67,106 @@
     
 </body>
         <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/media/js/jquery.dataTables.js"></script>
-	<script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/js/dataTables.responsive.min.js"></script>
+	    <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/js/dataTables.responsive.min.js"></script>
         <script type="text/javascript" src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script>       
 
         <script type="text/javascript"> 
              var urlBase = "<?php echo base_url(); ?>";
+             var nombre = <?php echo $nombre; ?>
+             var apellido = <?php echo $apellido;?>
              var idPacienteJs = 0; 
              var tratamientos;
                        
             $('#volver').on('click', function () {                
                     window.location.href = "<?php echo base_url().'fichapacientes';?>";
+            });
+
+            $("#nueva_historia" ).click(function() {
+                var histoParam = {"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
+                var urlCI = urlBase + "histo/histoCI";         
+
+                $.ajax({type: "POST",
+                    url: urlCI,
+                    data: histoParam,
+                    error: function(err){
+                                     if(err.status == 200){
+                                         console.log('no hay error'); 
+                                     }else{
+                                        console.log('hay error ');
+                                        console.log(err);
+                                     } 
+                                 },  
+                    success: function(data){
+                        window.location.href = "<?php echo base_url().'histo/new_histo/';?>"+data.clave_random;
+                    },
+                    dataType: "json"
                 });
+            });
+
+            
+            $('#tratamientos tbody').on( 'click', 'button.eliminar', function (e) { 
+             var idHisto = $(this).closest('tr').children('td.idHisto').text();
+             BootstrapDialog.show({
+                 type: BootstrapDialog.TYPE_WARNING,
+                 title: 'Atenci&oacute;n!!',
+                 message: "¿Confirma eliminar la historia clínica seleccionada?",
+                 draggable: true,								
+                 buttons: [{
+                         label: 'Si',
+                         action: function(dialogRef){   
+                             var url = urlBase + "histo/eliminar_histo/"+idHisto;                                                     
+                             $.ajax({
+                                 type: "DELETE",
+                                 dataType: "json",
+                                 url: url,
+                                 error: function(err){
+                                     if(err.status == 200){
+                                         console.log('no hay error'); 
+                                         location.reload();
+                                     }else{
+                                        console.log('hay error');
+                                        BootstrapDialog.show({
+                                             type: BootstrapDialog.TYPE_DANGER,
+                                             title: 'Error!!',
+                                             message: 'No se pudo eliminar la historia clínica',
+                                             draggable: true,								
+                                             buttons: [{
+                                                     label: 'Ok',
+                                                     action: function(dialogRef){dialogRef.close();}
+                                                 }]
+                                         });  
+                                     } 
+                                 },                          
+                                 success:  function (data) {
+                                     if(!data.valido){
+                                         BootstrapDialog.show({
+                                             type: BootstrapDialog.TYPE_DANGER,
+                                             title: 'Error!!',
+                                             message: 'No se pudo eliminar la historia clínica',
+                                             draggable: true,								
+                                             buttons: [{
+                                                     label: 'Ok',
+                                                     action: function(dialogRef){dialogRef.close();}
+                                                 }]
+                                         });  
+                                     }else{                                                                   
+                                         //location.reload();
+                                         $('#pendientes').html(response);
+
+                                     }                                                            
+                                 }
+                             });
+                             dialogRef.close();
+                         }
+                     },
+                     {
+                         label: 'No',
+                         action: function(dialogRef){dialogRef.close();}
+                     }
+                 ]
+             });
+        
+         }); 
                 
             $(document).ready(function () { 
                                 
@@ -89,34 +180,32 @@
                                          console.log('no hay error'); 
                                      }else console.log('hay error ');
                                  },   
-                        success: function (data, status, xhr) {                              
-                            tratamientos = $.parseJSON(data);                            
+                        success: function (data, status, xhr) { 
+                            tratamientos = $.parseJSON(data);   
                         }
                     }); 
     
                 //cargar la tabla de tratamientos
-                var content;
-                var interIds;
-            
-                
+                var content="";
+         
                 //console.log('tratamientos ' + JSON.stringify(tratamientos) );
                 
                 $.each(tratamientos,function(key, value){                    
-                     interIds = "";
-                     content = "<tr>";
-                     content += "<td>botones</td>";
-                     content +="<td>"+value.fecha+"</td>";
-                     content +="<td>"+value.descrip_intervencion+"</td>";
-                     content +="<td>"+value.profesional+"</td>";                    
-                     content +="<td class='idHisto' style='display:none;'>"+value.id+"</td>";
-                     content +="<td class='idProf' style='display:none;'>"+value.id_profesional+"</td>";
-                     content +="</tr>";                    
+                    content += "<tr>";
+                    content +="<td>"+value.fecha+"</td>";
+                    content +="<td>"+value.descrip_intervencion+"</td>";
+                    content +="<td>"+value.profesional+"</td>"
+                    content +="<td class='idHisto' style='display:none;'>"+value.id+"</td>";
+                    content +="<td class='idProf' style='display:none;'>"+value.id_profesional+"</td>";
+                    content +="<td><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td>";
+                    content +="<td><button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button></td>";                                       
+                    content +="<td><button type='button' class='verFotos btn btn-outline' data-toggle='tooltip' title='Ver fotos'><i class='fa fa-camera-retro fa-lg' style='color:#286090'></i></button></td>";                                       
+                    content +="</tr>";                    
                 });
                 if(!content){
                   content = "<div>No se registran tratamientos realizados</div>";  
                 }
                 $("#tratBody").append(content);
-                
             });
         </script>	
 </html>	

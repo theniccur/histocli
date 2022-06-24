@@ -25,7 +25,16 @@ class Histo extends CI_Controller {
         echo json_encode($anamnesis); 
 	 
     }
-    
+    function eliminar_histo($idHisto){
+        
+        $resultado = $this->Histo_model->eliminar_histo($idHisto); 
+        return json_encode($resultado);   
+        
+       //echo '<pre>';
+        //print_r(json_encode($filiatorio));        
+       //var_dump(json_encode($filiatorio));
+       //exit;	        
+    }
     function get_filiatorio(){
         $id = $this->input->post('idPacienteJs');  
         
@@ -52,14 +61,25 @@ class Histo extends CI_Controller {
             $this->load->view('encabezado');
             $this->load->view('histo',$data);               
          }
-                 
-    function new_histo()
-	{           
-            $data['idPaciente'] = $this->input->post('idPaciente');
-            $data['nombre'] = $this->input->post('nombre');
+          
+    function histoCI(){
+         
+            $data["idPaciente"] = $this->input->post('idPaciente');  
+            $data["nombre"] = $this->input->post('nombre');     
             $data['apellido'] = $this->input->post('apellido'); 
             $data['modo'] = "alta";
-            
+            $rand = rand(1,1000000);
+            $data["clave"] = $rand;
+             
+            $dataSession[$rand] = $data;
+            $this->session->set_userdata($dataSession);
+    
+            echo json_encode(array("clave_random"=>$rand));
+    } 
+
+    function new_histo($data)
+	{           
+            $data =  $this->session->userdata($clave);        
             $this->load->view('encabezado');
             $this->load->view('histoUpdate',$data);               
          }
@@ -312,7 +332,7 @@ class Histo extends CI_Controller {
         echo json_encode($resultado); 
     }
     function load_tratamientos($idPaciente){
-        $resultado = $this->Histo_model->get_histo($idPaciente);      
+        $resultado = $this->Histo_model->get_histo($idPaciente); 
         echo json_encode($resultado);
     }
     function load_editar_medida()

@@ -9,7 +9,25 @@ class Histo_model extends CI_Model{
 	    $this->load->database();
     }
 	
-	
+    public function eliminar_histo($idHisto){
+        
+        $this->db->where('id in (select id_turno from histo where id = '.$idHisto.')');
+        $this->db->delete('turno');
+        if ($this->db->_error_message()) 
+            return array('valido'=>false);
+           
+        $this->db->where('id',$idHisto);
+        $this->db->delete('histo');
+
+        if ($this->db->_error_message()) {
+         return array('valido'=>false);
+        } else if (!$this->db->affected_rows()) {
+            return array('valido'=>false);
+        } else {
+            return array('valido'=>true);
+        }
+
+    }
     public function get_anamnesis($idPaciente){
         
         $this->db->select("id,
@@ -189,26 +207,15 @@ class Histo_model extends CI_Model{
                          . "date_format(a.fecha,'%d/%m/%Y') fecha,"
                          . "a.descrip_intervencion,"
                          . "b.nombre profesional,"
-                         . "a.id_profesional,"
-                         . "null intervenciones ",false);
+                         . "a.id_profesional",false);
         $this->db->from("histo as a, profesional as b");
         $this->db->where("a.id_paciente = ".$id_paciente." and "
                        . "b.id = a.id_profesional");
         $this->db->order_by("a.fecha");
-        $query = $this->db->get();		
-	$histo = $query->result(); 
-        if($histo){
-            foreach ($histo as $row) {
-                $this->db->select("a.id, b.id id_intervencion, b.nombre intervencion",FALSE);
-                $this->db->where("c.id_histo = ".$row->id." and "
-                                . "a.id_trat_paciente = c.id and "
-                                . "b.id = a.id_intervencion");
-                $this->db->from("trat_paciente as c, trat_paciente_inter as a, intervencion as b");
-                $query = $this->db->get();
-                $row->intervenciones = $query->result();   
-            }
-        }
+        $query = $this->db->get();	
+	    $histo = $query->result();         
         return $histo;
+        //return $this->db->last_query();	--mostrar como arma la consulta
     }
 
 }

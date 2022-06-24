@@ -67,7 +67,7 @@
             var idPacienteJs = 0;  
             var urlHistoRun = null;             
             var nombre = "<?php echo $nombre;?>";     
-            var apellido = "<?php echo $appelido;?>";    
+            var apellido = "<?php echo $apellido;?>";    
             var modo = "<?php echo $modo;?>";
 
             $("#formHisto").jqxValidator({

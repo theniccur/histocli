@@ -234,13 +234,6 @@
 <script>
     var paciente;
          
-    $('#pacientes tbody').on( 'click', 'button.turno', function (e) { 
-        var tabla = $('#pacientes').DataTable();
-        var parentRow = $(this).parent().parent().parent().parent();
-        var rowData = tabla.row( parentRow ).data();        
-        
-        window.location.href = "<?php echo base_url().'calendar/turno_paciente/';?>"+rowData['idPaciente'];
-    });
     $('#pacientes tbody').on( 'click', 'button.historia', function (e) { 
         
         var tabla = $('#pacientes').DataTable();
