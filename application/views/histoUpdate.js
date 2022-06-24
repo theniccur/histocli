@@ -15,13 +15,8 @@ function loadAltaHisto(){
     today = dd+'/'+mm+'/'+yyyy;
     
     $("#fecha").val(today);
-    $("#txtPreliminar").val(null);
-    $("#txtTratamiento").val(null);
     $("#txtDiagnostico").val(null);
     $("#txtMedicamentos").val(null);
-    
-    
-    
     vSexo = null;
     $("#opcionMasculino").prop('checked', false);
     $("#opcionFemenino").prop('checked', false);
@@ -76,12 +71,6 @@ function cargarFiliatorio(){
     switch(modo) {
         case 'alta':
             loadAltaHisto()
-            break;
-        case 'altaTrat':
-            loadAltaTratHisto();
-            break;
-        case 'mod':
-            loadUpdateHisto(); 
             break;
         default:
             urlHistoRun = '';

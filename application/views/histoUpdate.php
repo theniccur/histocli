@@ -22,16 +22,7 @@
                                                 <label>Profesional:</label>
                                                 <select id="profesional" class="form-control selectpicker" data-live-search="true" title="Seleccione un Profesional..." data-width="70%">                                        
                                                 </select>
-                                            </div> 
-                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                                                <label>Intervenci&oacute;n:</label>
-                                                <select id="intervencion" class="form-control selectpicker" data-live-search="true" title="Seleccione intervenci&oacute;n..." multiple data-selected-text-format="count > 2" data-size="10" data-width="70%">                                        
-                                                </select>
-                                            </div> 
-                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                                                <label>Descripci&oacute;n Preliminar: </label>
-                                                <textarea name="preliminar" id="txtPreliminar" class="form-control" rows="3"></textarea>                                                       
-                                            </div> 
+                                            </div>                                                                                     
                                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
                                                 <label>Descripci&oacute;n Tratamiento: </label>
                                                 <textarea name="tratamiento" id="txtTratamiento" class="form-control" rows="3"></textarea>                                                       
@@ -80,8 +71,6 @@
                             "idPaciente" :idPacienteJs ,
                             "fecha" :  $("#fecha").val(),
                             "profesional" : $("#profesional").val(),
-                            "intervencion" : $("#intervencion").val(),
-                            "preliminar" : $("#txtPreliminar").val().trim(),
                             "tratamiento" : $("#txtTratamiento").val().trim(),
                             "diagnostico" : $("#txtDiagnostico").val().trim(),
                             "medicamentos" : $("#txtMedicamentos").val().trim()
@@ -94,7 +83,7 @@
                             success:  function (data) {                                    
                                 if(!data.valido){
                                     //idPacienteJs = 0;
-                                    cargarHisto();
+                                    cargarFiliatorio();
                                     BootstrapDialog.show({
                                             type: BootstrapDialog.TYPE_DANGER,
                                             title: 'Error!!',
@@ -107,7 +96,7 @@
                                     });
                                 }else{                                   
                                     cambioHisto = false;
-                                    cargarHisto();
+                                    cargarFiliatorio();
                                     BootstrapDialog.show({
                                             onshown: function(dialogRef){
                                                             setTimeout(function(){
@@ -137,19 +126,13 @@
                     case 'alta':
                         urlHistoRun = urlBase + '/histo/addHisto'; 
                         break;
-                    case 'altaTrat':
-                        urlHistoRun = urlBase + '/histo/addTratHisto'; 
-                        break;
-                    case 'mod':
-                        urlHistoRun = urlBase + '/histo/modHisto'; 
-                        break;
                     default:
                         urlHistoRun = '';
                 }
                             
                 $("#histoTitle").html("Historia clínica de "+ nombre+" "+apellido);
                 idPacienteJs =  <?php echo $idPaciente ;?>;  
-                cargarHisto();
+                cargarFiliatorio();
             // FORM HISTO ---------------------------------------------------------                                    
                $('#rowHisto input').change(function() { 
                     if(cambioHisto===false){
@@ -163,7 +146,7 @@
                });
                
                $("#btnCancelHisto").click(function() {  
-                   cargarHisto();
+                cargarFiliatorio();
                    window.history.back();
                 });
 

@@ -235,13 +235,41 @@
     var paciente;
          
     $('#pacientes tbody').on( 'click', 'button.historia', function (e) { 
-        
         var tabla = $('#pacientes').DataTable();
         var parentRow = $(this).parent().parent().parent().parent();
         var rowData = tabla.row( parentRow ).data();      
+        var histoParam = {"idPaciente":rowData['idPaciente'],"nombre":'xx',"apellido":'xx'}; 
+        var urlCI = urlBase + "histo/histoCI";         
+
+                $.ajax({type: "POST",
+                    url: urlCI,
+                    data: histoParam,
+                    error: function(err){
+                                     if(err.status == 200){
+                                         console.log('no hay error'); 
+                                     }else{
+                                        console.log('hay error ');
+                                        console.log(err);
+                                     } 
+                                 },  
+                    success: function(data){
+                        window.location.href = "<?php echo base_url().'histo/load_histo/';?>"+data.clave_random;
+
+                    },
+                    dataType: "json"
+                });
+            });
+
+
+
+
+
+
+
+
+
+        
    
-        window.location.href = "<?php echo base_url().'histo/load_histo/';?>"+rowData['idPaciente'];
-    });    
     $('#pacientes tbody').on( 'click', 'button.tratamientos', function (e) { 
         
         var tabla = $('#pacientes').DataTable();

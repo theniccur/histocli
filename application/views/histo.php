@@ -72,8 +72,8 @@
 
         <script type="text/javascript"> 
              var urlBase = "<?php echo base_url(); ?>";
-             var nombre = <?php echo $nombre; ?>
-             var apellido = <?php echo $apellido;?>
+             var nombre = "<?php echo $paciente->nombre; ?>";
+             var apellido = "<?php echo $paciente->apellido;?>";
              var idPacienteJs = 0; 
              var tratamientos;
                        
@@ -181,10 +181,9 @@
                                      }else console.log('hay error ');
                                  },   
                         success: function (data, status, xhr) { 
-                            tratamientos = $.parseJSON(data);   
+                            tratamientos = $.parseJSON(data);  
                         }
                     }); 
-    
                 //cargar la tabla de tratamientos
                 var content="";
          
