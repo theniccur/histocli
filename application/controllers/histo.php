@@ -69,7 +69,7 @@ class Histo extends CI_Controller {
             $data["idPaciente"] = $this->input->post('idPaciente');  
             $data["nombre"] = $this->input->post('nombre');     
             $data['apellido'] = $this->input->post('apellido'); 
-            $data['modo'] = "alta";
+
             $rand = rand(1,1000000);
             $data["clave"] = $rand;
              
@@ -81,9 +81,10 @@ class Histo extends CI_Controller {
 
     function new_histo($clave)
 	{           
-            $data =  $this->session->userdata($clave);        
+            $data =  $this->session->userdata($clave); 
+            $data['modo'] = "alta";       
             $this->load->view('encabezado');
-            $this->load->view('histoUpdate',$data);               
+            $this->load->view('histoABM',$data);               
          }
          
     function update_filiatorio()
@@ -121,8 +122,19 @@ class Histo extends CI_Controller {
         $resultado = $this->Histo_model->update_filiatorio($data,$id); 
         echo json_encode($resultado);
     }
-    
-   function add_filiatorio()
+    function add_histo(){
+        $data['id_paciente'] = $this->input->post('idPaciente');
+        $data['fecha'] = $this->input->post('fecha');
+        $data['id_profesional'] = $this->input->post('profesional');
+        $data['tratamiento'] = $this->input->post('tratamiento');
+        $data['diagnostico'] = $this->input->post('diagnostico');
+        $data['medicacion'] = $this->input->post('medicamentos');
+        $data['descrip_intervencion'] = $this->input->post('intervencion');
+
+        $resultado = $this->Histo_model->add_histo($data); 
+        echo json_encode($resultado);
+    }
+    function add_filiatorio()
     {
         $data['nombre'] = $this->input->post('nombre');
         $data['apellido'] = $this->input->post('apellido'); 

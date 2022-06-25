@@ -146,6 +146,19 @@ class Histo_model extends CI_Model{
               }else return array('valido'=>false,'id' => $id);
         }  
 
+    public function add_histo($data){
+        $insert_id = null;
+	    $this->db->trans_start();
+        $this->db->insert('histo',$data);
+        $insert_id = $this->db->insert_id();
+        $this->db->trans_complete();
+         
+//aca devolver el id del paciente 
+         if($insert_id != null){
+            return array('valido'=>true,
+                           'id' => $insert_id );
+          }else return array('valido'=>false,'id' => 0);    }
+
     public function add_anamnesis($data)
     {
 		//array es de objetos con flechita $data->start;

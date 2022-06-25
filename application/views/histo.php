@@ -178,7 +178,9 @@
                          error: function(err){
                                      if(err.status == 200){
                                          console.log('no hay error'); 
-                                     }else console.log('hay error ');
+                                     }else{
+                                        console.log('hay error ');                                        
+                                     } 
                                  },   
                         success: function (data, status, xhr) { 
                             tratamientos = $.parseJSON(data);  
