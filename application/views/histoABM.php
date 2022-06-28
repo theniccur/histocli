@@ -5,7 +5,7 @@
             <div id="page-wrapper">                    
                 <div class="panel panel-default" id="anamnesis">
                     <div class="panel-heading">
-                        <h4><span id="histoTitle"></span></h4>
+                        <h4><span id="histoTitle">Historia clínica de <?php echo $nombre;?>  <?php echo $apellido;?></span></h4>
                     </div>
                     <div class="panel-body">
                         <div id="rowHisto"  class="row">                                        
@@ -13,18 +13,18 @@
                                     <fieldset>                                                
                                         <div class="form-group">
                                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                                                <label>Fecha:</label>
+                                                <label>* Fecha:</label>
                                                 <div class="input-group date">
                                                     <input id="fecha" name="fecha" class="form-control input-append date" data-date-format="dd/mm/yyyy"><span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
                                                 </div>
                                             </div>
                                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                                                <label>Profesional:</label>
+                                                <label>* Profesional:</label>
                                                 <select id="profesional" class="form-control selectpicker" data-live-search="true" title="Seleccione un Profesional..." data-width="70%">                                        
                                                 </select>
                                             </div>  
                                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                                                <label>Descripci&oacute;n Intervenci&oacute;n: </label>
+                                                <label>* Descripci&oacute;n Intervenci&oacute;n: </label>
                                                 <textarea name="intervencion" id="txtIntervencion" class="form-control" rows="3"></textarea>                                                       
                                             </div>                                                                                   
                                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
@@ -36,13 +36,14 @@
                                                 <textarea name="diagnostico" id="txtDiagnostico" class="form-control" rows="3"></textarea>                                                       
                                             </div>                                            
                                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                                                  <label>Medicamentos</label>
+                                                  <label>Medicamentos:</label>
                                                 <textarea name="medicamentos" id="txtMedicamentos" class="form-control" rows="3"></textarea>                                                       
                                             </div>
                                         </div>
                                     </fieldset>
                             </form>
                         </div>
+                        (* campos obligatorios)
                     </div>
                     <div class="panel-footer">
                         <button id="btnGuardarHisto" type="button" class="btn btn-primary">Guardar</button>
@@ -52,9 +53,11 @@
             </div>
         </div>
     </body>
+    <head>
         <script type="text/javascript" src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script>       
-        <script type="text/javascript" src="<?=base_url();?>application/views/histoUpdate.js"></script>  
-      
+        <script type="text/javascript" src="<?=base_url();?>application/views/dataValidator.js"></script>  
+        <script type="text/javascript" src="<?=base_url();?>js/bootstrap-datepicker-master/js/bootstrap-datepicker.js"></script>       
+
         <script type="text/javascript">    
             var cambioHisto = false;
             var jsonHisto = null;
@@ -64,10 +67,59 @@
             var nombre = "<?php echo $nombre;?>";     
             var apellido = "<?php echo $apellido;?>";    
             var modo = "<?php echo $modo;?>";
+          
+            $(document).ready(function () {
+                 //Obtener lista de profesionales ajax
+                 $.ajax({
+                        async: false,
+                        url: "<?=base_url();?>tratamientos/load_profesionales",
+                        success: function (data, status, xhr) {
+                            profesionales = $.parseJSON(data);                            
+                        }
+                    });               
+                //cargar la lista de profesinales
+                $("#profesional").append('<option value="0">Seleccione...</option>');
+                $.each(profesionales,function(key, value){
+                    $("#profesional").append('<option value=' + value.idProf + '>' + value.nombre + '</option>');
+                });
+
+                $('.input-group.date').datepicker({
+                        format: "dd/mm/yyyy",
+                        language: "es",
+                        clearBtn: true,
+                        autoclose: true,
+                        startDate: '01/01/1900',
+                        endDate: '01/01/5000'
+                    });
 
             $("#formHisto").jqxValidator({
                     hintType: 'label',
                     animationDuration: 500,  
+                    rules: [
+                            {input: '#fecha', 
+                            message: 'Fecha Incorrecta!', 
+                            action: 'keyup, blur', 
+                                rule: function(input, commit){  
+                                    var valid = dateValidatorNN($('#fecha'));
+                                     return valid;
+                                }
+                            },
+                            {input: '#fecha', 
+                                message: 'Debe ingresar una fecha!', 
+                                action: 'keyup, blur', 
+                                rule: 'required' },
+                            {input: '#profesional', 
+                                message: 'Debe ingresar una profesional!', 
+                                action: 'keyup, blur', 
+                                rule: function(input,commit){
+                                    return $("#profesional").val();
+                                } 
+                            },
+                            {input: '#txtIntervencion', 
+                                message: 'Debe ingresar un valor', 
+                                action: 'keyup, blur', 
+                                rule: 'required'}
+                    ] ,
                     onSuccess: function(){
                         var parametros = { 
                             "idPaciente" :idPacienteJs ,
@@ -77,16 +129,15 @@
                             "diagnostico" : $("#txtDiagnostico").val().trim(),
                             "medicamentos" : $("#txtMedicamentos").val().trim(),
                             "intervencion" : $("#txtIntervencion").val().trim()                           
-                        };                                    
+                        }; 
                         $.ajax({
                             type: "POST",
                             dataType: "json",
                             url: urlHistoRun,
-                            data: parametros,
+                            data: parametros,                            
                             success:  function (data) {                                    
                                 if(!data.valido){
                                     //idPacienteJs = 0;
-                                    //cargarFiliatorio();
                                     BootstrapDialog.show({
                                             type: BootstrapDialog.TYPE_DANGER,
                                             title: 'Error!!',
@@ -99,7 +150,6 @@
                                     });
                                 }else{                                   
                                     cambioHisto = false;
-                                   // cargarFiliatorio();
                                     BootstrapDialog.show({
                                             onshown: function(dialogRef){
                                                             setTimeout(function(){
@@ -107,6 +157,7 @@
                                                             }, 2000);
                                                     },
                                             onhide: function(dialogRefh){
+                                                poner bien el redireccionamiento
                                                 window.location = urlBase+'histo/load_histo/'+idPacienteJs;
                                             },
                                             type: BootstrapDialog.TYPE_SUCCESS,
@@ -119,44 +170,47 @@
                                                     }]
                                     });                                                                															   
                                 }
-                           }
+                           },
+                           error: function(xhr,status,error){
+                                console.log(error);
+                            }
                         });
+                  },
+                  onError: function (){
+                      console.log("hay error onError");
                   }                                
                 }); 
              
-            $(document).ready(function () {
                 switch(modo) {
                     case 'alta':
-                        urlHistoRun = urlBase + '/histo/add_histo'; 
+                        urlHistoRun = urlBase + 'histo/add_histo'; 
+                        var today = new Date();
+                        var dd = String(today.getDate()).padStart(2, '0');
+                        var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+                        var yyyy = today.getFullYear();
+                        today = dd + '/' + mm + '/' + yyyy;
+                        $('#fecha').val(today);
                         break;
                     default:
                         urlHistoRun = '';
                 }
                             
-                $("#histoTitle").html("Historia clínica de "+ nombre+" "+apellido);
                 idPacienteJs =  <?php echo $idPaciente ;?>;  
             // FORM HISTO ---------------------------------------------------------                                    
-               $('#rowHisto input').change(function() { 
-                    if(cambioHisto===false){
-                        cambioHisto = true;
-                    }    
-               }); 
-               $('#rowHisto textarea').change(function() { 
-                    if(cambioHisto===false){
-                        cambioHisto = true;
-                    }    
-               });
-               
+              
                $("#btnCancelHisto").click(function() {  
                    window.history.back();
                 });
 
-                $('#btnGuardarHisto').on('click', function(){			
-                    if(cambioHisto){
+                $('#btnGuardarHisto').on('click', function(){	
+                    if(modo=='alta'){
                         $('#formHisto').jqxValidator('validate');                       
                     }
-                });               
+                    //else comprobar si los campos fueron modificados 
+                });     
+                         
             });
         </script>	
+    </head>
 </html>	
       

@@ -78,7 +78,7 @@ function dateValidator(evt){
     return result;
 }
 function dateValidatorNN(evt){
-    var ExpiryDate = evt.val(), //$("#fec_nac").val(),
+    var ExpiryDate = evt.val(), //$("#fec_nac"),
             objDate,  // date object initialized from the ExpiryDate string 
             mSeconds, // ExpiryDate in milliseconds 
             day,      // day 

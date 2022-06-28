@@ -132,6 +132,12 @@ class Histo extends CI_Controller {
         $data['descrip_intervencion'] = $this->input->post('intervencion');
 
         $resultado = $this->Histo_model->add_histo($data); 
+
+        //echo '<pre>';
+        //var_dump($resultado);
+        //print_r($resultado);      
+        //exit;
+            
         echo json_encode($resultado);
     }
     function add_filiatorio()

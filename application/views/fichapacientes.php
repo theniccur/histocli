@@ -197,6 +197,10 @@
     #pacientes td {
       white-space:inherit;
     }
+    .table-responsive{
+        height: 65%;
+    }
+
 </style>
 <body>
     <div id="wrapper">
