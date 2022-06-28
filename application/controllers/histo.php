@@ -123,8 +123,12 @@ class Histo extends CI_Controller {
         echo json_encode($resultado);
     }
     function add_histo(){
+        $fecha_temp = $this->input->post('fecha');
+        if(strlen($fecha_temp) > 0 ){
+           $fecha_temp = date_create_from_format('d/m/Y', $fecha_temp);
+           $data['fecha'] = date_format($fecha_temp, 'Y-m-d');
+        }else $data['fecha'] = null;  
         $data['id_paciente'] = $this->input->post('idPaciente');
-        $data['fecha'] = $this->input->post('fecha');
         $data['id_profesional'] = $this->input->post('profesional');
         $data['tratamiento'] = $this->input->post('tratamiento');
         $data['diagnostico'] = $this->input->post('diagnostico');

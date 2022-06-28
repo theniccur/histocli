@@ -157,8 +157,7 @@
                                                             }, 2000);
                                                     },
                                             onhide: function(dialogRefh){
-                                                poner bien el redireccionamiento
-                                                window.location = urlBase+'histo/load_histo/'+idPacienteJs;
+                                                location.replace(document.referrer); //haciendo así hace el back con el refresco de la pantalla
                                             },
                                             type: BootstrapDialog.TYPE_SUCCESS,
                                             title: 'Informaci&oacute;n',

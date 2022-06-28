@@ -19,6 +19,9 @@
         clear: both;
         margin-top: 40px;
     }
+    .table-responsive{
+        height: 65%;
+    }
 </style>
     <body>
 	<div id="wrapper">             
@@ -34,7 +37,7 @@
                                     </div>
                                 </div>
                                 <div class="panel-body">
-                                    <div class="row">
+                                    <div class="table-responsive">
                                         <table class="table table-hover" id="pendientes" style="width: 60%;" align="center">
                                             <thead>
                                                 <tr>
