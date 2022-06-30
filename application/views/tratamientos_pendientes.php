@@ -60,36 +60,43 @@
                                  <table class="table table-hover" id="pendientes">
                                      <thead>
                                          <tr>
-                                             <th class="col-xs-1"></th>
-                                             <th class="col-xs-1"></th>
-                                             <th class="col-xs-1"></th>
                                              <th class="col-xs-2">Profesional</th>
                                              <th class="col-xs-2">Turno</th>
                                              <th class="col-xs-2">Descripcion</th>
+                                             <th class="col-xs-1"></th>
+                                             <th class="col-xs-1"></th>
+                                             <th class="col-xs-1"></th>
                                          </tr>
                                      </thead>
                                      <tbody>
                                    <?php
-                                   foreach ($pendientes as $value) {
-                                       if($value->estado == "warning"){
-                                        echo "<tr class='danger'>";   
-                                       }else{ 
-                                        echo "<tr>";
-                                       }
-                                        echo    "<td><button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Pasar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button></td>"
-                                       . "<td><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td>"
-                                       . "<td><button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button></td>";                                       
-                                        echo    "<td>".$value->profesional ."</td>"    ;
-                                        echo    "<td>".$value->turno."</td>";
-                                        echo    "<td>".$value->descripcion."</td>";                                         
-                                        $ids="";
-                                        echo    "<td class='idTrat' style='display:none;'>".$value->id."</td>";
-                                        echo    "<td class='idProf' style='display:none;'>".$value->id_profesional."</td>";
-                                        echo    "<td class='turno' style='display:none;'>".$value->turno_original."</td>";
-                                        echo    "<td class='descrip' style='display:none;'>".$value->descripcion."</td>";
-                                        echo    "<td class='inter' style='display:none;'>".$ids."</td>";
-                                        echo "</tr>";
-                                    } 
+                                   if(count($pendientes) == 0){
+                                    echo "<tr>";
+                                    echo "<td valign='top' colspan='4' class='dataTables_empty'>No hay registros de turnos pendientes</td>";
+                                    echo "</tr>";
+                                   } else{
+                                            foreach ($pendientes as $value) {
+                                                if($value->estado == "warning"){
+                                                    echo "<tr class='danger'>";   
+                                                }else{ 
+                                                    echo "<tr>";
+                                                }
+                                                    echo    "<td>".$value->profesional ."</td>"    ;
+                                                    echo    "<td>".$value->turno."</td>";
+                                                    echo    "<td>".$value->descripcion."</td>"; 
+                                                    $ids="";
+                                                    echo    "<td class='idTrat' style='display:none;'>".$value->id."</td>";
+                                                    echo    "<td class='idProf' style='display:none;'>".$value->id_profesional."</td>";
+                                                    echo    "<td class='turno' style='display:none;'>".$value->turno_original."</td>";
+                                                    echo    "<td class='descrip' style='display:none;'>".$value->descripcion."</td>";
+                                                    echo    "<td class='inter' style='display:none;'>".$ids."</td>";
+                                                    echo    "<td><button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Pasar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button></td>"
+                                                    . "<td><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td>"
+                                                    . "<td><button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button></td>";                                       
+
+                                                    echo "</tr>";
+                                                }; 
+                                            }
                                    ?>
                                      </tbody>
                                  </table>

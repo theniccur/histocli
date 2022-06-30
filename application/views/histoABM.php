@@ -112,7 +112,9 @@
                                 message: 'Debe ingresar una profesional!', 
                                 action: 'keyup, blur', 
                                 rule: function(input,commit){
-                                    return $("#profesional").val();
+                                    if ($("#profesional").val()!= 0){
+                                         return true;
+                                    }else return false;
                                 } 
                             },
                             {input: '#txtIntervencion', 
