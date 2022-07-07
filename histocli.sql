@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 4.8.2
+-- version 4.8.5
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 15-06-2022 a las 15:42:26
--- Versión del servidor: 10.1.34-MariaDB
--- Versión de PHP: 5.6.37
+-- Tiempo de generación: 08-07-2022 a las 01:16:35
+-- Versión del servidor: 10.1.38-MariaDB
+-- Versión de PHP: 5.6.40
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET AUTOCOMMIT = 0;
@@ -21,8 +21,7 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `histocli`
 --
-create database histocli;
-use histocli;
+
 -- --------------------------------------------------------
 
 --
@@ -94,11 +93,12 @@ INSERT INTO `anamnesis` (`id`, `id_paciente`, `patologicos`, `rm`, `fisica`, `al
 (4, 18, 'patapataaaa', '', 2, 'p8y6fp98fZS', 1, 0, '8', 'al agua', ''),
 (5, 1, 'vejez milenaria', 'ninguno', 0, 'eces', 0, 2, '', '', ''),
 (6, 14, 'cosme', '', 0, 'carnivoro', 1, 3, '8', '', ''),
-(7, 15, 'lalala patologico', '', 0, '', 1, 1, '', '', ''),
+(7, 15, 'lalala patologico', '', 0, '', 0, 1, '', '', ''),
 (12, 13, '', '', 1, 'wewewe', 0, 0, '', '', ''),
 (13, 21, '', '', 2, '', NULL, NULL, '', '', ''),
 (14, 19, '', '', NULL, ';jh;iujh', NULL, 0, '', '', ''),
-(15, 22, '', '', NULL, '', NULL, 1, '', '', '');
+(15, 22, '', '', NULL, '', NULL, 1, '', '', ''),
+(16, 23, '', '', NULL, '', 1, NULL, '', '', '');
 
 -- --------------------------------------------------------
 
@@ -119,8 +119,8 @@ CREATE TABLE `ci_sessions` (
 --
 
 INSERT INTO `ci_sessions` (`session_id`, `ip_address`, `user_agent`, `last_activity`, `user_data`) VALUES
-('7b74cdf54d17d30fd2bf972d47102ede', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.5005.115 Safari/537.36', 1655089708, ''),
-('dbcedf3c25188e2e938cb2896ed210c7', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.5005.115 Safari/537.36', 1655154512, 'a:7:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"niccur\";s:5:\"clave\";s:40:\"f677a89b2e90b5f0b311db219e021c55470964e0\";s:6:\"acceso\";s:1:\"1\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"Nicolas\";s:8:\"apellido\";s:6:\"Nieves\";}i:823365;a:3:{s:10:\"idPaciente\";s:2:\"15\";s:6:\"nombre\";s:8:\"John Doe\";s:5:\"clave\";i:823365;}i:239960;a:8:{s:10:\"idPaciente\";s:2:\"15\";s:6:\"nombre\";s:8:\"John Doe\";s:6:\"idTrat\";N;s:5:\"turno\";N;s:5:\"inter\";N;s:7:\"descrip\";N;s:4:\"prof\";N;s:5:\"clave\";i:239960;}i:705903;a:3:{s:10:\"idPaciente\";s:1:\"4\";s:6:\"nombre\";s:11:\"Liam Neeson\";s:5:\"clave\";i:705903;}i:70466;a:3:{s:10:\"idPaciente\";s:2:\"18\";s:6:\"nombre\";s:11:\"Juan Pirulo\";s:5:\"clave\";i:70466;}i:688202;a:3:{s:10:\"idPaciente\";s:1:\"1\";s:6:\"nombre\";s:20:\"Mirta chiqui Legrand\";s:5:\"clave\";i:688202;}}');
+('6754418cfc61309f91ef0e74f0f045cf', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36', 1657235683, 'a:4:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"niccur\";s:5:\"clave\";s:40:\"f677a89b2e90b5f0b311db219e021c55470964e0\";s:6:\"acceso\";s:1:\"1\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"Nicolas\";s:8:\"apellido\";s:6:\"Nieves\";}i:800934;a:4:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:5:\"clave\";i:800934;}i:213593;a:4:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:6:\"homero\";s:8:\"apellido\";s:5:\"chino\";s:5:\"clave\";i:213593;}}'),
+('6ad843c4370fd910d3e67a3fcb1d1376', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36', 1656638728, 'a:6:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"niccur\";s:5:\"clave\";s:40:\"f677a89b2e90b5f0b311db219e021c55470964e0\";s:6:\"acceso\";s:1:\"1\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"Nicolas\";s:8:\"apellido\";s:6:\"Nieves\";}i:354981;a:4:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:5:\"clave\";i:354981;}i:894227;a:4:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:5:\"clave\";i:894227;}i:925873;a:4:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:5:\"clave\";i:925873;}i:415772;a:4:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:5:\"clave\";i:415772;}}');
 
 -- --------------------------------------------------------
 
@@ -310,23 +310,37 @@ CREATE TABLE `histo` (
   `id` int(20) NOT NULL,
   `id_turno` int(20) DEFAULT NULL,
   `id_profesional` int(20) NOT NULL,
-  `descrip_intervencion` text,
-  `descrip_preliminar` text,
+  `tratamiento` text,
+  `tags` varchar(500) DEFAULT NULL COMMENT 'hastags labels',
   `fecha` date NOT NULL COMMENT 'visualmente (front end) por medio de este campo es que se agrupan y se obtienen los registros de esta tabla.',
   `id_paciente` int(20) NOT NULL,
   `costo` decimal(15,2) NOT NULL DEFAULT '0.00' COMMENT 'el sistema sugerira el precio de la tabla de precios...si la intervencion no tiene precio o si se desea perzonalizar el precio se puede cambiar.\nsi el paciente paga por adelantado un tratamiento completo a precio de cabecera, puede informarse el costo en la primer sesion...y las demas lineas con costo 0cero\nEste campo se utiliza para comparar los pagos y saber el estado de cuenta del paciente.\nsi el costo hace referencia a un producto (crema) se muestra el total sumando las cantidades informadas',
   `moneda` int(1) NOT NULL DEFAULT '0',
   `medicacion` text,
-  `diagnostico` text
+  `diagnostico` text,
+  `descrip_intervencion` text NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COMMENT='tabla de tratamientos y consultas medicas';
 
 --
 -- Volcado de datos para la tabla `histo`
 --
 
-INSERT INTO `histo` (`id`, `id_turno`, `id_profesional`, `descrip_intervencion`, `descrip_preliminar`, `fecha`, `id_paciente`, `costo`, `moneda`, `medicacion`, `diagnostico`) VALUES
-(1, 0, 7, 'depilacion con cavix', 'esta muy peluda la zona jajaa', '2017-09-12', 17, '0.00', 0, NULL, NULL),
-(2, 0, 3, 'se aplica relleno hialuronico en 4 aplicaciones suaves', 'mirta tiene los cachetes flacidos y repugnantes', '0000-00-00', 2, '0.00', 0, NULL, NULL);
+INSERT INTO `histo` (`id`, `id_turno`, `id_profesional`, `tratamiento`, `tags`, `fecha`, `id_paciente`, `costo`, `moneda`, `medicacion`, `diagnostico`, `descrip_intervencion`) VALUES
+(15, 8, 7, 'descripcion1', NULL, '0000-00-00', 2, '0.00', 0, NULL, NULL, ''),
+(14, 9, 7, 'descripcion1', NULL, '0000-00-00', 2, '0.00', 0, NULL, NULL, ''),
+(16, NULL, 1, '', NULL, '0000-00-00', 14, '0.00', 0, '', '', 'sssss'),
+(17, NULL, 1, '', NULL, '0000-00-00', 14, '0.00', 0, '', '', 'intervencion descripcion'),
+(18, NULL, 1, '', NULL, '0000-00-00', 1, '0.00', 0, '', '', 'Mirta intervencion'),
+(27, NULL, 0, '', NULL, '2022-06-29', 15, '0.00', 0, '', '', 'ccddcd'),
+(20, NULL, 1, 'frente', NULL, '2022-06-28', 14, '0.00', 0, 'caca', 'feo', '#botox'),
+(21, NULL, 1, 'nada', NULL, '2022-06-14', 14, '0.00', 0, '', 'se tira pedos', '#botox #inyecion'),
+(22, NULL, 1, '', NULL, '2022-06-15', 14, '0.00', 0, '', 'kn', 'wwewewewewew'),
+(23, NULL, 1, '', NULL, '2022-06-08', 14, '0.00', 0, '', '', 'jjjjj'),
+(24, NULL, 1, '', NULL, '2022-06-28', 14, '0.00', 0, '', '', 'jjjjj'),
+(33, NULL, 1, 'levantamiento de cachete', NULL, '2022-06-30', 17, '0.00', 0, 'ibuprofeno cada 8hs', '', '#hialuronico'),
+(29, NULL, 6, '', NULL, '2022-06-29', 15, '0.00', 0, '', '', 'hggghhghhhg'),
+(34, NULL, 3, '', NULL, '2022-07-07', 24, '0.00', 0, '', '', 'fwqwqddwqdwqdwq'),
+(32, NULL, 1, '', NULL, '2022-06-14', 15, '0.00', 0, '', '', 'pis');
 
 -- --------------------------------------------------------
 
@@ -414,15 +428,23 @@ CREATE TABLE `medidas` (
 --
 
 INSERT INTO `medidas` (`id`, `id_paciente`, `fecha`, `brazo`, `busto`, `cintura`, `cadera_alta`, `cadera_baja`, `gluteos`, `muslo_superior`, `muslo_inferior`, `rodilla`, `pantorrilla`, `tobillo`) VALUES
-(5, 17, '2015-08-18', '30.00', '81.00', '65.50', '45.00', NULL, '100.50', NULL, '54.00', '10.00', NULL, '15.00'),
 (6, 2, '2015-08-27', '56.00', NULL, NULL, '66.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (7, 1, '2015-08-28', NULL, NULL, '80.00', '56.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(10, 15, '2018-09-03', '88.00', '80.00', '7.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(11, 17, '2018-09-03', '10.00', '100.00', '50.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(12, 14, '2018-09-03', '10.00', '50.00', NULL, '45.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(13, 13, '2022-06-08', '99.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(10, 15, '2018-09-03', '88.00', '80.00', '7.00', NULL, '88.00', NULL, NULL, NULL, NULL, NULL, NULL),
+(12, 14, '2018-09-03', '10.00', '50.00', '45.00', '45.00', '7.00', NULL, NULL, NULL, NULL, '7.00', '8.00'),
+(13, 13, '2022-06-08', '99.00', NULL, '88.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (14, 21, '2022-06-08', NULL, '99.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(15, 21, '2022-06-09', '88.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+(15, 21, '2022-06-09', '88.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(16, 0, '2022-06-18', '78.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(17, 0, '2022-06-18', '78.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(18, 0, '2022-06-18', NULL, '7.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(19, 0, '2022-06-18', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '7.00', NULL, NULL, NULL),
+(20, 0, '2022-06-18', '7.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(21, 0, '2022-06-18', '8.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(22, 0, '2022-06-18', NULL, NULL, '8.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(23, 14, '2022-06-18', '8.00', '110.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(24, 14, '2022-06-18', NULL, '90.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '8.00', NULL),
+(28, 13, '2022-06-19', '100.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -555,13 +577,15 @@ INSERT INTO `paciente` (`id`, `nombre`, `apellido`, `fecha_nac`, `edad`, `ocupac
 (4, 'Liam', 'Neeson', NULL, 56, 'actor principal ', 0, 'cucha cucha 1234', '', 'F', '11-2345-4532', '112', '', NULL, NULL, 14, 'De la saga Taken3 masomenos', '2015-01-01 00:00:00', 4),
 (14, 'Cosme', 'Fulanito', '1960-06-10', 1, 'jefe', 7, 'egfveefo', '', 'M', '', '', '', NULL, NULL, NULL, 'habia una vez\ntruz..i\nlala', '2015-02-12 00:00:00', 2),
 (13, 'Nicolas', 'Nieves', NULL, 41, 'Programador', 1, '', '', 'M', '', '', '', NULL, NULL, NULL, 'holaaaa mundo!', '2015-01-01 00:00:00', NULL),
-(15, 'John', 'Doe', NULL, 29, 'kutdc', 0, 'cucha chuchau', '', 'M', '15-5123-4567', '4235-5987', '', NULL, NULL, NULL, 'fulano de ejemplo nada.', '2015-01-01 00:00:00', 3),
-(17, 'Jessica', 'Fulana', NULL, 29, 'golfa', 1, 'kufjytfa', '667788', 'F', '', '2332222', '', NULL, NULL, NULL, 'hola mundo ejemplo de update.', '2015-05-01 00:00:00', 3),
-(18, 'Juan', 'Pirulo', '1980-11-14', 28, '', 3, 'oo', '', 'M', '', '', '', NULL, NULL, NULL, '', '2015-07-17 00:00:00', 3),
+(15, 'John', 'Doe', NULL, 29, 'paja', 0, 'cucha chuchau', '', 'M', '15-5123-4567', '4235-5987', '', NULL, NULL, NULL, 'fulano de ejemplo nada.', '2015-01-01 00:00:00', 3),
+(17, 'Jessica', 'Fulana', '2022-07-01', 29, 'golfa', 1, 'kufjytfa', '667788', 'F', '', '2332222', '', NULL, NULL, NULL, 'hola mundo ejemplo de update.', '2015-05-01 00:00:00', 3),
+(18, 'Juan', 'Pirulo', '1980-11-14', 28, 'paja', 3, 'oo', '', 'M', '', '', '', NULL, NULL, NULL, 'Este tipo Juan es un jodido.', '2015-07-17 00:00:00', 3),
 (19, 'prueba', 'nueva', NULL, 0, 'jhgjyg', 0, '', '', 'F', '', '', '', NULL, NULL, NULL, '', '2018-09-13 00:00:00', NULL),
 (20, 'prueba 1', 'vieja', '2018-09-27', 0, '', 0, '', '', 'M', '', '', '', NULL, NULL, NULL, '', '2018-09-14 00:00:00', NULL),
 (21, 'Nico', 'niccur', NULL, 0, '', 0, '', '', 'M', '', '', '', NULL, NULL, NULL, '', '2022-06-08 00:00:00', NULL),
-(22, 'mr. Bean', 'Bean', NULL, 0, '', 0, '', '', '', '', '', '', NULL, NULL, NULL, '', '2022-06-09 00:00:00', NULL);
+(22, 'mr. Bean', 'Bean', NULL, 0, '', 0, '', '', '', '', '', '', NULL, NULL, NULL, '', '2022-06-09 00:00:00', NULL),
+(23, 'MR. Culo', 'Marron', NULL, 0, 'nada', 0, 'cucha cucha 123', '', '', '', '', '', NULL, NULL, NULL, 'tipo que nada', '2022-06-18 00:00:00', NULL),
+(24, 'homero', 'chino', NULL, 32, '', 0, '', '', 'M', '', '', '', NULL, NULL, NULL, 'homero chino no toma cerveza', '2022-06-24 00:00:00', NULL);
 
 -- --------------------------------------------------------
 
@@ -736,15 +760,18 @@ CREATE TABLE `trat_paciente` (
 
 INSERT INTO `trat_paciente` (`id`, `id_paciente`, `id_histo`, `turno`, `descripcion`, `id_profesional`) VALUES
 (2, 17, 1, '2017-09-12 11:30:00', 'modificado    \nplasma y meso    \ncambio a nada   \nagrego soprano                                 ', 3),
-(6, 4, NULL, '2018-05-30 14:31:00', ' Prueba de tratamiento para depilación soprano                                       \n                                    ', 1),
-(7, 17, NULL, '2018-09-04 10:00:00', 'hola es prueba\n                                    ', 1),
-(8, 17, NULL, '2018-09-25 16:52:00', 'eeewfeferfrfrfr                                        \n                                    ', 6),
+(7, 17, NULL, '2018-09-04 10:00:00', 'hola es prueba\n                                    ', 7),
 (9, 14, NULL, '2018-09-25 14:30:00', 'prueba de cirujia                             kkkk           \n                                    ', 6),
 (10, 1, NULL, '2018-09-19 17:30:00', 'efswfweferwgfreg      ', 3),
 (11, 21, NULL, '2022-06-22 16:30:00', ' hulA                                       \n                               hula     ', 1),
-(12, 17, NULL, '2022-06-16 21:33:00', '                                        \n                                    ', 6),
-(15, 15, NULL, '2022-06-28 18:43:00', '                          ojnñojn casa juegos work              \n                                    ', 6),
-(16, 14, NULL, '2022-06-30 17:19:00', '                                        demogorgon\n                                    ', 1);
+(15, 15, NULL, '2022-06-20 18:43:00', 'hola                                    ', 6),
+(16, 14, NULL, '2022-06-30 17:19:00', '                                        demogorgon\n                                    ', 1),
+(17, 18, NULL, '2022-06-21 21:31:00', '                                        \n                                    caca', 3),
+(24, 17, NULL, '2022-06-20 23:03:00', '         uuuu                               \n                                    ', 6),
+(25, 15, NULL, '2022-06-12 23:18:00', '    jjj                                    \n                                    ', 6),
+(26, 15, NULL, '2022-06-19 23:19:00', '                                        \n                 kk                   ', 6),
+(30, 15, NULL, '2022-06-30 23:39:00', '   hola2                                     \n                                    ', 6),
+(31, 13, NULL, '2022-07-07 23:41:00', 'hhhhh         ', 3);
 
 -- --------------------------------------------------------
 
@@ -770,8 +797,6 @@ INSERT INTO `trat_paciente_inter` (`id`, `id_intervencion`, `id_trat_paciente`) 
 (67, 8, 7),
 (63, 10, 7),
 (64, 13, 7),
-(61, 3, 8),
-(62, 7, 8),
 (59, 9, 9),
 (57, 10, 9),
 (58, 13, 9),
@@ -781,8 +806,7 @@ INSERT INTO `trat_paciente_inter` (`id`, `id_intervencion`, `id_trat_paciente`) 
 (56, 12, 10),
 (55, 14, 10),
 (69, 8, 11),
-(68, 13, 11),
-(70, 10, 12);
+(68, 13, 11);
 
 -- --------------------------------------------------------
 
@@ -808,10 +832,6 @@ CREATE TABLE `turno` (
 
 INSERT INTO `turno` (`id`, `id_paciente`, `id_profesional`, `start`, `end`, `descrip`, `id_estadoturno`, `ocupado`, `editable`) VALUES
 (1, 1, 1, '2014-09-02 07:05:22', '2014-09-02 07:35:32', 'Esta es la descripcion del turno\r\njQWidgets is built with performance in mind. It is small in size, highly modular and extensible. Individual widgets and themes can be loaded on demand to further optimize the download time and save memory. All widgets are optimized for optimal user experience on smart phones, tablets and PCs running different operating systems and browsers. ', 1, 'false', 'true'),
-(5, 3, 7, '2014-10-07 15:00:00', '2014-10-07 16:30:00', 'descrip niccur', 1, 'false', 'true'),
-(6, 1, 7, '2014-10-01 14:00:00', '2014-10-01 14:30:00', 'depilacion definitiva', 2, 'false', 'true'),
-(7, 1, 1, '2014-10-17 15:00:00', '2014-10-17 16:00:00', 'turno para blanqueamiento anal', 1, 'false', 'true'),
-(8, 1, 7, '2014-11-24 14:00:00', '2014-11-24 15:00:00', 'blanqueamiento para la vieja', 1, 'false', 'true'),
 (9, 3, 7, '2014-11-20 07:00:00', '2014-11-20 08:00:00', 'robel robel', 1, 'false', 'true'),
 (10, 2, 3, '2014-11-23 07:00:00', '2014-11-23 07:30:00', 'susi susi', 1, 'false', 'true'),
 (11, 2, 3, '2014-11-20 09:00:00', '2014-11-20 10:00:00', 'lalalalala', 1, 'false', 'true'),
@@ -1094,7 +1114,7 @@ ALTER TABLE `agenda`
 -- AUTO_INCREMENT de la tabla `anamnesis`
 --
 ALTER TABLE `anamnesis`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT de la tabla `ctacont_mes`
@@ -1148,7 +1168,7 @@ ALTER TABLE `fotos`
 -- AUTO_INCREMENT de la tabla `histo`
 --
 ALTER TABLE `histo`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT de la tabla `horarios`
@@ -1166,7 +1186,7 @@ ALTER TABLE `intervencion`
 -- AUTO_INCREMENT de la tabla `medidas`
 --
 ALTER TABLE `medidas`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT de la tabla `menutree`
@@ -1196,7 +1216,7 @@ ALTER TABLE `obrasocial`
 -- AUTO_INCREMENT de la tabla `paciente`
 --
 ALTER TABLE `paciente`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT de la tabla `precios`
@@ -1238,13 +1258,13 @@ ALTER TABLE `tratamiento_det`
 -- AUTO_INCREMENT de la tabla `trat_paciente`
 --
 ALTER TABLE `trat_paciente`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT COMMENT 'asignacion de tratamientos y paquetes de tratamientos a pacientes', AUTO_INCREMENT=17;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT COMMENT 'asignacion de tratamientos y paquetes de tratamientos a pacientes', AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT de la tabla `trat_paciente_inter`
 --
 ALTER TABLE `trat_paciente_inter`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
 
 --
 -- AUTO_INCREMENT de la tabla `turno`

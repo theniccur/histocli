@@ -105,7 +105,10 @@
                     dataType: "json"
                 });
             });
-
+            $('#tratamientos tbody').on( 'click', 'button.eliminar', function (e) { 
+                var idHisto = $(this).closest('tr').children('td.idHisto').text();
+                
+            });
             
             $('#tratamientos tbody').on( 'click', 'button.eliminar', function (e) { 
              var idHisto = $(this).closest('tr').children('td.idHisto').text();
