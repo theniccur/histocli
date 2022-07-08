@@ -67,6 +67,7 @@
             var nombre = "<?php echo $nombre;?>";     
             var apellido = "<?php echo $apellido;?>";    
             var modo = "<?php echo $modo;?>";
+            var idHisto = null;
           
             $(document).ready(function () {
                  //Obtener lista de profesionales ajax
@@ -123,7 +124,8 @@
                                 rule: 'required'}
                     ] ,
                     onSuccess: function(){
-                        var parametros = { 
+                        var parametros = {
+                            "idHisto": idHisto,
                             "idPaciente" :idPacienteJs ,
                             "fecha" :  $("#fecha").val(),
                             "profesional" : $("#profesional").val(),
@@ -192,6 +194,17 @@
                         today = dd + '/' + mm + '/' + yyyy;
                         $('#fecha').val(today);
                         break;
+                    case 'edit':
+                        urlHistoRun = urlBase + 'histo/update_histo'; 
+                        poner todo esto en un ajax
+                        idHisto = "<?php echo $idHisto;?>";
+                        $("#fecha").val("<?php echo $fecha;?>";),
+                        $("#profesional").val("<?php echo $id_profesional;?>";),
+                        $("#txtTratamiento").val("<?php echo $tratamiento;?>";),
+                        $("#txtDiagnostico").val("<?php echo $diagnostico;?>";),
+                        $("#txtMedicamentos").val("<?php echo $medicacion;?>";),
+                        $("#txtIntervencion").val("<?php echo $descrip_intervencion;?>";),
+                        break;
                     default:
                         urlHistoRun = '';
                 }
@@ -206,6 +219,16 @@
                 $('#btnGuardarHisto').on('click', function(){	
                     if(modo=='alta'){
                         $('#formHisto').jqxValidator('validate');                       
+                    }else{
+                        if($("#txtIntervencion").val().trim() != "<?php echo $descrip_intervencion;?>"; ||
+                           $("#txtMedicamentos").val().trim() != "<?php echo $medicacion;?>"; ||
+                           $("#txtDiagnostico").val().trim() != "<?php echo $diagnostico;?>"; ||
+                           $("#txtTratamiento").val().trim() != "<?php echo $tratamiento;?>"; ||
+                           $("#profesional").val() != "<?php echo $id_profesional;?>";
+                           $("#fecha").val() != "<?php echo $fecha;?>";
+                        ){
+                            $('#formHisto').jqxValidator('validate'); 
+                        }
                     }
                     //else comprobar si los campos fueron modificados 
                 });     

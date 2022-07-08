@@ -86,14 +86,14 @@
 
             $("#nueva_historia" ).click(function() {
                 var histoParam = {"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
-                var urlCI = urlBase + "histo/histoCI";         
+                var urlCI = urlBase + "histo/histoCI/1";         
 
                 $.ajax({type: "POST",
                     url: urlCI,
                     data: histoParam,
                     error: function(err){
                                      if(err.status == 200){
-                                         console.log('no hay error'); 
+                                         console.log('no hay error '+err); 
                                      }else{
                                         console.log('hay error ');
                                         console.log(err);
@@ -105,9 +105,26 @@
                     dataType: "json"
                 });
             });
-            $('#tratamientos tbody').on( 'click', 'button.eliminar', function (e) { 
+            $('#tratamientos tbody').on( 'click', 'button.editar', function (e) { 
                 var idHisto = $(this).closest('tr').children('td.idHisto').text();
-                
+                var urlCI = urlBase + "histo/histoCI/2";
+                alert(idHisto);
+                $.ajax({type: "POST",
+                    url: urlCI,
+                    data: {"idHisto":idHisto},
+                    error: function(err){
+                                     if(err.status == 200){
+                                         console.log('no hay error'); 
+                                     }else{
+                                        console.log('hay error ');
+                                        console.log(err);
+                                     } 
+                                 },  
+                    success: function(data){
+                        window.location.href = "<?php echo base_url().'histo/load_edit_histo/';?>"+data.clave_random;
+                    },
+                    dataType: "json"
+                });
             });
             
             $('#tratamientos tbody').on( 'click', 'button.eliminar', function (e) { 

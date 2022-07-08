@@ -212,6 +212,17 @@ class Histo_model extends CI_Model{
                                'id' => $id );
               }else return array('valido'=>false,'id' => $id);
         }   
+    public function update_histo($data,$id)
+        {
+
+            $this->db->where('id', $id);    
+            $resul = $this->db->update('histo', $data); 	
+            
+             if($resul){
+                return array('valido'=>true,
+                               'id' => $id );
+              }else return array('valido'=>false,'id' => $id);
+        } 
         
     public function elimina_medida($data){
         $this->db->delete('medidas',$data); 
@@ -237,6 +248,17 @@ class Histo_model extends CI_Model{
         $query = $this->db->get();	
 	    $histo = $query->result();         
         return $histo;
+        //return $this->db->last_query();	--mostrar como arma la consulta
+    }
+     public function get_histo_id($id_histo){
+        $this->db->select("id, id_profesional,
+                           date_format(fecha,'%d/%m/%Y') fecha,
+                           descrip_intervencion,tratamiento,medicacion,
+                           diagnostico", FALSE);      
+        $this->db->from("histo");
+        $this->db->where("id = ".$id_histo);
+        $query = $this->db->get();		
+	return $query->row();    
         //return $this->db->last_query();	--mostrar como arma la consulta
     }
 

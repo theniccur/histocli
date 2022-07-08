@@ -243,7 +243,7 @@
         var parentRow = $(this).parent().parent().parent().parent();
         var rowData = tabla.row( parentRow ).data();      
         var histoParam = {"idPaciente":rowData['idPaciente'],"nombre":'xx',"apellido":'xx'}; 
-        var urlCI = urlBase + "histo/histoCI";         
+        var urlCI = urlBase + "histo/histoCI/1";         
 
                 $.ajax({type: "POST",
                     url: urlCI,

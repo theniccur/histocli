@@ -64,12 +64,14 @@ class Histo extends CI_Controller {
             $this->load->view('histo',$data);               
          }
           
-    function histoCI(){
-         
-            $data["idPaciente"] = $this->input->post('idPaciente');  
-            $data["nombre"] = $this->input->post('nombre');     
-            $data['apellido'] = $this->input->post('apellido'); 
-
+    function histoCI($modo){
+            if($modo === "1"){
+                $data["idPaciente"] = $this->input->post('idPaciente');  
+                $data["nombre"] = $this->input->post('nombre');     
+                $data['apellido'] = $this->input->post('apellido'); 
+            }else{
+               $data["idHisto"] = $this->input('idHisto');
+            }
             $rand = rand(1,1000000);
             $data["clave"] = $rand;
              
@@ -79,14 +81,45 @@ class Histo extends CI_Controller {
             echo json_encode(array("clave_random"=>$rand));
     } 
 
-    function new_histo($clave)
-	{           
+    function new_histo($clave){
+      
             $data =  $this->session->userdata($clave); 
-            $data['modo'] = "alta";       
+            $data['modo'] = "alta";    
+            $data['idHisto']='';
+            $data['id_profesional'] = '';
+            $data['tratamiento'] = '';
+            $data['diagnostico'] = '';
+            $data['medicacion'] = '';
+            $data['intervencion'] = '';
+            $data['fecha'] = '';
+
             $this->load->view('encabezado');
             $this->load->view('histoABM',$data);               
          }
-         
+    function load_edit_histo($clave){
+        $data =  $this->session->userdata($clave); 
+        $idHisto = $data['idHisto'];      
+        $resultado = $this->Histo_model->get_histo_id($idHisto); 
+        $resultado['modo'] = "edit"; 
+        echo json_encode($resultado);
+        
+        $this->load->view('encabezado');
+        $this->load->view('histoABM',$resultado);  
+    }   
+    function update_histo(){
+        $id = $this->input->post('idHisto');      
+        $fecha_temp = $this->input->post('fecha');
+        $fecha_temp = date_create_from_format('d/m/Y', $fecha_temp);
+        $data['fecha'] = date_format($fecha_temp, 'Y-m-d');
+        $data['id_profesional'] = $this->input->post('profesional');
+        $data['tratamiento'] = $this->input->post('tratamiento');
+        $data['diagnostico'] = $this->input->post('diagnostico');
+        $data['medicacion'] = $this->input->post('medicamentos');
+        $data['intervencion'] = $this->input->post('intervencion');
+        
+        $resultado = $this->Histo_model->update_histo($data,$id); 
+        echo json_encode($resultado);
+    }
     function update_filiatorio()
     {
         $id = $this->input->post('idPaciente');                             
@@ -122,7 +155,7 @@ class Histo extends CI_Controller {
         $resultado = $this->Histo_model->update_filiatorio($data,$id); 
         echo json_encode($resultado);
     }
-    function add_histo(){
+    function add_histo($modo){
         $fecha_temp = $this->input->post('fecha');
         if(strlen($fecha_temp) > 0 ){
            $fecha_temp = date_create_from_format('d/m/Y', $fecha_temp);
@@ -134,9 +167,10 @@ class Histo extends CI_Controller {
         $data['diagnostico'] = $this->input->post('diagnostico');
         $data['medicacion'] = $this->input->post('medicamentos');
         $data['descrip_intervencion'] = $this->input->post('intervencion');
-
-        $resultado = $this->Histo_model->add_histo($data); 
-
+        
+        if($modo===1){
+            $resultado = $this->Histo_model->add_histo($data); 
+        }else $resultado = $this->Histo_model->update_histo($data);
         //echo '<pre>';
         //var_dump($resultado);
         //print_r($resultado);      
