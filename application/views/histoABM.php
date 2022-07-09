@@ -125,6 +125,7 @@
                     ] ,
                     onSuccess: function(){
                         var parametros = { 
+                            "idHisto" : idHisto,
                             "idPaciente" :idPacienteJs ,
                             "fecha" :  $("#fecha").val(),
                             "profesional" : $("#profesional").val(),
@@ -194,6 +195,7 @@
                         $('#fecha').val(today);
                         break;
                     case 'edit':
+                        urlHistoRun = urlBase + 'histo/update_histo'; 
                         var histo;
                         $.ajax({
                             async: false,
@@ -207,7 +209,7 @@
                         }); 
                         $("#txtIntervencion").val(histo.descrip_intervencion);
                         $("#fecha").val(histo.fecha);
-                        $("#txtDiagnostio").val(histo.diagnostico);
+                        $("#txtDiagnostico").val(histo.diagnostico);
                         $("#txtMedicamentos").val(histo.medicacion);
                         $("#profesional").val(histo.id_profesional);
                         $("#txtTratamiento").val(histo.tratamiento);

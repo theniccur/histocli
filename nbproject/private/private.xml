@@ -4,10 +4,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/xampp/htdocs/histocli/application/views/editar_medidas.php</file>
-            <file>file:/C:/xampp/htdocs/histocli/application/views/tratamientos_pendientes.php</file>
-            <file>file:/C:/xampp/htdocs/histocli/application/views/medidas.php</file>
-            <file>file:/C:/xampp/htdocs/histocli/application/views/histomedidas.js</file>
+            <file>file:/C:/xampp/htdocs/histocli/application/controllers/histo.php</file>
+            <file>file:/C:/xampp/htdocs/histocli/application/views/histoABM.php</file>
+            <file>file:/C:/xampp/htdocs/histocli/application/models/histo_model.php</file>
+            <file>file:/C:/xampp/htdocs/histocli/application/views/histo.php</file>
         </group>
     </open-files>
 </project-private>

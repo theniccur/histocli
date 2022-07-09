@@ -211,7 +211,19 @@ class Histo_model extends CI_Model{
                 return array('valido'=>true,
                                'id' => $id );
               }else return array('valido'=>false,'id' => $id);
-        }   
+        }  
+        
+    public function update_histo($data,$id)
+        {
+
+            $this->db->where('id', $id);    
+            $resul = $this->db->update('histo', $data); 	
+            
+             if($resul){
+                return array('valido'=>true,
+                               'id' => $id );
+              }else return array('valido'=>false,'id' => $id);
+        }          
         
     public function elimina_medida($data){
         $this->db->delete('medidas',$data); 
