@@ -83,29 +83,6 @@
             $('#volver').on('click', function () {                
                     window.location.href = "<?php echo base_url().'fichapacientes';?>";
             });
-
-            $("#nueva_historia" ).click(function() {
-                var histoParam = {"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
-                var urlCI = urlBase + "histo/histoCI";         
-
-                $.ajax({type: "POST",
-                    url: urlCI,
-                    data: histoParam,
-                    error: function(err){
-                                     if(err.status == 200){
-                                         console.log('no hay error'); 
-                                     }else{
-                                        console.log('hay error ');
-                                        console.log(err);
-                                     } 
-                                 },  
-                    success: function(data){
-                        window.location.href = "<?php echo base_url().'histo/new_histo/';?>"+data.clave_random;
-                    },
-                    dataType: "json"
-                });
-            });
-
             
             $('#tratamientos tbody').on( 'click', 'button.eliminar', function (e) { 
              var idHisto = $(this).closest('tr').children('td.idHisto').text();
@@ -210,6 +187,41 @@
                   content = "<div>No se registran tratamientos realizados</div>";  
                 }
                 $("#tratBody").append(content);
+
+            function abm_histo(histoParam){
+                var urlCI = urlBase + "histo/histoCI";
+                     
+                $.ajax({type: "POST",
+                    url: urlCI,
+                    data: histoParam,
+                    error: function(err){
+                                     if(err.status == 200){
+                                         console.log('no hay error'); 
+                                     }else{
+                                        console.log('hay error ');
+                                        console.log(err);
+                                     } 
+                                 },  
+                    success: function(data){
+                        window.location.href = "<?php echo base_url().'histo/abm_histo/';?>"+data.clave_random;
+                    },
+                    dataType: "json"
+                });
+            }
+            
+            $("#nueva_historia" ).click(function() {
+                histoParam = {"modo":"alta","idHisto":0,"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
+                abm_histo(histoParam);                
+            });
+
+            $('#tratamientos tbody').on( 'click', 'button.editar', function (e) { 
+                var idHisto = $(this).closest('tr').children('td.idHisto').text();
+                histoParam = {"modo":"edit","idHisto":idHisto,"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
+   
+                abm_histo(histoParam);                
+            });
+                
+                
             });
         </script>	
 </html>	

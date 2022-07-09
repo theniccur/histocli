@@ -239,5 +239,16 @@ class Histo_model extends CI_Model{
         return $histo;
         //return $this->db->last_query();	--mostrar como arma la consulta
     }
+    public function get_histo_id($id_histo){
+        $this->db->select("id, id_profesional,
+                           date_format(fecha,'%d/%m/%Y') fecha,
+                           descrip_intervencion,tratamiento,medicacion,
+                           diagnostico", FALSE);      
+        $this->db->from("histo");
+        $this->db->where("id = ".$id_histo);
+        $query = $this->db->get();		
+	return $query->row();    
+        //return $this->db->last_query();	--mostrar como arma la consulta
+    }
 
 }

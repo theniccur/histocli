@@ -51,7 +51,11 @@ class Histo extends CI_Controller {
         $medidas = $this->Histo_model->get_medidas($idPaciente); 
         echo json_encode($medidas); 	 
     } 
-    
+    function get_histo($idHisto){
+                
+        $histo = $this->Histo_model->get_histo_id($idHisto); 
+        echo json_encode($histo); 	 
+    } 
      function load_histo($clave)
 	{   
             $data =  $this->session->userdata($clave);        
@@ -69,7 +73,9 @@ class Histo extends CI_Controller {
             $data["idPaciente"] = $this->input->post('idPaciente');  
             $data["nombre"] = $this->input->post('nombre');     
             $data['apellido'] = $this->input->post('apellido'); 
-
+            $data['modo'] = $this->input->post('modo'); 
+            $data['idHisto'] = $this->input->post('idHisto'); 
+            
             $rand = rand(1,1000000);
             $data["clave"] = $rand;
              
@@ -79,10 +85,9 @@ class Histo extends CI_Controller {
             echo json_encode(array("clave_random"=>$rand));
     } 
 
-    function new_histo($clave)
+    function abm_histo($clave)
 	{           
             $data =  $this->session->userdata($clave); 
-            $data['modo'] = "alta";       
             $this->load->view('encabezado');
             $this->load->view('histoABM',$data);               
          }

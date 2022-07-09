@@ -67,6 +67,7 @@
             var nombre = "<?php echo $nombre;?>";     
             var apellido = "<?php echo $apellido;?>";    
             var modo = "<?php echo $modo;?>";
+            var idHisto = "<?php echo $idHisto;?>";
           
             $(document).ready(function () {
                  //Obtener lista de profesionales ajax
@@ -192,6 +193,26 @@
                         today = dd + '/' + mm + '/' + yyyy;
                         $('#fecha').val(today);
                         break;
+                    case 'edit':
+                        var histo;
+                        $.ajax({
+                            async: false,
+                            url: "<?=base_url();?>histo/get_histo/"+idHisto,
+                            error: function(err){
+                                console.log(err);
+                            },
+                            success: function (data, status, xhr) {
+                                histo = $.parseJSON(data);  
+                            }
+                        }); 
+                        $("#txtIntervencion").val(histo.descrip_intervencion);
+                        $("#fecha").val(histo.fecha);
+                        $("#txtDiagnostio").val(histo.diagnostico);
+                        $("#txtMedicamentos").val(histo.medicacion);
+                        $("#profesional").val(histo.id_profesional);
+                        $("#txtTratamiento").val(histo.tratamiento);
+                        
+                        break;
                     default:
                         urlHistoRun = '';
                 }
@@ -204,10 +225,7 @@
                 });
 
                 $('#btnGuardarHisto').on('click', function(){	
-                    if(modo=='alta'){
-                        $('#formHisto').jqxValidator('validate');                       
-                    }
-                    //else comprobar si los campos fueron modificados 
+                    $('#formHisto').jqxValidator('validate');      
                 });     
                          
             });
