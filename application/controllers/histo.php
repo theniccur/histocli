@@ -119,7 +119,7 @@ class Histo extends CI_Controller {
         $data['hijos'] = $this->input->post('hijos');
         $data['obrasocial'] = $this->input->post('obra_social');
         $data['nro_afiliado'] = $this->input->post('nro_afiliado');
-        
+        $data['dni'] = $this->input->post('dni');
 //        
 //       echo '<pre>';
 //        var_dump($data);
@@ -194,7 +194,7 @@ class Histo extends CI_Controller {
         $data['hijos'] = $this->input->post('hijos');
         $data['obrasocial'] = $this->input->post('obra_social');
         $data['nro_afiliado'] = $this->input->post('nro_afiliado');
-   
+        $data['dni'] = $this->input->post('dni');
         $resultado = $this->Histo_model->add_filiatorio($data); 
         echo json_encode($resultado);
     }    

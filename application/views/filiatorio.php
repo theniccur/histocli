@@ -20,14 +20,20 @@
                                                           <input id="fec_ingreso" name="fec_ingreso" class="form-control input-append date" data-date-format="dd/mm/yyyy"><span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
                                                         </div>  
                                                     </div>
-                                                    <div class="col-md-3">
-                                                        <label>Obra Social:</label>
-                                                        <input name="obrasocial" id ="txtObrasocial" class="form-control"> 
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <label>Nro. Afiliado:</label>
-                                                        <input name="afiliado" id ="nroAfiliado" class="form-control"> 
-                                                    </div>
+                                                    <div class="col-md-6">
+                                                            <div class="col-md-4">
+                                                                <label>DNI:</label>
+                                                                <input name="dni" id="nroDni" class="form-control" name="dni" value="" onkeypress="return isNumberKey(event)">
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <label>Obra Social:</label>
+                                                                <input name="obrasocial" id ="txtObrasocial" class="form-control"> 
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <label>Nro. Afiliado:</label>
+                                                                <input name="afiliado" id ="nroAfiliado" class="form-control"> 
+                                                            </div>                                                            
+                                                    </div>  
                                                 </div>
                                             </div>
                                             <div class="col-lg-6">   
@@ -134,7 +140,12 @@
                         message: 'Debe ingresar el apellido !', 
                         action: 'keyup, blur', 
                           rule: 'required'
-                        },                        
+                        }, 
+                        {input: '#nroDni', 
+                        message: 'Debe ingresar el dni !', 
+                        action: 'keyup, blur', 
+                          rule: 'required'
+                        },  
                         {input: '#opcionMasculino', 
                         message: 'Debe seleccionar el sexo !', 
                         action: 'keyup, blur', 
@@ -179,6 +190,7 @@
                             "hijos": $("#txtHijos").val(),
                             "obra_social": $("#txtObrasocial").val(),
                             "nro_afiliado": $("#nroAfiliado").val(),
+                            "dni": $("#nroDni").val(),
                             "foto": "falta la foto.jpg" 
                         };                                    
                         $.ajax({

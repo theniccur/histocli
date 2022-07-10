@@ -29,6 +29,7 @@ function newFiliatorio(){
     $("#txtEmail").val(null);
     $("#txtObrasocial").val(null);
     $("#nroAfiliado").val(null);
+    $("#nroDni").val(null);
 
     vSexo = null;
     $("#opcionMasculino").prop('checked', false);
@@ -69,6 +70,7 @@ function loadFiliatorio(){
     $("#txtEmail").val(jsonFiliatorio.email);
     $("#txtObrasocial").val(jsonFiliatorio.obrasocial);
     $("#nroAfiliado").val(jsonFiliatorio.nro_afiliado);
+    $("#nroDni").val(jsonFiliatorio.dni);
 
     vSexo = jsonFiliatorio.sexo;
     if(vSexo === 'M'){
