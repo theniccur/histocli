@@ -27,6 +27,9 @@ function newFiliatorio(){
     $("#txtCelular").val(null);
     $("#txtNotas").val(null);
     $("#txtEmail").val(null);
+    $("#txtObrasocial").val(null);
+    $("#nroAfiliado").val(null);
+
     vSexo = null;
     $("#opcionMasculino").prop('checked', false);
     $("#opcionFemenino").prop('checked', false);
@@ -64,6 +67,9 @@ function loadFiliatorio(){
     $("#txtCelular").val(jsonFiliatorio.celular);
     $("#txtNotas").val(jsonFiliatorio.notas);
     $("#txtEmail").val(jsonFiliatorio.email);
+    $("#txtObrasocial").val(jsonFiliatorio.obrasocial);
+    $("#nroAfiliado").val(jsonFiliatorio.nro_afiliado);
+
     vSexo = jsonFiliatorio.sexo;
     if(vSexo === 'M'){
         $("#opcionMasculino").prop('checked', true);

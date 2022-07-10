@@ -91,6 +91,8 @@ class Histo_model extends CI_Model{
                            a.ocupacion,
                            a.direccion,
                            a.codpostal,
+                           a.obrasocial,
+                           a.nro_afiliado,
                            IFNULL(a.hijos,0) hijos,
                            CASE a.sexo
 				WHEN 'F' THEN IFNULL(b.ruta,'female_profile.jpg')

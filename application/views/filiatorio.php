@@ -20,6 +20,14 @@
                                                           <input id="fec_ingreso" name="fec_ingreso" class="form-control input-append date" data-date-format="dd/mm/yyyy"><span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
                                                         </div>  
                                                     </div>
+                                                    <div class="col-md-3">
+                                                        <label>Obra Social:</label>
+                                                        <input name="obrasocial" id ="txtObrasocial" class="form-control"> 
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <label>Nro. Afiliado:</label>
+                                                        <input name="afiliado" id ="nroAfiliado" class="form-control"> 
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="col-lg-6">   
@@ -153,7 +161,6 @@
                         }          
                         ], 
                     onSuccess: function(){          
-                            console.log("la url es "+urlBase + urlFiliatorioRun);
                         var parametros = { 
                             "idPaciente" :idPacienteJs ,
                             "nombre" :  $("#txtNombre").val().trim(),
@@ -170,6 +177,8 @@
                             "direccion": $("#txtDireccion").val(),
                             "codpostal": $("#txtCodPostal").val(),
                             "hijos": $("#txtHijos").val(),
+                            "obra_social": $("#txtObrasocial").val(),
+                            "nro_afiliado": $("#nroAfiliado").val(),
                             "foto": "falta la foto.jpg" 
                         };                                    
                         $.ajax({
