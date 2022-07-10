@@ -27,66 +27,91 @@
                                             <div class="col-lg-6">
                                                 <label>Alergias: </label>
                                                 <textarea name="alergias" id="txtAlergias" class="form-control" rows="3"></textarea>                                                       
-                                            </div>                                                                                                          
-                                            <div class="col-lg-2">
-                                                <label>Actividad F&iacute;sica: </label>
-                                                <div class="radio">
-                                                    <label>
-                                                        <input type="radio" name="fisica" id="opFisica1" value=0>Alta
-                                                    </label>
-                                                </div>
-                                                <div class="radio">
-                                                    <label>
-                                                       <input type="radio" name="fisica" id="opFisica2" value=1>Media
-                                                    </label>
-                                                </div>
-                                                <div class="radio">
-                                                    <label>
-                                                       <input type="radio" name="fisica" id="opFisica3" value=2>Baja
-                                                    </label>
-                                                </div>
-                                                <div class="radio">
-                                                    <label>
-                                                        <input type="radio" name="fisica" id="opFisica4" value=3>Nula
-                                                    </label>
-                                                </div> 
+                                            </div>
+                                            <div class="col-lg-6">
+                                                    <div class="col-lg-3">
+                                                        <label>Actividad F&iacute;sica: </label>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="fisica" id="opFisica1" value=0>Alta
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                               <input type="radio" name="fisica" id="opFisica2" value=1>Media
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                               <input type="radio" name="fisica" id="opFisica3" value=2>Baja
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="fisica" id="opFisica4" value=3>Nula
+                                                            </label>
+                                                        </div> 
+                                                    </div>  
+                                                    <div class="col-lg-3">
+                                                        <label>Alcohol: </label>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="alcohol" id="opAlcohol1" value=0>Alto
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="alcohol" id="opAlcohol2" value=1>Medio
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="alcohol" id="opAlcohol3" value=2>Bajo
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="alcohol" id="opAlcohol4" value=3>Abstemio
+                                                            </label>
+                                                        </div>
+                                                    </div>   
+                                                    <div class="col-lg-3">
+                                                        <label>Fumador: </label>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="tabaco" id="opTabaco1" value=0>No
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="tabaco" id="opTabaco2" value=1>Si
+                                                            </label>
+                                                        </div>
+                                                    </div> 
+                                                    <div class="col-lg-3">
+                                                        <label>Sol: </label>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="sol" id="opSol1" value=0>Mucho
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="sol" id="opSol2" value=1>Medio
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="sol" id="opSol3" value=2>Poco
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio">
+                                                            <label>
+                                                                <input type="radio" name="sol" id="opSol4" value=3>Nada
+                                                            </label>
+                                                        </div>
+                                                    </div>
                                             </div>  
-                                            <div class="col-lg-2">
-                                                <label>Alcohol: </label>
-                                                <div class="radio">
-                                                    <label>
-                                                        <input type="radio" name="alcohol" id="opAlcohol1" value=0>Alto
-                                                    </label>
-                                                </div>
-                                                <div class="radio">
-                                                    <label>
-                                                        <input type="radio" name="alcohol" id="opAlcohol2" value=1>Medio
-                                                    </label>
-                                                </div>
-                                                <div class="radio">
-                                                    <label>
-                                                        <input type="radio" name="alcohol" id="opAlcohol3" value=2>Bajo
-                                                    </label>
-                                                </div>
-                                                <div class="radio">
-                                                    <label>
-                                                        <input type="radio" name="alcohol" id="opAlcohol4" value=3>Abstemio
-                                                    </label>
-                                                </div>
-                                            </div>   
-                                            <div class="col-lg-2">
-                                                <label>Fumador: </label>
-                                                <div class="radio">
-                                                    <label>
-                                                        <input type="radio" name="tabaco" id="opTabaco1" value=0>No
-                                                    </label>
-                                                </div>
-                                                <div class="radio">
-                                                    <label>
-                                                        <input type="radio" name="tabaco" id="opTabaco2" value=1>Si
-                                                    </label>
-                                                </div>
-                                            </div> 
                                             <div class="col-lg-6">
                                                   <label>Sue&ntilde;o: (hh:mm)</label>
                                                 <input type="text" name="sueno" id ="txtSueno" class="form-control" onkeypress="return isNumberKeyTime(event)">
@@ -121,6 +146,7 @@
              var vFisica = null;
              var vAlcohol = null;
              var vTabaco = null;
+             var vSol = null;
              var validateDecimal = true;             
              
                 $("#formAnamnesis").jqxValidator({
@@ -141,7 +167,8 @@
                             "observaciones" : $("#txtObservaciones").val().trim(),
                             "fisica" : vFisica,
                             "alcohol" : vAlcohol,
-                            "tabaco" : vTabaco
+                            "tabaco" : vTabaco,
+                            "sol" : vSol
                         };                                    
                         $.ajax({
                             type: "POST",
@@ -206,7 +233,11 @@
                 $('input[name="tabaco"]').change(function(){
                    //var genderValue = $(this).next('label').text()
                    vTabaco = $(this).val();
-                });                 
+                });      
+                $('input[name="sol"]').change(function(){
+                   //var genderValue = $(this).next('label').text()
+                   vSol = $(this).val();
+                });
                $('#rowAnamnesis input').change(function() { 
                     if(cambioAnamnesis===false){
                         cambioAnamnesis = true;

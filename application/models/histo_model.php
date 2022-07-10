@@ -40,7 +40,8 @@ class Histo_model extends CI_Model{
                            alcohol,
                            sueno,
                            alergias,
-                           observaciones
+                           observaciones,
+                           sol
                           ",FALSE);
         $this->db->from("anamnesis");
         $this->db->where("id_paciente = ".$idPaciente);

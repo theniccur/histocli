@@ -12,6 +12,7 @@ function newAnamnesis(){
     vFisica = null;
     vAlcohol = null;
     vTabaco = null;
+    vSol = null;
     $("#opFisica1").prop('checked', false);
     $("#opFisica2").prop('checked', false);
     $("#opFisica3").prop('checked', false);
@@ -22,6 +23,10 @@ function newAnamnesis(){
     $("#opAlcohol4").prop('checked', false);
     $("#opTabaco1").prop('checked', false);
     $("#opTabaco2").prop('checked', false);
+    $("#opSol1").prop('checked', false);
+    $("#opSol2").prop('checked', false);
+    $("#opSol3").prop('checked', false);
+    $("#opSol4").prop('checked', false);
 };
 
 function loadAnamnesis(){
@@ -53,7 +58,8 @@ function loadAnamnesis(){
             vFisica = null;
             $("#opFisica1").prop('checked', false);
             $("#opFisica2").prop('checked', false);
-            $("#opFisica3").prop('checked', false);            
+            $("#opFisica3").prop('checked', false);
+            $("#opFisica4").prop('checked', false);            
         }
         if(jsonAnamnesis.alcohol !== null){
             vAlcohol =  jsonAnamnesis.alcohol;
@@ -73,6 +79,16 @@ function loadAnamnesis(){
             $("#opTabaco1").prop('checked', false);
             $("#opTabaco2").prop('checked', false);            
         }        
+        if(jsonAnamnesis.sol !== null){
+            vSol = jsonAnamnesis.sol;
+            $("input[name=sol][value=" + vSol + "]").prop('checked', true);
+        }else{
+            vSol = null;
+            $("#opSol1").prop('checked', false);
+            $("#opSol2").prop('checked', false);
+            $("#opSol3").prop('checked', false);
+            $("#opSol4").prop('checked', false);            
+        }
         
     }else{
         console.log("nueva anam");

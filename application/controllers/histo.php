@@ -219,7 +219,10 @@ class Histo extends CI_Controller {
         if(strlen($vtabaco) > 0 ){
             $data['tabaco'] = $vtabaco;
         }else $data['tabaco'] = null; 
-        
+        $vsol = $this->input->post('sol');
+        if(strlen($vsol) > 0 ){
+            $data['sol'] = $vsol;
+        }else $data['sol'] = null;
         $resultado = $this->Histo_model->update_anamnesis($data,$idPaciente); 
         echo json_encode($resultado);        
     }
@@ -244,7 +247,10 @@ class Histo extends CI_Controller {
         if(strlen($vtabaco) > 0 ){
             $data['tabaco'] = $vtabaco;
         }else $data['tabaco'] = null; 
-        
+        $vsol = $this->input->post('sol');
+        if(strlen($vsol) > 0 ){
+            $data['sol'] = $vsol;
+        }else $data['sol'] = null;
         $resultado = $this->Histo_model->add_anamnesis($data); 
         echo json_encode($resultado);        
     }
