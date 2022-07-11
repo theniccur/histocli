@@ -58,7 +58,7 @@ class Histo extends CI_Controller {
         echo json_encode($histo); 	 
     } 
     function ver_fotos_historia_ci(){
-        $data["ruta"] = $this->input->post('ruta');  
+        $data["idHisto"] = $this->input->post('idHisto');  
 
         $rand = rand(1,1000000);
         $data["clave"] = $rand;
@@ -70,9 +70,9 @@ class Histo extends CI_Controller {
     }
     function ver_fotos_historia($clave){
         $data =  $this->session->userdata($clave); 
-        $ruta = $data["ruta"];
-        $data["fotos"] = get_filenames("$ruta", TRUE);
-
+        $idHisto = $data["idHisto"];
+        $data["fotos"] = get_filenames("./fotos/".$idHisto."/", FALSE);  // it shows all the files of views folder
+	
         $this->load->view('encabezado');
         $this->load->view('fotos_histo',$data);   
     }

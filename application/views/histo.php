@@ -223,9 +223,9 @@
 
             $('#tratamientos tbody').on( 'click', 'button.verFotos', function (e) { 
                 var idHisto = $(this).closest('tr').children('td.idHisto').text();
-                var histoParam = {"ruta":urlBase + "fotos/"+idHisto+"/"}; 
+                var histoParam = {"idHisto":idHisto}; 
                 var urlCI = urlBase + "histo/ver_fotos_historia_ci";
-
+              
                 $.ajax({type: "POST",
                     url: urlCI,
                     data: histoParam,

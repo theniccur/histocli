@@ -15,18 +15,16 @@
                     <div class="panel-body">
                         <div class="row">
                                 <?php
-                                   if(count($fotos) == 0){
-                                    echo "<tr>";
-                                    echo "<td valign='top' colspan='4' class='dataTables_empty'>No se tomaron fotos </td>";
-                                    echo "</tr>";
+                                   if ($fotos){
+                                        foreach ($fotos as $value) {
+                                            echo "<div class='col-xs-6 col-md-3 rounded'>";
+                                            echo    "<a href='".base_url()."fotos/".$idHisto."/".$value."' class='thumbnail'>";
+                                            echo        "<img src='".base_url()."fotos/".$idHisto."/".$value."' alt='".$value."'>";
+                                            echo    "</a>";
+                                            echo "</div>";
+                                        };                                    
                                    } else{
-                                            foreach ($fotos as $value) {
-                                                echo "<div class='col-xs-6 col-md-3'>";
-                                                echo    "<a href='#' class='thumbnail'>";
-                                                echo        "<img src='".$value.source."' alt='".$value.source."'>";
-                                                echo    "</a>";
-                                                echo "</div>";
-                                                }; 
+                                        echo "<div center class='dataTables_empty'>No se tomaron fotos </div>";
                                     }
                                 ?>
                         </div>
