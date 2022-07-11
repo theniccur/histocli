@@ -220,6 +220,29 @@
    
                 abm_histo(histoParam);                
             });
+
+            $('#tratamientos tbody').on( 'click', 'button.verFotos', function (e) { 
+                var idHisto = $(this).closest('tr').children('td.idHisto').text();
+                var histoParam = {"ruta":urlBase + "fotos/"+idHisto+"/"}; 
+                var urlCI = urlBase + "histo/ver_fotos_historia_ci";
+
+                $.ajax({type: "POST",
+                    url: urlCI,
+                    data: histoParam,
+                    error: function(err){
+                                     if(err.status == 200){
+                                         console.log('no hay error'); 
+                                         console.log(err);
+                                     }else{
+                                        console.log('hay error ');
+                                     } 
+                                 },  
+                    success: function(data){
+                        window.location.href = "<?php echo base_url().'histo/ver_fotos_historia/';?>"+data.clave_random;
+                    },
+                    dataType: "json"
+                });
+            });
                 
                 
             });

@@ -7,8 +7,9 @@ class Histo extends CI_Controller {
 		parent::__construct();		
 		$this->load->library('session');				
 		$this->load->helper('url');
-                $this->load->model('Histo_model');
-                $this->load->model('Fichapacientes_model');
+        $this->load->model('Histo_model');
+        $this->load->helper('file');
+        $this->load->model('Fichapacientes_model');
 		
 		$user_logged = $this->session->userdata("usuario");
 		if (isset($user_logged) and $user_logged!='') {							
@@ -56,6 +57,26 @@ class Histo extends CI_Controller {
         $histo = $this->Histo_model->get_histo_id($idHisto); 
         echo json_encode($histo); 	 
     } 
+    function ver_fotos_historia_ci(){
+        $data["ruta"] = $this->input->post('ruta');  
+
+        $rand = rand(1,1000000);
+        $data["clave"] = $rand;
+            
+        $dataSession[$rand] = $data;
+        $this->session->set_userdata($dataSession);
+
+        echo json_encode(array("clave_random"=>$rand));
+    }
+    function ver_fotos_historia($clave){
+        $data =  $this->session->userdata($clave); 
+        $ruta = $data["ruta"];
+        $data["fotos"] = get_filenames("$ruta", TRUE);
+
+        $this->load->view('encabezado');
+        $this->load->view('fotos_histo',$data);   
+    }
+
      function load_histo($clave)
 	{   
             $data =  $this->session->userdata($clave);        
