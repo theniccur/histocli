@@ -9,7 +9,7 @@ IMPORTANT: This script requires the PHP GD library
 */
 
 // Set the uplaod directory
-$uploadDir = '/fotos/';
+$uploadDir = '/histocli/fotos/';
 
 if (!empty($_FILES)) {
 
@@ -24,7 +24,7 @@ if (!empty($_FILES)) {
 		$uploadDir  = $_SERVER['DOCUMENT_ROOT'] . $uploadDir;
 		$targetFile = $uploadDir . $fileData['name'][0];
         if (file_exists($targetFile)) {
-            echo "El nombre de archivo ya existe";
+            echo "El nombre de archivo ya existe";            
         } else {
             move_uploaded_file($tempFile, $targetFile);
             echo 1;

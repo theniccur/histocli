@@ -179,6 +179,7 @@ class Histo extends CI_Controller {
         $data['diagnostico'] = $this->input->post('diagnostico');
         $data['medicacion'] = $this->input->post('medicamentos');
         $data['descrip_intervencion'] = $this->input->post('intervencion');
+        $data['fotos'] = $this->input->post('fotos');
 
         $resultado = $this->Histo_model->add_histo($data); 
 

@@ -38,8 +38,8 @@ class Fichapacientes_model extends CI_Model{
                            a.notas,
                            IFNULL(a.email,'Sin Email') email,
                            CASE a.sexo
-				WHEN 'F' THEN IFNULL(b.ruta,'female_profile.jpg')
-                                WHEN 'M' THEN IFNULL(b.ruta,'male_profile.jpg')
+				WHEN 'F' THEN IFNULL(b.nomre,'female_profile.jpg')
+                                WHEN 'M' THEN IFNULL(b.nombre,'male_profile.jpg')
 				ELSE 'profilex.jpg'
 			   END as foto, ranking", FALSE);
         $this->db->from("paciente as a");
@@ -60,8 +60,8 @@ class Fichapacientes_model extends CI_Model{
                            a.notas,
                            IFNULL(a.email,'Sin Email') email,
                            CASE a.sexo
-				WHEN 'F' THEN IFNULL(b.ruta,'female_profile.jpg')
-                                WHEN 'M' THEN IFNULL(b.ruta,'male_profile.jpg')
+				WHEN 'F' THEN IFNULL(b.nombre,'female_profile.jpg')
+                                WHEN 'M' THEN IFNULL(b.nombre,'male_profile.jpg')
 				ELSE 'profilex.jpg'
 			   END as foto, ranking", FALSE);
         $this->db->order_by("a.nombre, a.apellido"); 

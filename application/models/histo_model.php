@@ -97,8 +97,8 @@ class Histo_model extends CI_Model{
                            a.dni,
                            IFNULL(a.hijos,0) hijos,
                            CASE a.sexo
-				WHEN 'F' THEN IFNULL(b.ruta,'female_profile.jpg')
-                                WHEN 'M' THEN IFNULL(b.ruta,'male_profile.jpg')
+				WHEN 'F' THEN IFNULL(b.nombre,'female_profile.jpg')
+                                WHEN 'M' THEN IFNULL(b.nombre,'male_profile.jpg')
 				ELSE 'profilex.jpg'
 			   END as foto", FALSE);
         $this->db->order_by("a.nombre, a.apellido"); 
@@ -152,25 +152,25 @@ class Histo_model extends CI_Model{
 
     public function add_histo($data){
         
-        /*$insert_id = null;
+        $insert_id = null;
 	    $this->db->trans_start();
         $this->db->insert('histo',$data);
         $insert_id = $this->db->insert_id();
         $this->db->trans_complete();
-        */
-        $result = $this->db->insert('histo', $data);
-              
-        if($result){
-            return array('valido'=>true);
-        }else return array('valido'=>false);
-
-//aca devolver el id del paciente 
-        /* if($insert_id != null){
-            return array('valido'=>true,
-                           'id' => $insert_id );
-          }else return array('valido'=>false,'id' => 0);    
-        */
+        
+        if($insert_id != null){
+        foreach ($fotos as $row) {
+            $insertar_foto = array('nombre' =>$row,
+                                    'id_paciente' => $id_paciente,
+                                    'id_histo' => $insert_id
+                                    );
+            $result = $this->db->insert('fotos', $insertar_foto);
         }
+        return array('valido'=>true,
+                        'id' => $insert_id );
+        }else return array('valido'=>false,'id' => 0);
+                      
+    }
 
     public function add_anamnesis($data)
     {

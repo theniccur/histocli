@@ -35,6 +35,7 @@
             var apellido = "<?php echo $apellido;?>";    
             var modo = "<?php echo $modo;?>";
             var idHisto = "<?php echo $idHisto;?>";
+            var fotos = [];
             
             $(document).ready(function () {
                
@@ -50,7 +51,7 @@
                     msgLoading: 'Cargando {index} archivos de {files} ...',
                     msgNoFilesSelected: "No se ha seleccionado ningún archivo.",
                     dropZoneEnabled : false,
-                    showUpload: true,
+                    showUpload: false,
                     showCancel : false,
                     minFileCount: 1,
                     msgFilesTooLess: 'Debe seleccionar al menos <b>{n}</b> {files}. Puede limpiar todo con el boton si desea.',
@@ -129,7 +130,8 @@
                             "tratamiento" : $("#txtTratamiento").val().trim(),
                             "diagnostico" : $("#txtDiagnostico").val().trim(),
                             "medicamentos" : $("#txtMedicamentos").val().trim(),
-                            "intervencion" : $("#txtIntervencion").val().trim()                           
+                            "intervencion" : $("#txtIntervencion").val().trim(),
+                            "fotos" : fotos                           
                         }; 
                         $.ajax({
                             type: "POST",
@@ -219,12 +221,19 @@
                 idPacienteJs =  <?php echo $idPaciente ;?>;  
             // FORM HISTO ---------------------------------------------------------                                    
             
-            $("#btnCancelHisto").click(function() {  
-                window.history.back();
+                $("#btnCancelHisto").click(function() {  
+                    window.history.back();
                 });
 
                 $('#btnGuardarHisto').on('click', function(){	
-                    //$('#input-id').fileinput('upload');
+                    var filestack = $('#fotos').fileinput('getFileStack');
+                    
+                    $.each(filestack, function(fileId, fileObj) {
+                        if (fileObj !== undefined) {
+                            fotos.push(fileObj.name);
+                        }
+                    });
+                    $('#fotos').fileinput('upload');
                     $('#formHisto').jqxValidator('validate');      
                 });     
                         

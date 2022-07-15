@@ -27,8 +27,8 @@ class Calendar_model extends CI_Model{
 		
         $this->db->select("a.nombre, a.apellido, a.id as idPaciente, IFNULL(a.email,'Sin Email') email,
 				  								CASE a.sexo
-				    									WHEN 'F' THEN IFNULL(b.ruta,'female_profile.jpg')
-				    									WHEN 'M' THEN IFNULL(b.ruta,'male_profile.jpg')
+				    									WHEN 'F' THEN IFNULL(b.nombre,'female_profile.jpg')
+				    									WHEN 'M' THEN IFNULL(b.nombre,'male_profile.jpg')
 				    									ELSE 'profilex.jpg'
 				  								END as foto", FALSE);
 
@@ -80,8 +80,8 @@ class Calendar_model extends CI_Model{
 		
         $this->db->select("a.nombre, a.apellido, a.id as idPaciente, IFNULL(a.email,'Sin Email') email,
 				  								CASE a.sexo
-				    									WHEN 'F' THEN IFNULL(b.ruta,'female_profile.jpg')
-				    									WHEN 'M' THEN IFNULL(b.ruta,'male_profile.jpg')
+				    									WHEN 'F' THEN IFNULL(b.nombre,'female_profile.jpg')
+				    									WHEN 'M' THEN IFNULL(b.nombre,'male_profile.jpg')
 				    									ELSE 'profilex.jpg'
 				  								END as foto", FALSE);
         $this->db->order_by("a.nombre, a.apellido"); 
@@ -97,8 +97,8 @@ class Calendar_model extends CI_Model{
     {		
         $this->db->select("concat(IFNULL(a.tratamiento,''),IF(a.tratamiento IS NULL,'',' '),a.nombre,' ',a.apellido) as nombre, a.id as idProf, a.color,IFNULL(a.email,'Sin Email') email,
 											        CASE a.sexo
-															    WHEN 'F' THEN IFNULL(b.ruta,'female_profile.jpg')
-															    WHEN 'M' THEN IFNULL(b.ruta,'male_profile.jpg')
+															    WHEN 'F' THEN IFNULL(b.nombre,'female_profile.jpg')
+															    WHEN 'M' THEN IFNULL(b.nombre,'male_profile.jpg')
 															    ELSE 'profilex.jpg'
 															END as foto, medico", FALSE );
 		    $this->db->from("profesional as a");
