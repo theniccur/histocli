@@ -159,7 +159,7 @@ class Histo_model extends CI_Model{
         $this->db->trans_complete();
         
         if($insert_id != null){
-        foreach ($fotos as $row) {
+        foreach ($data->fotos as $row) {
             $insertar_foto = array('nombre' =>$row,
                                     'id_paciente' => $id_paciente,
                                     'id_histo' => $insert_id

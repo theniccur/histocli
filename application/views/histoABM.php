@@ -63,7 +63,7 @@
                     fileActionSettings: {showRemove: true,
                                         showUpload: false,
                                         showDownload: false,
-                                        showZoom: false,
+                                        showZoom: true,
                                         removeTitle: 'Quitar'}
                 })
            
