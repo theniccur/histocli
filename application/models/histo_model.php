@@ -150,8 +150,8 @@ class Histo_model extends CI_Model{
               }else return array('valido'=>false,'id' => $id);
         }  
 
-    public function add_histo($data){
-        
+    public function add_histo($data,$fotos){
+
         $insert_id = null;
 	    $this->db->trans_start();
         $this->db->insert('histo',$data);
@@ -159,13 +159,14 @@ class Histo_model extends CI_Model{
         $this->db->trans_complete();
         
         if($insert_id != null){
-        foreach ($fotos as $row) {
-            $insertar_foto = array('nombre' =>$row,
-                                    'id_paciente' => $id_paciente,
+
+        foreach ($fotos as $foto) {
+            $insertar_foto = array('nombre' =>$foto,
+                                    'id_paciente' => $data['id_paciente'],
                                     'id_histo' => $insert_id
                                     );
             $result = $this->db->insert('fotos', $insertar_foto);
-        }
+        }        
         return array('valido'=>true,
                         'id' => $insert_id );
         }else return array('valido'=>false,'id' => 0);

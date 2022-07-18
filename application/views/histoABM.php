@@ -131,13 +131,14 @@
                             "diagnostico" : $("#txtDiagnostico").val().trim(),
                             "medicamentos" : $("#txtMedicamentos").val().trim(),
                             "intervencion" : $("#txtIntervencion").val().trim(),
-                            "fotos" : fotos                           
+                            "fotos" : fotos
                         }; 
+                        
                         $.ajax({
                             type: "POST",
                             dataType: "json",
-                            url: urlHistoRun,
                             data: parametros,                            
+                            url: urlHistoRun,
                             success:  function (data) {                                    
                                 if(!data.valido){
                                     //idPacienteJs = 0;
@@ -175,11 +176,15 @@
                         },
                         error: function(xhr,status,error){
                                 console.log(error);
+                                console.log(status);
+                                console.log(xhr);
                             }
                         });
                 },
-                onError: function (){
+                onError: function (e){
                     console.log("hay error onError");
+                    console.log(e);
+                    console.log(fotos);
                 }                                
                 }); 
             
@@ -233,7 +238,9 @@
                             fotos.push(fileObj.name);
                         }
                     });
-                    $('#fotos').fileinput('upload');
+                    if (fotos.length){
+                        $('#fotos').fileinput('upload');
+                    }
                     $('#formHisto').jqxValidator('validate');      
                 });     
                         

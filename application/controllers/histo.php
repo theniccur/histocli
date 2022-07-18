@@ -8,7 +8,6 @@ class Histo extends CI_Controller {
 		$this->load->library('session');				
 		$this->load->helper('url');
         $this->load->model('Histo_model');
-        $this->load->helper('file');
         $this->load->model('Fichapacientes_model');
 		
 		$user_logged = $this->session->userdata("usuario");
@@ -162,14 +161,16 @@ class Histo extends CI_Controller {
         $data['medicacion'] = $this->input->post('medicamentos');
         $data['descrip_intervencion'] = $this->input->post('intervencion');
         $idHisto = $this->input->post('idHisto');
-        
+
+        //$fotos['fotos'] = $this->input->post('fotos');
 
         $resultado = $this->Histo_model->update_histo($data,$idHisto); 
         echo json_encode($resultado); 
     }
     function add_histo(){
         $fecha_temp = $this->input->post('fecha');
-        if(strlen($fecha_temp) > 0 ){
+
+        if($fecha_temp){
            $fecha_temp = date_create_from_format('d/m/Y', $fecha_temp);
            $data['fecha'] = date_format($fecha_temp, 'Y-m-d');
         }else $data['fecha'] = null;  
@@ -179,15 +180,11 @@ class Histo extends CI_Controller {
         $data['diagnostico'] = $this->input->post('diagnostico');
         $data['medicacion'] = $this->input->post('medicamentos');
         $data['descrip_intervencion'] = $this->input->post('intervencion');
-        $data['fotos'] = $this->input->post('fotos');
+        $fotos = array();
+        $fotos = $this->input->post('fotos');
         
-        $resultado = $this->Histo_model->add_histo($data); 
+        $resultado = $this->Histo_model->add_histo($data,$fotos); 
 
-        //echo '<pre>';
-        //var_dump($resultado);
-        //print_r($resultado);      
-        //exit;
-            
         echo json_encode($resultado);
     }
     function add_filiatorio()
