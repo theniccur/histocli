@@ -41,9 +41,9 @@
                
                 $('#fotos').fileinput({
                    // uploadUrl: "<?=base_url();?>resources/UploadHandler.php", // your upload server url
-                   uploadUrl: "<?=base_url();?>resources/fileserver.php", 
-                   //uploadUrl: "/file-upload-single/2",                    
-                    allowedFileExtensions : ['jpg', 'gif', 'png', 'heic','jpeg'],
+                   //uploadUrl: "<?=base_url();?>resources/fileserver.php", 
+                    uploadUrl: "<?=base_url();?>resources/",                    
+                    allowedFileExtensions : ['jpg', 'gif', 'png', 'jpeg'],
                     msgInvalidFileExtension : 'Archivo "{name}" inválido. Solo archivos "{extensions}" son permitidos.',
                     msgSelected: "{n} archivos seleccionados",
                     msgDuplicateFile: 'Archivo duplicado. El archivo "{name}" ya esta seleccionado',
