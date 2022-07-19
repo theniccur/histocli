@@ -53,6 +53,7 @@
                     dropZoneEnabled : false,
                     showUpload: false,
                     showCancel : false,
+                    showPreview: true,
                     minFileCount: 1,
                     msgFilesTooLess: 'Debe seleccionar al menos <b>{n}</b> {files}. Puede limpiar todo con el boton si desea.',
                     validateInitialCount: false,
@@ -286,29 +287,42 @@
                                                   <label>Medicamentos:</label>
                                                 <textarea name="medicamentos" id="txtMedicamentos" class="form-control" rows="3"></textarea>                                                       
                                             </div>
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">(* campos obligatorios) </div>
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"></br></div>                 
                                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                                 <label>Fotos:</label>
                                                 <div class="file-loading">
                                                     <input id="fotos" name="fotos[]" type="file" multiple>
                                                 </div> 
-                                                
-                                                <!--<form action="<?=base_url();?>resources/UploadHandler.php" method="post" enctype="multipart/form-data">
-                                                    
-                                                    <input id="fotos" name="fotos[]" type="file" multiple>
-                                                </form>
-                                                -->
-                                                    
                                             </div>
                                         </div>
                                     </fieldset>
                             </form>
                         </div>
-                        (* campos obligatorios)
+                        <!--<div class="panel panel-default">
+                            <div class="panel-body">
+                                
+                                <div class="row">
+                                    <div class="col-md-2 col-sm-6 col-xs-12">
+                                        <div class="thumbnail">
+                                        <img src="<?=base_url();?>resources/fotos/thumbnail/DNI NICOLAS NIEVES DORSOpng.png" alt="...">
+                                        <div class="caption">                                            
+                                            <p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>
+                                            </p>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> -->
+                    <div class="col-lg-1 col-md-1 col-sm-1"></div>                 
                     <div class="panel-footer">
                         <button id="btnGuardarHisto" type="button" class="btn btn-primary">Guardar</button>
                         <button id="btnCancelHisto" type="button" class="btn btn-primary">Cancelar</button>
                     </div>                                
-                </div>                 
+                </div> 
+                <div class="col-lg-1 col-md-1 col-sm-1"></div>                 
             </div>
         </div>
     </body>
