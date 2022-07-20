@@ -10,12 +10,28 @@ class Histo_model extends CI_Model{
     }
 	
     public function eliminar_histo($idHisto){
-        
+        //ELIMINAR FOTOS
+        $targetFileFoto = '/histocli/resources/fotos/';
+        $targetFileFoto = $_SERVER['DOCUMENT_ROOT'] . $targetFileFoto;
+        $targetFileThumb = '/histocli/resources/fotos/thumbnail/';
+        $targetFileThumb = $_SERVER['DOCUMENT_ROOT'] . $targetFileThumb;
+
+        $query = $this->db->query("select nombre from fotos where id_histo = ".$idHisto);
+        $fotos = $query->result();
+
+        foreach($fotos as $foto){
+            if (file_exists($targetFileFoto . $foto->nombre)) 
+                unlink($targetFileFoto . $foto->nombre);                     
+            if (file_exists($targetFileThumb . $foto->nombre)) 
+                unlink($targetFileThumb . $foto->nombre);                                   
+        };
+        $this->db->where('id_histo',$idHisto);
+        $this->db->delete('fotos');
+        // --------------------------------
+
         $this->db->where('id in (select id_turno from histo where id = '.$idHisto.')');
         $this->db->delete('turno');
-        if ($this->db->_error_message()) 
-            return array('valido'=>false);
-           
+
         $this->db->where('id',$idHisto);
         $this->db->delete('histo');
 

@@ -132,6 +132,7 @@
                                          });  
                                      }else{                                                                   
                                          //location.reload();
+                                         console.log(data);
                                          $('#pendientes').html(response);
 
                                      }                                                            
