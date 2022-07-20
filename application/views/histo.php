@@ -47,6 +47,7 @@
                                                     <th></th>
                                                     <th></th>
                                                     <th></th>
+                                                    <th></th>
                                                 </tr>
                                             </thead>
                                             <tbody id="tratBody"></tbody>
@@ -180,7 +181,8 @@
                     content +="<td class='idProf' style='display:none;'>"+value.id_profesional+"</td>";
                     content +="<td><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td>";
                     content +="<td><button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button></td>";                                       
-                    content +="<td><button type='button' class='verFotos btn btn-outline' data-toggle='tooltip' title='Ver fotos'><i class='fa fa-camera-retro fa-lg' style='color:#286090'></i></button></td>";                                       
+                    content +="<td><button type='button' class='verFotos btn btn-outline' data-toggle='tooltip' title='Ver fotos'><i class='fa fa-file-image-o fa-lg' style='color:#286090'></i></button></td>";                                       
+                    content +="<td><button type='button' class='sacarFoto btn btn-outline' data-toggle='tooltip' title='Sacar foto'><i class='fa fa-camera fa-lg' style='color:#286090'></i></button></td>";                                       
                     content +="</tr>";                    
                 });
                 if(!content){
@@ -188,7 +190,7 @@
                 }
                 $("#tratBody").append(content);
 
-            function abm_histo(histoParam){
+            function abm_histo(histoParam,cod){
                 var urlCI = urlBase + "histo/histoCI";
                      
                 $.ajax({type: "POST",
@@ -203,7 +205,9 @@
                                      } 
                                  },  
                     success: function(data){
-                        window.location.href = "<?php echo base_url().'histo/abm_histo/';?>"+data.clave_random;
+                        if(cod === 1){
+                            window.location.href = "<?php echo base_url().'histo/abm_histo/';?>"+data.clave_random;
+                        }else window.location.href = "<?php echo base_url().'histo/abm_histo_edit/';?>"+data.clave_random;
                     },
                     dataType: "json"
                 });
@@ -211,14 +215,14 @@
             
             $("#nueva_historia" ).click(function() {
                 histoParam = {"modo":"alta","idHisto":0,"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
-                abm_histo(histoParam);                
+                abm_histo(histoParam,1);                
             });
 
             $('#tratamientos tbody').on( 'click', 'button.editar', function (e) { 
                 var idHisto = $(this).closest('tr').children('td.idHisto').text();
                 histoParam = {"modo":"edit","idHisto":idHisto,"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
    
-                abm_histo(histoParam);                
+                abm_histo(histoParam,2);                
             });
 
             $('#tratamientos tbody').on( 'click', 'button.verFotos', function (e) { 

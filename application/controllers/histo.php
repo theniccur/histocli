@@ -110,7 +110,13 @@ class Histo extends CI_Controller {
             $data =  $this->session->userdata($clave); 
             $this->load->view('encabezado');
             $this->load->view('histoABM',$data);               
-         }
+    }
+    function abm_histo_edit($clave)
+	{           
+            $data =  $this->session->userdata($clave); 
+            $this->load->view('encabezado');
+            $this->load->view('histoABMEdit',$data);               
+    }
 
     function update_filiatorio()
     {
