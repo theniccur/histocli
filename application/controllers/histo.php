@@ -111,13 +111,19 @@ class Histo extends CI_Controller {
             $this->load->view('encabezado');
             $this->load->view('histoABM',$data);               
     }
+    function load_fotos_histo(){
+        $idHisto = $this->input->post('idHisto');
+
+        $resultado = $this->Histo_model->get_fotos_histo($idHisto);
+        echo json_encode($resultado); 
+    }
     function abm_histo_edit($clave)
 	{           
             $data =  $this->session->userdata($clave); 
-            $this->load->view('encabezado');
-            $this->load->view('histoABMEdit',$data);               
-    }
 
+            $this->load->view('encabezado');
+            $this->load->view('histoABMEdit',$data); 
+    }
     function update_filiatorio()
     {
         $id = $this->input->post('idPaciente');                             

@@ -8,7 +8,12 @@ class Histo_model extends CI_Model{
         parent::__construct();	
 	    $this->load->database();
     }
-	
+	public function get_fotos_histo($idHisto){
+       
+        $query = $this->db->query("select nombreFoto from fotos where id_histo = ".$idHisto);
+        $fotos = $query->result();
+        return $fotos;
+    }
     public function eliminar_histo($idHisto){
         //ELIMINAR FOTOS
         $targetFileFoto = '/histocli/resources/fotos/';

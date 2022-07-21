@@ -29,14 +29,19 @@
             var cambioHisto = false;
             var jsonHisto = null;
             var urlBase = "<?php echo base_url(); ?>";
-            var idPacienteJs = 0;  
+            var idPacienteJs = "<?php echo $idPaciente;?>";;  
             var urlHistoRun = null;             
             var nombre = "<?php echo $nombre;?>";     
             var apellido = "<?php echo $apellido;?>";    
             var modo = "<?php echo $modo;?>";
             var idHisto = "<?php echo $idHisto;?>";
-            var fotos = [];
-            
+            var fotos = [];  
+            var documentRoot = "<?php echo $_SERVER['DOCUMENT_ROOT'];?>"       
+            //var targetFileThumb = "'"+documentRoot+'/histocli/resources/fotos/thumbnail/';
+            //var targetFileFoto = "'"+documentRoot+'/histocli/resources/fotos/';
+            var targetFileFoto = urlBase+"/histocli/resources/fotos/";   
+            var targetFileThumb = urlBase+"/histocli/resources/fotos/thumbnail/";      
+
             $(document).ready(function () {
                
                 $('#fotos').fileinput({
@@ -49,8 +54,8 @@
                     msgDuplicateFile: 'Archivo duplicado. El archivo "{name}" ya esta seleccionado',
                     msgPlaceholder: 'Archivos de imagen ...',
                     msgLoading: 'Cargando {index} archivos de {files} ...',
-                    msgNoFilesSelected: "No se ha seleccionado ningún archivo.",
-                    dropZoneEnabled : false,
+                    msgNoFilesSelected: "No se ha seleccionado ningúna foto.",
+                    dropZoneEnabled : true,
                     showUpload: true,
                     showCancel : false,
                     showPreview: false,
@@ -69,6 +74,35 @@
                                         removeTitle: 'Quitar'}
                 })
            
+                //mostrar las fotos
+                var listaFotos = [];
+                $.ajax({
+                        async: false,
+                        data: {"idHisto":idHisto},
+                        url: "<?=base_url();?>histo/load_fotos_histo",
+                        success: function (data, status, xhr) {
+                            listaFotos = $.parseJSON(data);                            
+                        }
+                    });
+
+                var content="";
+                $.each(listaFotos,function(key, value){                    
+                    content += "<div class='row'>";
+                    content +=      "<div class='col-md-2 col-sm-6 col-xs-12>";
+                    content +=          "<div class='thumbnail'>";
+                    content +=              "<img src='"+targetFileThumb+value.nombreFoto+"' alt='"+value.nombreFoto+"'>";
+                    content +=              "<div class='caption'>";
+                    content +=                  "<p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>";
+                    content +=                  "</p>";
+                    content +=              "</div>";
+                    content +=          "</div>";
+                    content +=      "</div>";
+                    content += "</div>";                   
+                });
+                if(!content){
+                  content = "<div>No se registran fotos</div>";  
+                }
+                $("#fotosLista").append(content);
 
                 //Obtener lista de profesionales ajax
                 $.ajax({
@@ -77,7 +111,8 @@
                         success: function (data, status, xhr) {
                             profesionales = $.parseJSON(data);                            
                         }
-                    });               
+                    }); 
+                             
                 //cargar la lista de profesinales
                 $("#profesional").append('<option value="0">Seleccione...</option>');
                 $.each(profesionales,function(key, value){
@@ -301,20 +336,8 @@
                             </form>
                         </div>
                         <div class="panel panel-default">
-                            <div class="panel-body">
+                            <div class="panel-body" id="fotosLista">                                
                                 
-                                <div class="row">
-                                    <div class="col-md-2 col-sm-6 col-xs-12">
-                                        <div class="thumbnail">
-                                        <img src="<?=base_url();?>resources/fotos/thumbnail/DNI NICOLAS NIEVES DORSOpng.png" alt="...">
-                                        <div class="caption">                                            
-                                            <p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>
-                                            </p>
-                                        </div>
-                                        </div>
-                                    </div>
-                                </div>
-
                             </div>
                         </div>
                     <div class="col-lg-1 col-md-1 col-sm-1"></div>                 
