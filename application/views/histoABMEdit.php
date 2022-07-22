@@ -14,6 +14,18 @@
             @media only screen and (max-width:1200px) {
                 .krajee-default.file-preview-frame .kv-file-content     { width:165px; height:120px; }
             }
+            .thumbnail {
+                border: 1px solid #ddd; /* Gray border */
+                border-radius: 4px;  /* Rounded border */
+                }
+
+                /* Add a hover effect (blue shadow) */
+                .thumbnail:hover {
+                    box-shadow: 0 0 2px 1px rgba(0, 140, 186, 0.5);
+                }
+                .thumbnail img:hover {
+                opacity: 1;
+                }
         </style>
         <link href="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-fileinput@5.2.0/css/fileinput.min.css" media="all" rel="stylesheet" type="text/css" />
 
@@ -39,11 +51,16 @@
             var documentRoot = "<?php echo $_SERVER['DOCUMENT_ROOT'];?>"       
             //var targetFileThumb = "'"+documentRoot+'/histocli/resources/fotos/thumbnail/';
             //var targetFileFoto = "'"+documentRoot+'/histocli/resources/fotos/';
-            var targetFileFoto = urlBase+"/histocli/resources/fotos/";   
-            var targetFileThumb = urlBase+"/histocli/resources/fotos/thumbnail/";      
+            var targetFileFoto = urlBase+"resources/fotos/";   
+            var targetFileThumb = urlBase+"resources/fotos/thumbnail/";      
+           
+            function eliminar(foto){
+                console.log(foto);
+                };
 
             $(document).ready(function () {
                
+                
                 $('#fotos').fileinput({
                    // uploadUrl: "<?=base_url();?>resources/UploadHandler.php", // your upload server url
                    //uploadUrl: "<?=base_url();?>resources/fileserver.php", 
@@ -75,28 +92,29 @@
                 })
            
                 //mostrar las fotos
-                var listaFotos = [];
+                var listaFotos;
                 $.ajax({
-                        async: false,
-                        data: {"idHisto":idHisto},
-                        url: "<?=base_url();?>histo/load_fotos_histo",
-                        success: function (data, status, xhr) {
-                            listaFotos = $.parseJSON(data);                            
-                        }
-                    });
+                    async: false,
+                    url: "<?=base_url();?>histo/load_fotos_histo/"+idHisto,
+                    success: function (data, status, xhr) {
+                        listaFotos = $.parseJSON(data); 
+                    }
+            });
 
                 var content="";
-                $.each(listaFotos,function(key, value){                    
+                $.each(listaFotos,function(key, value){ 
+                    content += "<div class='col-xs-12 col-md-3'>";
                     content += "<div class='row'>";
-                    content +=      "<div class='col-md-2 col-sm-6 col-xs-12>";
+                    content +=      "<div class='col-xs-12 col-md-12'>";
                     content +=          "<div class='thumbnail'>";
-                    content +=              "<img src='"+targetFileThumb+value.nombreFoto+"' alt='"+value.nombreFoto+"'>";
+                    content +=              "<a href='"+targetFileFoto+value.nombreFoto+"' target='_blank'><img src='"+targetFileThumb+value.nombreFoto+"' alt='"+value.nombreFoto+"'><a>"
                     content +=              "<div class='caption'>";
-                    content +=                  "<p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>";
+                    content +=                  "<p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar' onclick=eliminar('"+value.nombreFoto+"');><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>";
                     content +=                  "</p>";
                     content +=              "</div>";
                     content +=          "</div>";
                     content +=      "</div>";
+                    content += "</div>"; 
                     content += "</div>";                   
                 });
                 if(!content){
@@ -224,7 +242,7 @@
                     console.log(fotos);
                 }                                
                 }); 
-            
+
                 switch(modo) {
                     case 'alta':
                         urlHistoRun = urlBase + 'histo/add_histo'; 

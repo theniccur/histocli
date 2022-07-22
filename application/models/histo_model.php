@@ -10,7 +10,7 @@ class Histo_model extends CI_Model{
     }
 	public function get_fotos_histo($idHisto){
        
-        $query = $this->db->query("select nombreFoto from fotos where id_histo = ".$idHisto);
+        $query = $this->db->query("select nombre as nombreFoto from fotos where id_histo = ".$idHisto);
         $fotos = $query->result();
         return $fotos;
     }
