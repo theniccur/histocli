@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 19-07-2022 a las 00:33:16
+-- Tiempo de generación: 23-07-2022 a las 00:24:29
 -- Versión del servidor: 10.1.38-MariaDB
 -- Versión de PHP: 5.6.40
 
@@ -123,7 +123,7 @@ CREATE TABLE `ci_sessions` (
 --
 
 INSERT INTO `ci_sessions` (`session_id`, `ip_address`, `user_agent`, `last_activity`, `user_data`) VALUES
-('3ae8c254a51c18497663de2adf33be11', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36', 1658183505, 'a:38:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"niccur\";s:5:\"clave\";s:40:\"f677a89b2e90b5f0b311db219e021c55470964e0\";s:6:\"acceso\";s:1:\"1\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"Nicolas\";s:8:\"apellido\";s:6:\"Nieves\";}i:184479;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:184479;}i:803467;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:803467;}i:465546;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:465546;}i:290864;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:290864;}i:251709;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:251709;}i:870698;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:870698;}i:53071;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:53071;}i:878388;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:2:\"48\";s:5:\"clave\";i:878388;}i:243134;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:243134;}i:68451;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:68451;}i:440705;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:440705;}i:266022;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:266022;}i:762360;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:762360;}i:474335;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:474335;}i:124970;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:124970;}i:630066;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:630066;}i:407288;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:407288;}i:675507;a:6:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:675507;}i:945130;a:6:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:6:\"homero\";s:8:\"apellido\";s:5:\"chino\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:945130;}i:278046;a:6:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:6:\"homero\";s:8:\"apellido\";s:5:\"chino\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:278046;}i:418580;a:6:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:6:\"homero\";s:8:\"apellido\";s:5:\"chino\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:418580;}i:740082;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:740082;}i:771729;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:771729;}i:181885;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:181885;}i:538941;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:538941;}i:633881;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:633881;}i:136658;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:136658;}i:326539;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:326539;}i:707917;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:707917;}i:754761;a:6:{s:10:\"idPaciente\";s:2:\"21\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:754761;}i:238404;a:6:{s:10:\"idPaciente\";s:2:\"21\";s:6:\"nombre\";s:4:\"Nico\";s:8:\"apellido\";s:6:\"niccur\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:238404;}i:17243;a:6:{s:10:\"idPaciente\";s:2:\"20\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:17243;}i:429902;a:6:{s:10:\"idPaciente\";s:2:\"20\";s:6:\"nombre\";s:8:\"prueba 1\";s:8:\"apellido\";s:5:\"vieja\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:429902;}i:643403;a:6:{s:10:\"idPaciente\";s:1:\"4\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:643403;}i:881379;a:6:{s:10:\"idPaciente\";s:1:\"4\";s:6:\"nombre\";s:4:\"Liam\";s:8:\"apellido\";s:6:\"Neeson\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:881379;}i:515564;a:6:{s:10:\"idPaciente\";s:1:\"4\";s:6:\"nombre\";s:4:\"Liam\";s:8:\"apellido\";s:6:\"Neeson\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:2:\"78\";s:5:\"clave\";i:515564;}}');
+('ce2c7c02564424c6db95d45ab0d2a27b', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36', 1658528347, 'a:34:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"niccur\";s:5:\"clave\";s:40:\"f677a89b2e90b5f0b311db219e021c55470964e0\";s:6:\"acceso\";s:1:\"1\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"Nicolas\";s:8:\"apellido\";s:6:\"Nieves\";}i:620575;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:620575;}i:477540;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:477540;}i:461091;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"118\";s:5:\"clave\";i:461091;}i:76325;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:76325;}i:837098;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:837098;}i:106720;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:106720;}i:932038;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"118\";s:5:\"clave\";i:932038;}i:138550;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"118\";s:5:\"clave\";i:138550;}i:70252;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"118\";s:5:\"clave\";i:70252;}i:958863;a:6:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:7:\"Jessica\";s:8:\"apellido\";s:6:\"Fulana\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"118\";s:5:\"clave\";i:958863;}i:918122;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:5:\"clave\";i:918122;}i:600403;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:600403;}i:758637;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:758637;}i:948517;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:948517;}i:249787;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:249787;}i:138398;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:138398;}i:391572;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:391572;}i:518158;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:518158;}i:25757;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"alta\";s:7:\"idHisto\";s:1:\"0\";s:5:\"clave\";i:25757;}i:166291;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"120\";s:5:\"clave\";i:166291;}i:213135;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"120\";s:5:\"clave\";i:213135;}i:863770;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"120\";s:5:\"clave\";i:863770;}i:847321;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"120\";s:5:\"clave\";i:847321;}i:877717;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"120\";s:5:\"clave\";i:877717;}i:115693;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:115693;}i:654938;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:654938;}i:254975;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"120\";s:5:\"clave\";i:254975;}i:634736;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:634736;}i:872712;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"120\";s:5:\"clave\";i:872712;}i:554993;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"120\";s:5:\"clave\";i:554993;}i:999299;a:6:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:4:\"modo\";s:4:\"edit\";s:7:\"idHisto\";s:3:\"119\";s:5:\"clave\";i:999299;}i:887909;a:2:{s:7:\"idHisto\";s:3:\"120\";s:5:\"clave\";i:887909;}}');
 
 -- --------------------------------------------------------
 
@@ -281,38 +281,6 @@ CREATE TABLE `fotos` (
   `nombre` varchar(200) DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
---
--- Volcado de datos para la tabla `fotos`
---
-
-INSERT INTO `fotos` (`id`, `id_paciente`, `id_histo`, `nombre`) VALUES
-(2, 2, NULL, 'foto de perfil'),
-(4, 1, NULL, 'foto perfilperfil'),
-(5, 2, NULL, 'fotito'),
-(6, 2, NULL, 'sin photoshop'),
-(7, 2, NULL, 'otro de Su'),
-(8, 2, NULL, 'de rojo'),
-(9, 2, NULL, 'tapa de revista'),
-(10, 2, NULL, 'escrachada'),
-(11, 2, NULL, 'nubes'),
-(12, 2, NULL, 'risa'),
-(13, 2, NULL, 'alta edicion'),
-(14, 4, NULL, 'perfil'),
-(15, NULL, 65, 'DNI NICOLAS NIEVES FRENTE.png'),
-(16, 14, 66, 'colina.png'),
-(17, 14, 73, '0'),
-(18, 20, 77, 'DNI NICOLAS NIEVES FRENTE.png'),
-(19, 20, 77, 'mis incidencias activas al lunes 9.png'),
-(20, 20, 77, 'Captura de pantalla 2022-04-22 183849.png'),
-(21, 20, 77, 'password issue.png'),
-(22, 20, 77, 'timeout.png'),
-(23, 20, 77, 'agenda escolar bn.jpeg'),
-(24, 4, 78, 'evidencia.png'),
-(25, 4, 78, 'pp.png'),
-(26, 4, 78, 'dentista.jpeg'),
-(27, 4, 78, 'roles.png'),
-(28, 4, 78, 'addrole.png');
-
 -- --------------------------------------------------------
 
 --
@@ -340,34 +308,33 @@ CREATE TABLE `histo` (
 
 INSERT INTO `histo` (`id`, `id_turno`, `id_profesional`, `tratamiento`, `tags`, `fecha`, `id_paciente`, `costo`, `moneda`, `medicacion`, `diagnostico`, `descrip_intervencion`) VALUES
 (37, NULL, 7, 'mmm', NULL, '2022-07-09', 2, '0.00', 0, 'cocaina', '', 'mmmm'),
-(36, NULL, 7, 'trat', NULL, '2022-07-08', 14, '0.00', 0, '', '', 'ji ji ji'),
 (18, NULL, 1, '', NULL, '0000-00-00', 1, '0.00', 0, '', '', 'Mirta intervencion'),
 (27, NULL, 0, '', NULL, '2022-06-29', 15, '0.00', 0, '', '', 'ccddcd'),
-(20, NULL, 1, 'frente', NULL, '2022-06-28', 14, '0.00', 0, 'caca', 'feo', '#botox'),
-(21, NULL, 1, 'nada', NULL, '2022-06-14', 14, '0.00', 0, '', 'se tira pedos', '#botox #inyecion'),
-(38, NULL, 1, 'll', NULL, '2022-07-09', 24, '0.00', 0, 'aspirina', 'flacidez facial', 'CO2'),
-(33, NULL, 1, 'levantamiento de cachete', NULL, '2022-06-30', 17, '0.00', 0, 'ibuprofeno cada 8hs', 'jjj', '#hialuronico'),
-(29, NULL, 6, '', NULL, '2022-06-29', 15, '0.00', 0, '', '', 'hggghhghhhg'),
-(34, NULL, 1, 'caca', NULL, '2022-07-20', 24, '0.00', 0, 'ibuprofeno cada 10hs', 'qq', 'botox en labios'),
-(32, NULL, 1, '', NULL, '2022-06-14', 15, '0.00', 0, '', '', 'pis'),
-(35, NULL, 3, 'reyeno1', NULL, '2022-07-28', 24, '0.00', 0, 'alplax1', 'jj', 'levantamiento de cola1'),
+(119, NULL, 3, '', NULL, '2022-07-22', 14, '0.00', 0, '', '', 'dwwddwdw'),
+(120, NULL, 7, '', NULL, '2022-07-22', 14, '0.00', 0, '', '', 'mmmm'),
+(118, NULL, 3, '', NULL, '2022-07-22', 17, '0.00', 0, '', '', 'nnn'),
+(117, NULL, 1, '', NULL, '2022-07-22', 15, '0.00', 0, '', 'nnnnkk', 'mmmmmmm'),
+(116, NULL, 3, 'mmmkkkk', NULL, '2022-07-21', 15, '0.00', 0, '', '', 'mmmn'),
+(110, NULL, 1, '', NULL, '2022-07-20', 24, '0.00', 0, '', '', 'ljljlknlkn'),
 (39, NULL, 1, 'rostro', NULL, '2022-07-09', 25, '0.00', 0, '', '', 'botox'),
-(41, NULL, 7, '', NULL, '2022-07-15', 17, '0.00', 0, '', '', 'prueba de fotos'),
-(42, NULL, 3, '', NULL, '2022-07-18', 15, '0.00', 0, '', '', 'eggrfe'),
-(43, NULL, 3, '', NULL, '2022-07-18', 15, '0.00', 0, '', '', 'sasasasasasa'),
-(44, NULL, 1, '', NULL, '2022-07-18', 15, '0.00', 0, '', '', 'ljnljnlknlknlknlknkhjbvjhfhfdgf'),
-(74, NULL, 1, '', NULL, '2022-07-18', 21, '0.00', 0, '', '', 'mjjj'),
-(58, NULL, 1, '', NULL, '2022-07-18', 24, '0.00', 0, '', '', 'fafafa'),
-(59, NULL, 7, '', NULL, '2022-07-18', 24, '0.00', 0, 'falopa', '', 'falopa'),
-(67, NULL, 1, '', NULL, '2022-07-18', 14, '0.00', 0, '', '', 'khkjb'),
-(71, NULL, 1, '', NULL, '2022-07-18', 14, '0.00', 0, '', '', 'ljkjkjkjkj'),
-(70, NULL, 1, '', NULL, '2022-07-18', 14, '0.00', 0, '', '', 'jkjkj'),
-(68, NULL, 3, '', NULL, '2022-07-18', 14, '0.00', 0, '', '', 'gtgtgt'),
-(75, NULL, 3, '', NULL, '2022-07-18', 21, '0.00', 0, '', '', 'ppppppppppppppppppppppp'),
-(73, NULL, 6, '', NULL, '2022-07-18', 14, '0.00', 0, '', '', 'jjjjj'),
 (76, NULL, 1, '', NULL, '2022-07-18', 20, '0.00', 0, '', '', 'tt'),
 (77, NULL, 3, '', NULL, '2022-07-18', 20, '0.00', 0, '', '', 'ssss'),
-(78, NULL, 3, '', NULL, '2022-07-18', 4, '0.00', 0, 'mas papa', 'papa', 'aguante leaim');
+(78, NULL, 3, '', NULL, '2022-07-18', 4, '0.00', 0, 'mas papa', 'papa', 'aguante leaim'),
+(79, NULL, 1, 'lalala', NULL, '2022-07-18', 18, '0.00', 0, '', 'faah', 'prueba con pirulo'),
+(83, NULL, 3, '', NULL, '2022-07-18', 18, '0.00', 0, '', '', 'sin fotos'),
+(82, NULL, 3, '', NULL, '2022-07-18', 18, '0.00', 0, '', '', 'con 2 fotos'),
+(84, NULL, 1, '', NULL, '2022-07-18', 18, '0.00', 0, '', '', 'otro server'),
+(88, NULL, 3, '', NULL, '2022-07-18', 1, '0.00', 0, '', '', 'mirta nuevo servidor'),
+(89, NULL, 6, '', NULL, '2022-07-18', 1, '0.00', 0, '', '', 'mmmmmm'),
+(90, NULL, 7, '', NULL, '2022-07-18', 1, '0.00', 0, '', '', 'llll'),
+(98, NULL, 1, '', NULL, '2022-07-19', 22, '0.00', 0, '', 'ddddd', 'eeeeee'),
+(93, NULL, 3, '', NULL, '2022-07-19', 19, '0.00', 0, '', '', 'qqqqqq'),
+(94, NULL, 7, '', NULL, '2022-07-19', 19, '0.00', 0, '', '', 'ssaqq2'),
+(95, NULL, 7, '', NULL, '2022-07-19', 19, '0.00', 0, '', '', 'aaaffiiuuu'),
+(96, NULL, 7, '', NULL, '2022-07-19', 3, '0.00', 0, 'chimuelo', '', 'belerofonte'),
+(99, NULL, 6, '', NULL, '2022-07-19', 22, '0.00', 0, 'sin foto', '', 'weewewdewd'),
+(101, NULL, 3, '', NULL, '2022-07-19', 22, '0.00', 0, '', '', 'foto erase'),
+(102, NULL, 1, '', NULL, '2022-08-04', 22, '0.00', 0, '', '', 'foto borrar');
 
 -- --------------------------------------------------------
 
@@ -1170,13 +1137,13 @@ ALTER TABLE `estadosturnos`
 -- AUTO_INCREMENT de la tabla `fotos`
 --
 ALTER TABLE `fotos`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `histo`
 --
 ALTER TABLE `histo`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=79;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
 
 --
 -- AUTO_INCREMENT de la tabla `horarios`

@@ -130,11 +130,8 @@
                                                      action: function(dialogRef){dialogRef.close();}
                                                  }]
                                          });  
-                                     }else{                                                                   
-                                         //location.reload();
-                                         console.log(data);
+                                     }else{   
                                          $('#pendientes').html(response);
-
                                      }                                                            
                                  }
                              });

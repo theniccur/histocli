@@ -319,7 +319,7 @@
                     <div class="col-lg-1 col-md-1 col-sm-1"></div>                 
                     <div class="panel-footer">
                         <button id="btnGuardarHisto" type="button" class="btn btn-primary">Guardar</button>
-                        <button id="btnCancelHisto" type="button" class="btn btn-primary">Cancelar</button>
+                        <button id="btnCancelHisto" type="button" class="btn btn-primary">Volver</button>
                     </div>                                
                 </div> 
                 <div class="col-lg-1 col-md-1 col-sm-1"></div>                 

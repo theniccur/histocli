@@ -14,6 +14,28 @@ class Histo_model extends CI_Model{
         $fotos = $query->result();
         return $fotos;
     }
+    public function eliminar_foto_hc($idHisto,$nombreFoto){
+        $targetFileFoto = '/histocli/resources/fotos/';
+        $targetFileFoto = $_SERVER['DOCUMENT_ROOT'] . $targetFileFoto;
+        $targetFileThumb = '/histocli/resources/fotos/thumbnail/';
+        $targetFileThumb = $_SERVER['DOCUMENT_ROOT'] . $targetFileThumb;
+
+        $this->db->where("id_histo = ".$idHisto." and nombre ='".$nombreFoto."'");
+        $this->db->delete('fotos');
+
+        if (file_exists($targetFileFoto . $nombreFoto)) 
+                unlink($targetFileFoto . $nombreFoto);                     
+        if (file_exists($targetFileThumb . $nombreFoto)) 
+                unlink($targetFileThumb . $nombreFoto);
+
+        if ($this->db->_error_message()) {
+            return array('valido'=>false);
+            } else if (!$this->db->affected_rows()) {
+                return array('valido'=>false);
+            } else {
+                return array('valido'=>true);
+            }
+    }
     public function eliminar_histo($idHisto){
         //ELIMINAR FOTOS
         $targetFileFoto = '/histocli/resources/fotos/';
@@ -170,7 +192,19 @@ class Histo_model extends CI_Model{
                                'id' => $id );
               }else return array('valido'=>false,'id' => $id);
         }  
-
+    public function asignar_fotos_histo($fotos,$idHisto,$idPaciente){
+            $result = false;
+            foreach ($fotos as $foto) {
+                $insertar_foto = array('nombre' =>$foto,
+                                        'id_paciente' => $idPaciente,
+                                        'id_histo' => $idHisto
+                                        );
+                $result = $this->db->insert('fotos', $insertar_foto);
+            };  
+            if($result){
+                return array('valido'=>true);
+              }else return array('valido'=>false);
+    }
     public function add_histo($data,$fotos){
 
         $insert_id = null;
@@ -240,7 +274,7 @@ class Histo_model extends CI_Model{
                                'id' => $id );
               }else return array('valido'=>false,'id' => $id);
         }  
-        
+    
     public function update_histo($data,$id)
         {
 

@@ -25,6 +25,14 @@ class Histo extends CI_Controller {
         echo json_encode($anamnesis); 
 	 
     }
+    function eliminar_foto_histo(){
+        $idHisto = $this->input->post('idHisto');  
+        $fotoNombre = $this->input->post('fotoNombre');
+        $resultado = $this->Histo_model->eliminar_foto_hc($idHisto,$fotoNombre); 
+       
+        return json_encode($resultado);
+  
+    }
     function eliminar_histo($idHisto){
         
         $resultado = $this->Histo_model->eliminar_histo($idHisto); 
@@ -160,7 +168,14 @@ class Histo extends CI_Controller {
         $resultado = $this->Histo_model->update_filiatorio($data,$id); 
         echo json_encode($resultado);
     }
-    
+    function asignar_fotos_histo(){
+        $idHisto = $this->input->post('idHisto');   
+        $fotos = $this->input->post('fotos');   
+        $idPaciente = $this->input->post('idPaciente');   
+
+        $resultado = $this->Histo_model->asignar_fotos_histo($fotos,$idHisto,$idPaciente); 
+        echo json_encode($resultado);
+    }
     function update_histo(){
         $fecha_temp = $this->input->post('fecha');
         if(strlen($fecha_temp) > 0 ){

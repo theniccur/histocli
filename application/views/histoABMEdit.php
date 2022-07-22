@@ -54,9 +54,70 @@
             var targetFileFoto = urlBase+"resources/fotos/";   
             var targetFileThumb = urlBase+"resources/fotos/thumbnail/";      
            
-            function eliminar(foto){
-                console.log(foto);
-                };
+            function eliminarFoto(fotoNombre){
+             BootstrapDialog.show({
+                 type: BootstrapDialog.TYPE_WARNING,
+                 title: 'Atenci&oacute;n!!',
+                 message: "¿Confirma eliminar la foto seleccionada?",
+                 draggable: true,								
+                 buttons: [{
+                         label: 'Si',
+                         action: function(dialogRef){   
+                             var url = urlBase + "histo/eliminar_foto_histo";                                                     
+                             $.ajax({
+                                 type: "POST",
+                                 data: {'idHisto':idHisto,'fotoNombre':fotoNombre},
+                                 dataType: "json",
+                                 url: url,
+                                 error: function(err){
+                                    console.log(err);
+                                    //alert("banca");
+                                     if(err.status == 200){
+                                         console.log('no hay error');
+                                         //alert("banca");
+                                         location.reload();
+                                     }else{
+                                        console.log('hay error');
+                                        BootstrapDialog.show({
+                                             type: BootstrapDialog.TYPE_DANGER,
+                                             title: 'Error!!',
+                                             message: 'No se pudo eliminar la historia clínica',
+                                             draggable: true,								
+                                             buttons: [{
+                                                     label: 'Ok',
+                                                     action: function(dialogRef){dialogRef.close();}
+                                                 }]
+                                         });  
+                                     } 
+                                 },                          
+                                 success:  function (data) {
+                                     if(!data.valido){
+                                         BootstrapDialog.show({
+                                             type: BootstrapDialog.TYPE_DANGER,
+                                             title: 'Error!!',
+                                             message: 'No se pudo eliminar la historia clínica',
+                                             draggable: true,								
+                                             buttons: [{
+                                                     label: 'Ok',
+                                                     action: function(dialogRef){dialogRef.close();}
+                                                 }]
+                                         });  
+                                     }else{ 
+                                        mostrarFotos();
+                                     }                                                            
+                                 }
+                             });
+                             dialogRef.close();
+                         }
+                     },
+                     {
+                         label: 'No',
+                         action: function(dialogRef){dialogRef.close();}
+                     }
+                 ]
+             });
+        
+         };
 
             $(document).ready(function () {
                
@@ -65,6 +126,7 @@
                    // uploadUrl: "<?=base_url();?>resources/UploadHandler.php", // your upload server url
                    //uploadUrl: "<?=base_url();?>resources/fileserver.php", 
                     uploadUrl: "<?=base_url();?>resources/",                    
+                    uploadAsync: false,
                     allowedFileExtensions : ['jpg', 'gif', 'png', 'jpeg'],
                     msgInvalidFileExtension : 'Archivo "{name}" inválido. Solo archivos "{extensions}" son permitidos.',
                     msgSelected: "{n} archivos seleccionados",
@@ -90,38 +152,95 @@
                                         showZoom: true,
                                         removeTitle: 'Quitar'}
                 })
-           
-                //mostrar las fotos
-                var listaFotos;
-                $.ajax({
-                    async: false,
-                    url: "<?=base_url();?>histo/load_fotos_histo/"+idHisto,
-                    success: function (data, status, xhr) {
-                        listaFotos = $.parseJSON(data); 
+                //EVENTO ALMACENAR FOTOS (UPLOAD)
+                $('#fotos').on('filebatchuploadsuccess', function(event, data) {
+                    var files = data.files;                    
+                    $.each(files, function(fileId, fileObj) {
+                        if (fileObj !== undefined) {
+                            fotos.push(fileObj.name);
+                        }
+                    });
+                    if (fotos.length){
+                        salvarUpload();
                     }
-            });
-
-                var content="";
-                $.each(listaFotos,function(key, value){ 
-                    content += "<div class='col-xs-12 col-md-3'>";
-                    content += "<div class='row'>";
-                    content +=      "<div class='col-xs-12 col-md-12'>";
-                    content +=          "<div class='thumbnail'>";
-                    content +=              "<a href='"+targetFileFoto+value.nombreFoto+"' target='_blank'><img src='"+targetFileThumb+value.nombreFoto+"' alt='"+value.nombreFoto+"'><a>"
-                    content +=              "<div class='caption'>";
-                    content +=                  "<p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar' onclick=eliminar('"+value.nombreFoto+"');><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>";
-                    content +=                  "</p>";
-                    content +=              "</div>";
-                    content +=          "</div>";
-                    content +=      "</div>";
-                    content += "</div>"; 
-                    content += "</div>";                   
                 });
-                if(!content){
-                  content = "<div>No se registran fotos</div>";  
+                function salvarUpload(){
+                        $.ajax({
+                            type: "POST",
+                            data: {'idHisto':idHisto,'fotos':fotos,'idPaciente':idPacienteJs},
+                            dataType: "json",
+                            url: "<?=base_url();?>histo/asignar_fotos_histo",
+                            error: function(err){
+                            console.log(err);
+                                if(err.status == 200){
+                                    console.log('no hay error');
+                                    //alert("banca");
+                                }else{
+                                console.log('hay error');
+                                BootstrapDialog.show({
+                                        type: BootstrapDialog.TYPE_DANGER,
+                                        title: 'Error!!',
+                                        message: 'Error 1a: Hubo un problema que no se pudieron asignar las fotos a esta historia clínica',
+                                        draggable: true,								
+                                        buttons: [{
+                                                label: 'Ok',
+                                                action: function(dialogRef){dialogRef.close();}
+                                            }]
+                                    });  
+                                } 
+                            },                          
+                            success:  function (data) {
+                                if(!data.valido){
+                                    BootstrapDialog.show({
+                                        type: BootstrapDialog.TYPE_DANGER,
+                                        title: 'Error!!',
+                                        message: 'Error 1b: Hubo un problema que no se pudieron asignar las fotos a esta historia clínica',
+                                        draggable: true,								
+                                        buttons: [{
+                                                label: 'Ok',
+                                                action: function(dialogRef){dialogRef.close();}
+                                            }]
+                                    });  
+                                }else{ 
+                                     mostrarFotos();
+                                }                                                            
+                            }
+                        });
                 }
-                $("#fotosLista").append(content);
+                //mostrar las fotos
+                mostrarFotos();
+                function mostrarFotos(){
+                    var listaFotos;
+                    $.ajax({
+                        async: false,
+                        url: "<?=base_url();?>histo/load_fotos_histo/"+idHisto,
+                        success: function (data, status, xhr) {
+                            listaFotos = $.parseJSON(data); 
+                        }
+                    });
 
+                    var content="";
+                    $.each(listaFotos,function(key, value){ 
+                        content += "<div class='col-xs-12 col-md-3'>";
+                        content += "<div class='row'>";
+                        content +=      "<div class='col-xs-12 col-md-12'>";
+                        content +=          "<div class='thumbnail'>";
+                        content +=              "<a href='"+targetFileFoto+value.nombreFoto+"' target='_blank'><img src='"+targetFileThumb+value.nombreFoto+"' alt='"+value.nombreFoto+"'><a>"
+                        content +=              "<div class='caption'>";
+                        content +=                  "<p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar' onclick=eliminarFoto('"+value.nombreFoto+"');><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>";
+                        content +=                  "</p>";
+                        content +=              "</div>";
+                        content +=          "</div>";
+                        content +=      "</div>";
+                        content += "</div>"; 
+                        content += "</div>";                   
+                    });
+                    if(!content){
+                    content = "<div>No se registran fotos</div>";  
+                    }
+                    $("#fotosLista").append(content);
+                }
+                
                 //Obtener lista de profesionales ajax
                 $.ajax({
                         async: false,
@@ -243,41 +362,25 @@
                 }                                
                 }); 
 
-                switch(modo) {
-                    case 'alta':
-                        urlHistoRun = urlBase + 'histo/add_histo'; 
-                        var today = new Date();
-                        var dd = String(today.getDate()).padStart(2, '0');
-                        var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
-                        var yyyy = today.getFullYear();
-                        today = dd + '/' + mm + '/' + yyyy;
-                        $('#fecha').val(today);
-                        break;
-                    case 'edit':
-                        urlHistoRun = urlBase + 'histo/update_histo'; 
-                        var histo;
-                        $.ajax({
-                            async: false,
-                            url: "<?=base_url();?>histo/get_histo/"+idHisto,
-                            error: function(err){
-                                console.log(err);
-                            },
-                            success: function (data, status, xhr) {
-                                histo = $.parseJSON(data);  
-                            }
-                        }); 
-                        $("#txtIntervencion").val(histo.descrip_intervencion);
-                        $("#fecha").val(histo.fecha);
-                        $("#txtDiagnostico").val(histo.diagnostico);
-                        $("#txtMedicamentos").val(histo.medicacion);
-                        $("#profesional").val(histo.id_profesional);
-                        $("#txtTratamiento").val(histo.tratamiento);
-                        
-                        break;
-                    default:
-                        urlHistoRun = '';
-                }
-                            
+                urlHistoRun = urlBase + 'histo/update_histo'; 
+                var histo;
+                $.ajax({
+                    async: false,
+                    url: "<?=base_url();?>histo/get_histo/"+idHisto,
+                    error: function(err){
+                        console.log(err);
+                    },
+                    success: function (data, status, xhr) {
+                        histo = $.parseJSON(data);  
+                    }
+                }); 
+                $("#txtIntervencion").val(histo.descrip_intervencion);
+                $("#fecha").val(histo.fecha);
+                $("#txtDiagnostico").val(histo.diagnostico);
+                $("#txtMedicamentos").val(histo.medicacion);
+                $("#profesional").val(histo.id_profesional);
+                $("#txtTratamiento").val(histo.tratamiento);
+                    
                 idPacienteJs =  <?php echo $idPaciente ;?>;  
             // FORM HISTO ---------------------------------------------------------                                    
             
@@ -285,17 +388,7 @@
                     window.history.back();
                 });
 
-                $('#btnGuardarHisto').on('click', function(){	
-                    var filestack = $('#fotos').fileinput('getFileStack');
-                    
-                    $.each(filestack, function(fileId, fileObj) {
-                        if (fileObj !== undefined) {
-                            fotos.push(fileObj.name);
-                        }
-                    });
-                    if (fotos.length){
-                        $('#fotos').fileinput('upload');
-                    }
+                $('#btnGuardarHisto').on('click', function(){	                  
                     $('#formHisto').jqxValidator('validate');      
                 });     
                         
@@ -354,14 +447,13 @@
                             </form>
                         </div>
                         <div class="panel panel-default">
-                            <div class="panel-body" id="fotosLista">                                
-                                
+                            <div class="panel-body" id="fotosLista">  
                             </div>
                         </div>
                     <div class="col-lg-1 col-md-1 col-sm-1"></div>                 
                     <div class="panel-footer">
                         <button id="btnGuardarHisto" type="button" class="btn btn-primary">Guardar</button>
-                        <button id="btnCancelHisto" type="button" class="btn btn-primary">Cancelar</button>
+                        <button id="btnCancelHisto" type="button" class="btn btn-primary">Volver</button>
                     </div>                                
                 </div> 
                 <div class="col-lg-1 col-md-1 col-sm-1"></div>                 
