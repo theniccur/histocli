@@ -189,40 +189,14 @@
                 }                                
                 }); 
             
-                switch(modo) {
-                    case 'alta':
-                        urlHistoRun = urlBase + 'histo/add_histo'; 
-                        var today = new Date();
-                        var dd = String(today.getDate()).padStart(2, '0');
-                        var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
-                        var yyyy = today.getFullYear();
-                        today = dd + '/' + mm + '/' + yyyy;
-                        $('#fecha').val(today);
-                        break;
-                    case 'edit':
-                        urlHistoRun = urlBase + 'histo/update_histo'; 
-                        var histo;
-                        $.ajax({
-                            async: false,
-                            url: "<?=base_url();?>histo/get_histo/"+idHisto,
-                            error: function(err){
-                                console.log(err);
-                            },
-                            success: function (data, status, xhr) {
-                                histo = $.parseJSON(data);  
-                            }
-                        }); 
-                        $("#txtIntervencion").val(histo.descrip_intervencion);
-                        $("#fecha").val(histo.fecha);
-                        $("#txtDiagnostico").val(histo.diagnostico);
-                        $("#txtMedicamentos").val(histo.medicacion);
-                        $("#profesional").val(histo.id_profesional);
-                        $("#txtTratamiento").val(histo.tratamiento);
-                        
-                        break;
-                    default:
-                        urlHistoRun = '';
-                }
+                    urlHistoRun = urlBase + 'histo/add_histo'; 
+                    var today = new Date();
+                    var dd = String(today.getDate()).padStart(2, '0');
+                    var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+                    var yyyy = today.getFullYear();
+                    today = dd + '/' + mm + '/' + yyyy;
+                    $('#fecha').val(today);
+                    
                             
                 idPacienteJs =  <?php echo $idPaciente ;?>;  
             // FORM HISTO ---------------------------------------------------------                                    
@@ -231,6 +205,12 @@
                     window.history.back();
                 });
 
+                //evento PRE-UPLOAD de todas las fotos
+                $('#input-id').on('filebatchpreupload', function(event, data) {
+                    var fles = data.files;
+                    return false;
+                });
+                //GUARDAR DATOS Y UPLOAD DE FOTOS SELECCIONADAS
                 $('#btnGuardarHisto').on('click', function(){	
                     var filestack = $('#fotos').fileinput('getFileStack');
                     

@@ -212,16 +212,22 @@ class Histo_model extends CI_Model{
         $this->db->insert('histo',$data);
         $insert_id = $this->db->insert_id();
         $this->db->trans_complete();
-        
+
         if($insert_id != null){
             if($fotos){
                     foreach ($fotos as $foto) {
-                        $insertar_foto = array('nombre' =>$foto,
-                                                'id_paciente' => $data['id_paciente'],
+                        $this->db->where('nombre = '.$foto);
+                        $query = $this->db->get('fotos');
+                        $tot = $query->num_rows();
 
-                                                'id_histo' => $insert_id
-                                                );
-                        $result = $this->db->insert('fotos', $insertar_foto);
+                        if($tot == 0){
+                            $insertar_foto = array('nombre' =>$foto,
+                                                    'id_paciente' => $data['id_paciente'],
+
+                                                    'id_histo' => $insert_id
+                                                    );
+                            $result = $this->db->insert('fotos', $insertar_foto);
+                        }
                     }     
             }   
             return array('valido'=>true,

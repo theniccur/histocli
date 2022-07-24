@@ -172,7 +172,7 @@
                 
                 $.each(tratamientos,function(key, value){                    
                     content += "<tr>";
-                    content +="<td>"+value.fecha+"</td>";
+                    content +="<td class='fecha'>"+value.fecha+"</td>";
                     content +="<td>"+value.descrip_intervencion+"</td>";
                     content +="<td>"+value.profesional+"</td>"
                     content +="<td class='idHisto' style='display:none;'>"+value.id+"</td>";
@@ -225,7 +225,9 @@
 
             $('#tratamientos tbody').on( 'click', 'button.verFotos', function (e) { 
                 var idHisto = $(this).closest('tr').children('td.idHisto').text();
-                var histoParam = {"idHisto":idHisto}; 
+                var fecha = $(this).closest('tr').children('td.fecha').text();
+
+                var histoParam = {"idHisto":idHisto,"nombre":nombre,"apellido":apellido,"fecha":fecha}; 
                 var urlCI = urlBase + "histo/ver_fotos_historia_ci";
               
                 $.ajax({type: "POST",

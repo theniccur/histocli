@@ -48,79 +48,77 @@
             var modo = "<?php echo $modo;?>";
             var idHisto = "<?php echo $idHisto;?>";
             var fotos = [];  
-            var documentRoot = "<?php echo $_SERVER['DOCUMENT_ROOT'];?>"       
-            //var targetFileThumb = "'"+documentRoot+'/histocli/resources/fotos/thumbnail/';
-            //var targetFileFoto = "'"+documentRoot+'/histocli/resources/fotos/';
             var targetFileFoto = urlBase+"resources/fotos/";   
             var targetFileThumb = urlBase+"resources/fotos/thumbnail/";      
            
-            function eliminarFoto(fotoNombre){
-             BootstrapDialog.show({
-                 type: BootstrapDialog.TYPE_WARNING,
-                 title: 'Atenci&oacute;n!!',
-                 message: "¿Confirma eliminar la foto seleccionada?",
-                 draggable: true,								
-                 buttons: [{
-                         label: 'Si',
-                         action: function(dialogRef){   
-                             var url = urlBase + "histo/eliminar_foto_histo";                                                     
-                             $.ajax({
-                                 type: "POST",
-                                 data: {'idHisto':idHisto,'fotoNombre':fotoNombre},
-                                 dataType: "json",
-                                 url: url,
-                                 error: function(err){
-                                    console.log(err);
-                                    //alert("banca");
-                                     if(err.status == 200){
-                                         console.log('no hay error');
-                                         //alert("banca");
-                                         location.reload();
-                                     }else{
-                                        console.log('hay error');
-                                        BootstrapDialog.show({
-                                             type: BootstrapDialog.TYPE_DANGER,
-                                             title: 'Error!!',
-                                             message: 'No se pudo eliminar la historia clínica',
-                                             draggable: true,								
-                                             buttons: [{
-                                                     label: 'Ok',
-                                                     action: function(dialogRef){dialogRef.close();}
-                                                 }]
-                                         });  
-                                     } 
-                                 },                          
-                                 success:  function (data) {
-                                     if(!data.valido){
-                                         BootstrapDialog.show({
-                                             type: BootstrapDialog.TYPE_DANGER,
-                                             title: 'Error!!',
-                                             message: 'No se pudo eliminar la historia clínica',
-                                             draggable: true,								
-                                             buttons: [{
-                                                     label: 'Ok',
-                                                     action: function(dialogRef){dialogRef.close();}
-                                                 }]
-                                         });  
-                                     }else{ 
-                                        mostrarFotos();
-                                     }                                                            
-                                 }
-                             });
-                             dialogRef.close();
-                         }
-                     },
-                     {
-                         label: 'No',
-                         action: function(dialogRef){dialogRef.close();}
-                     }
-                 ]
-             });
-        
-         };
+     
 
             $(document).ready(function () {
-               
+                
+                function eliminarFoto(fotoNombre){
+                    BootstrapDialog.show({
+                        type: BootstrapDialog.TYPE_WARNING,
+                        title: 'Atenci&oacute;n!!',
+                        message: "¿Confirma eliminar la foto seleccionada?",
+                        draggable: true,								
+                        buttons: [{
+                                label: 'Si',
+                                action: function(dialogRef){   
+                                    var url = urlBase + "histo/eliminar_foto_histo";                                                     
+                                    $.ajax({
+                                        type: "POST",
+                                        data: {'idHisto':idHisto,'fotoNombre':fotoNombre},
+                                        dataType: "json",
+                                        url: url,
+                                        error: function(err){
+                                            console.log(err);
+                                            //alert("banca");
+                                            if(err.status == 200){
+                                                console.log('no hay error');
+                                                //alert("banca");
+                                                location.reload();
+                                            }else{
+                                                console.log('hay error');
+                                                BootstrapDialog.show({
+                                                    type: BootstrapDialog.TYPE_DANGER,
+                                                    title: 'Error!!',
+                                                    message: 'No se pudo eliminar la historia clínica',
+                                                    draggable: true,								
+                                                    buttons: [{
+                                                            label: 'Ok',
+                                                            action: function(dialogRef){dialogRef.close();}
+                                                        }]
+                                                });  
+                                            } 
+                                        },                          
+                                        success:  function (data) {
+                                            if(!data.valido){
+                                                BootstrapDialog.show({
+                                                    type: BootstrapDialog.TYPE_DANGER,
+                                                    title: 'Error!!',
+                                                    message: 'No se pudo eliminar la historia clínica',
+                                                    draggable: true,								
+                                                    buttons: [{
+                                                            label: 'Ok',
+                                                            action: function(dialogRef){dialogRef.close();}
+                                                        }]
+                                                });  
+                                            }else{ 
+                                                mostrarFotos();
+                                            }                                                            
+                                        }
+                                    });
+                                    dialogRef.close();
+                                }
+                            },
+                            {
+                                label: 'No',
+                                action: function(dialogRef){dialogRef.close();}
+                            }
+                        ]
+                    });
+                
+                };
                 
                 $('#fotos').fileinput({
                    // uploadUrl: "<?=base_url();?>resources/UploadHandler.php", // your upload server url
