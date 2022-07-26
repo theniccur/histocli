@@ -194,18 +194,33 @@ class Histo_model extends CI_Model{
         }  
     public function asignar_fotos_histo($fotos,$idHisto,$idPaciente){
             $result = false;
+            $repetidas = array();
+            $conError = array();
+
             foreach ($fotos as $foto) {
-                $insertar_foto = array('nombre' =>$foto,
-                                        'id_paciente' => $idPaciente,
-                                        'id_histo' => $idHisto
-                                        );
-                $result = $this->db->insert('fotos', $insertar_foto);
-            };  
-            if($result){
-                return array('valido'=>true);
-              }else return array('valido'=>false);
+                $this->db->where('nombre = '.$foto);
+                $query = $this->db->get('fotos');
+                $tot = $query->num_rows();
+
+                if($tot == 0){
+                    $insertar_foto = array('nombre' =>$foto,
+                                            'id_paciente' => $idPaciente,
+                                            'id_histo' => $idHisto
+                                            );
+                    $result = $this->db->insert('fotos', $insertar_foto);
+                    if(!$result){
+                         array_push($conError,$foto); //se producjo un error al intentar guardar la foto
+                    }
+                }else array_push($repetidas,$foto); //esta foto ya existe y no se insertará
+            }   
+            if(count($conError)==0){ //sin error
+                return array('valido'=>true,'repetidas'=>$repetidas,'conError'=>$conError);
+            }else return array('valido'=>false,'repetidas'=>$repetidas,'conError'=>$conError);
     }
     public function add_histo($data,$fotos){
+        $result = false;
+        $repetidas = array();
+        $conError = array();
 
         $insert_id = null;
 	    $this->db->trans_start();
@@ -223,17 +238,18 @@ class Histo_model extends CI_Model{
                         if($tot == 0){
                             $insertar_foto = array('nombre' =>$foto,
                                                     'id_paciente' => $data['id_paciente'],
-
                                                     'id_histo' => $insert_id
                                                     );
                             $result = $this->db->insert('fotos', $insertar_foto);
-                        }
-                    }     
-            }   
-            return array('valido'=>true,
-                        'id' => $insert_id );
-        }else return array('valido'=>false,'id' => 0);
-                      
+                            if(!$result){ //se producjo un error al intentar guardar la foto
+                                array_push($conError,$foto);
+                           }
+                        }else array_push($repetidas,$foto); //esta foto ya existe y no se insertará
+                    }
+                }   
+                //aca hay que mostrar las fotos con error o repetidas en la view si es que las hubiera
+                return array('valido'=>true,'repetidas'=>$repetidas,'id' => $insert_id,'conError'=>$conError);
+            }else return array('valido'=>false,'repetidas'=>$repetidas,'id' => $insert_id,'conError'=>$conError);
     }
 
     public function add_anamnesis($data)

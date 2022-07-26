@@ -155,6 +155,22 @@
                                     });
                                 }else{                                   
                                     cambioHisto = false;
+                                    var titulo = "Informaci&oacute;n";
+                                    var tipo = BootstrapDialog.TYPE_SUCCESS;
+                                    var mensaje = "Los cambios fueron salvados satisfactoriamente";
+                                    if(data.repetidas.length >0 ){
+                                        titulo = "Atenci&oacute;n";
+                                        mensaje = "La selección contiene alguna foto de nombre repetido. Verifique las imagenes que se han cargado.";
+                                        tipo = BootstrapDialog.TYPE_WARNING;
+                                        console.log(data.repetidas);
+                                    }
+                                    if(data.conError.length >0){
+                                        titulo = "Atenci&oacute;n";
+                                        mensaje = "Ocurrio un error al guardar una foto";
+                                        tipo = BootstrapDialog.TYPE_WARNING
+                                        console.log(data.conError);
+                                    }
+                                    
                                     BootstrapDialog.show({
                                             onshown: function(dialogRef){
                                                             setTimeout(function(){
@@ -164,9 +180,9 @@
                                             onhide: function(dialogRefh){
                                                 location.replace(document.referrer); //haciendo así hace el back con el refresco de la pantalla
                                             },
-                                            type: BootstrapDialog.TYPE_SUCCESS,
-                                            title: 'Informaci&oacute;n',
-                                            message: 'Los cambios fueron salvados satisfactoriamente',
+                                            type: tipo,
+                                            title: titulo,
+                                            message: mensaje,
                                             draggable: true,								
                                             buttons: [{
                                                         label: 'Ok',
@@ -205,11 +221,6 @@
                     window.history.back();
                 });
 
-                //evento PRE-UPLOAD de todas las fotos
-                $('#input-id').on('filebatchpreupload', function(event, data) {
-                    var fles = data.files;
-                    return false;
-                });
                 //GUARDAR DATOS Y UPLOAD DE FOTOS SELECCIONADAS
                 $('#btnGuardarHisto').on('click', function(){	
                     var filestack = $('#fotos').fileinput('getFileStack');

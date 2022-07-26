@@ -158,7 +158,7 @@
                             fotos.push(fileObj.name);
                         }
                     });
-                    if (fotos.length){
+                    if (fotos.length >0){
                         salvarUpload();
                     }
                 });
@@ -188,11 +188,23 @@
                                 } 
                             },                          
                             success:  function (data) {
+                                    var titulo;
+                                    var tipo;
+                                    var mensaje;
+                                    if(data.repetidas.length >0 ){
+                                        mensaje = "La selección contiene alguna foto de nombre repetido. Verifique las imagenes que se han cargado.";
+                                        console.log(data.repetidas);
+                                    }
+                                    if(data.conError.length >0){
+                                        mensaje = "Ocurrio un error al guardar una foto";
+                                        console.log(data.conError);
+                                    }
+
                                 if(!data.valido){
                                     BootstrapDialog.show({
                                         type: BootstrapDialog.TYPE_DANGER,
-                                        title: 'Error!!',
-                                        message: 'Error 1b: Hubo un problema que no se pudieron asignar las fotos a esta historia clínica',
+                                        title: 'Error!!',                                        
+                                        message: mensaje,
                                         draggable: true,								
                                         buttons: [{
                                                 label: 'Ok',
