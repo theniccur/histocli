@@ -51,11 +51,8 @@
             var targetFileFoto = urlBase+"resources/fotos/";   
             var targetFileThumb = urlBase+"resources/fotos/thumbnail/";      
            
-     
-
-            $(document).ready(function () {
-                
-                function eliminarFoto(fotoNombre){
+            function eliminarFoto(fotoNombre){
+                fotoNombre = fotoNombre.replace('/',' ');
                     BootstrapDialog.show({
                         type: BootstrapDialog.TYPE_WARNING,
                         title: 'Atenci&oacute;n!!',
@@ -67,12 +64,11 @@
                                     var url = urlBase + "histo/eliminar_foto_histo";                                                     
                                     $.ajax({
                                         type: "POST",
-                                        data: {'idHisto':idHisto,'fotoNombre':fotoNombre},
+                                        data: {'idHisto':idHisto,'fotoNombre':fotoNombre},                                        
                                         dataType: "json",
                                         url: url,
                                         error: function(err){
                                             console.log(err);
-                                            //alert("banca");
                                             if(err.status == 200){
                                                 console.log('no hay error');
                                                 //alert("banca");
@@ -119,6 +115,10 @@
                     });
                 
                 };
+
+            $(document).ready(function () {
+                
+               
                 
                 $('#fotos').fileinput({
                    // uploadUrl: "<?=base_url();?>resources/UploadHandler.php", // your upload server url
@@ -152,7 +152,8 @@
                 })
                 //EVENTO ALMACENAR FOTOS (UPLOAD)
                 $('#fotos').on('filebatchuploadsuccess', function(event, data) {
-                    var files = data.files;                    
+                    var files = data.files;  
+                    fotos = [];                  
                     $.each(files, function(fileId, fileObj) {
                         if (fileObj !== undefined) {
                             fotos.push(fileObj.name);
@@ -178,7 +179,7 @@
                                 BootstrapDialog.show({
                                         type: BootstrapDialog.TYPE_DANGER,
                                         title: 'Error!!',
-                                        message: 'Error 1a: Hubo un problema que no se pudieron asignar las fotos a esta historia clínica',
+                                        message: 'Error 1a: Hubo un problema que no se pudo asignar la foto a esta historia clínica',
                                         draggable: true,								
                                         buttons: [{
                                                 label: 'Ok',
@@ -226,18 +227,22 @@
                         url: "<?=base_url();?>histo/load_fotos_histo/"+idHisto,
                         success: function (data, status, xhr) {
                             listaFotos = $.parseJSON(data); 
+                            console.log(listaFotos);
                         }
                     });
 
                     var content="";
+                    $("#fotosLista").html("");
+                    var nombreAux;
                     $.each(listaFotos,function(key, value){ 
+                        nombreAux = value.nombreFoto.replace(' ','/');
                         content += "<div class='col-xs-12 col-md-3'>";
                         content += "<div class='row'>";
                         content +=      "<div class='col-xs-12 col-md-12'>";
                         content +=          "<div class='thumbnail'>";
                         content +=              "<a href='"+targetFileFoto+value.nombreFoto+"' target='_blank'><img src='"+targetFileThumb+value.nombreFoto+"' alt='"+value.nombreFoto+"'><a>"
                         content +=              "<div class='caption'>";
-                        content +=                  "<p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar' onclick=eliminarFoto('"+value.nombreFoto+"');><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>";
+                        content +=                  "<p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar' onclick=eliminarFoto('"+nombreAux+"');><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>";
                         content +=                  "</p>";
                         content +=              "</div>";
                         content +=          "</div>";
