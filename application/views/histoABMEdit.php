@@ -192,19 +192,22 @@
                                     var titulo;
                                     var tipo;
                                     var mensaje;
+                                    var msg = false
                                     if(data.repetidas.length >0 ){
                                         mensaje = "La selección contiene alguna foto de nombre repetido. Verifique las imagenes que se han cargado.";
                                         console.log(data.repetidas);
+                                        msg = true;
                                     }
                                     if(data.conError.length >0){
                                         mensaje = "Ocurrio un error al guardar una foto";
                                         console.log(data.conError);
+                                        msg = true;
                                     }
 
-                                if(!data.valido){
+                                if(msg){
                                     BootstrapDialog.show({
                                         type: BootstrapDialog.TYPE_DANGER,
-                                        title: 'Error!!',                                        
+                                        title: 'Atención!!',                                        
                                         message: mensaje,
                                         draggable: true,								
                                         buttons: [{
@@ -212,9 +215,9 @@
                                                 action: function(dialogRef){dialogRef.close();}
                                             }]
                                     });  
-                                }else{ 
-                                     mostrarFotos();
-                                }                                                            
+                                } 
+                                mostrarFotos();
+                                                                                           
                             }
                         });
                 }

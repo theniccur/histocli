@@ -23,10 +23,10 @@ class Histo_model extends CI_Model{
         $this->db->where("id_histo = ".$idHisto." and nombre ='".$nombreFoto."'");
         $this->db->delete('fotos');
 
-        if (file_exists('"'.$targetFileFoto . $nombreFoto.'"')) 
-                unlink('"'.$targetFileFoto . $nombreFoto.'"');                     
-        if (file_exists('"'.$targetFileThumb . $nombreFoto.'"')) 
-                unlink('"'.$targetFileThumb . $nombreFoto.'"');
+        if (file_exists($targetFileFoto . $nombreFoto)) 
+                unlink($targetFileFoto . $nombreFoto);                     
+        if (file_exists($targetFileThumb . $nombreFoto)) 
+                unlink($targetFileThumb . $nombreFoto);
 
         if ($this->db->_error_message()) {
             return array('valido'=>false);
@@ -47,10 +47,10 @@ class Histo_model extends CI_Model{
         $fotos = $query->result();
 
         foreach($fotos as $foto){
-            if (file_exists('"'.$targetFileFoto . $foto->nombre.'"')) 
-                unlink('"'.$targetFileFoto . $foto->nombre.'"');                     
-            if (file_exists('"'.$targetFileThumb . $foto->nombre.'"')) 
-                unlink('"'.$targetFileThumb . $foto->nombre.'"');                                   
+            if (file_exists($targetFileFoto . $foto->nombre)) 
+                unlink($targetFileFoto . $foto->nombre);                     
+            if (file_exists($targetFileThumb . $foto->nombre)) 
+                unlink($targetFileThumb . $foto->nombre);                                   
         };
         $this->db->where('id_histo',$idHisto);
         $this->db->delete('fotos');
