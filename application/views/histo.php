@@ -47,7 +47,6 @@
                                                     <th></th>
                                                     <th></th>
                                                     <th></th>
-                                                    <th></th>
                                                 </tr>
                                             </thead>
                                             <tbody id="tratBody"></tbody>
@@ -180,7 +179,6 @@
                     content +="<td><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td>";
                     content +="<td><button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button></td>";                                       
                     content +="<td><button type='button' class='verFotos btn btn-outline' data-toggle='tooltip' title='Ver fotos'><i class='fa fa-file-image-o fa-lg' style='color:#286090'></i></button></td>";                                       
-                    content +="<td><button type='button' class='sacarFoto btn btn-outline' data-toggle='tooltip' title='Sacar foto'><i class='fa fa-camera fa-lg' style='color:#286090'></i></button></td>";                                       
                     content +="</tr>";                    
                 });
                 if(!content){
