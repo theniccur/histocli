@@ -121,7 +121,6 @@
                                             <div class="btn-group"><button type="button" class="btn btn-success btn-datos">Datos</button></div>\n\
                                             <div class="btn-group"><button type="button" class="btn btn-success btn-anamnesis">Anamnesis</button></div>\n\
                                             <div class="btn-group"><button type="button" class="btn btn-success btn-medidas">Medidas</button></div>\n\
-                                            <div class="btn-group"><button type="button" class="btn btn-success btn-imagenes">Imagenes</button></div>\n\
                                         </div>\n\
                                     </div>';                
                 return retorno+'</div>';             
@@ -158,10 +157,6 @@
                  dataType: "json"
              });
              
-            return false;
-         }); 
-         $('#pacientes tbody').on('click', '.btn-imagenes', function (e) {
-            alert('imagenes de!');
             return false;
          }); 
          
