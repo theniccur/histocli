@@ -45,12 +45,11 @@
             var urlHistoRun = null;             
             var nombre = "<?php echo $nombre;?>";     
             var apellido = "<?php echo $apellido;?>";    
-            var modo = "<?php echo $modo;?>";
             var idHisto = "<?php echo $idHisto;?>";
             var fotos = [];  
             var targetFileFoto = urlBase+"resources/fotos/";   
-            var targetFileThumb = urlBase+"resources/fotos/thumbnail/";      
-           
+            var targetFileThumb = urlBase+"resources/fotos/thumbnail/";  
+
             function eliminarFoto(fotoNombre){
                 fotoNombre = fotoNombre.replace('/',' ');
                     BootstrapDialog.show({
@@ -117,7 +116,6 @@
                 };
 
             $(document).ready(function () {
-                
                
                 
                 $('#fotos').fileinput({

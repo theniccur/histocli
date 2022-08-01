@@ -105,6 +105,7 @@ class Histo extends CI_Controller {
             $data['apellido'] = $this->input->post('apellido'); 
             $data['modo'] = $this->input->post('modo'); 
             $data['idHisto'] = $this->input->post('idHisto'); 
+            $data['action'] = $this->input->post('action'); 
             
             $rand = rand(1,1000000);
             $data["clave"] = $rand;
@@ -118,6 +119,9 @@ class Histo extends CI_Controller {
     function abm_histo($clave)
 	{           
             $data =  $this->session->userdata($clave); 
+            $data["idProfesional"] = 0;
+            $data["idTrat"] = 0;
+            
             $this->load->view('encabezado');
             $this->load->view('histoABM',$data);               
     }
@@ -198,7 +202,7 @@ class Histo extends CI_Controller {
     }
     function add_histo(){
         $fecha_temp = $this->input->post('fecha');
-
+        $idTrat = $this->input->post('idTrat');
         if($fecha_temp){
            $fecha_temp = date_create_from_format('d/m/Y', $fecha_temp);
            $data['fecha'] = date_format($fecha_temp, 'Y-m-d');
@@ -209,10 +213,12 @@ class Histo extends CI_Controller {
         $data['diagnostico'] = $this->input->post('diagnostico');
         $data['medicacion'] = $this->input->post('medicamentos');
         $data['descrip_intervencion'] = $this->input->post('intervencion');
+
         $fotos = array();
         $fotos = $this->input->post('fotos');
+
         
-        $resultado = $this->Histo_model->add_histo($data,$fotos); 
+        $resultado = $this->Histo_model->add_histo($data,$fotos,$idTrat); 
 
         echo json_encode($resultado);
     }

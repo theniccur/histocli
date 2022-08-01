@@ -217,7 +217,7 @@ class Histo_model extends CI_Model{
                 return array('valido'=>true,'repetidas'=>$repetidas,'conError'=>$conError);
             }else return array('valido'=>false,'repetidas'=>$repetidas,'conError'=>$conError);
     }
-    public function add_histo($data,$fotos){
+    public function add_histo($data,$fotos,$idTrat){
         $result = false;
         $repetidas = array();
         $conError = array();
@@ -246,7 +246,13 @@ class Histo_model extends CI_Model{
                            }
                         }else array_push($repetidas,$foto); //esta foto ya existe y no se insertará
                     }
-                }   
+                } 
+                //asignar la historia al tratamiento si es que la historia se cargo desde la pantalla de turnos
+                if($idTrat != 0){
+                    $this->db->where('id', $idTrat);    
+                    $resul = $this->db->update('trat_paciente', array('id_histo'=>$insert_id)); 	
+                }
+
                 //aca hay que mostrar las fotos con error o repetidas en la view si es que las hubiera
                 return array('valido'=>true,'repetidas'=>$repetidas,'id' => $insert_id,'conError'=>$conError);
             }else return array('valido'=>false,'repetidas'=>$repetidas,'id' => $insert_id,'conError'=>$conError);

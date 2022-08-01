@@ -9,7 +9,6 @@
             var urlBase = "<?php echo base_url(); ?>";
             var urlTratDet;
             var idPacienteJs;
-            var nombrePaciente;
             var clave;
             var profesionales;
             var source;
@@ -22,7 +21,6 @@
             $(document).ready(function () {
                 trat = "<?php echo $idTrat; ?>";
                 idPacienteJs = <?php echo $idPaciente; ?>;
-                nombrePaciente = "<?php echo $nombre; ?>";
                 prof = "<?php echo $prof; ?>";                
                 descrip = "<?php echo preg_replace("/\r\n|\r|\n/",'\n',$descrip); ?>";
                 turno = "<?php echo $turno; ?>";
@@ -117,8 +115,7 @@
                             <div class="form-group row">
                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
                                     <label>Descripci&oacute;n:</label>
-                                    <textarea id="descripcion" class="form-control" rows="3" >                                        
-                                    </textarea>
+                                       <textarea name="descripcion" id="descripcion" class="form-control" rows="3"></textarea>                                                       
                                 </div>
                                 <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
                                     <label>Turno:</label> 

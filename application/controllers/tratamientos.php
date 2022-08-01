@@ -100,11 +100,13 @@ class Tratamientos extends CI_Controller {
      function asignarCITrat(){
          
         $data["idPaciente"] = $this->input->post('id');  
-        $data["nombre"] = $this->input->post('nombre');     
+        $data["nombre"] = $this->input->post('nombre'); 
+        $data["apellido"] = $this->input->post('apellido');     
         $data["idTrat"] = $this->input->post('idTrat');
         $data["turno"] = $this->input->post('turno');
         $data["descrip"] = $this->input->post('descrip');  
         $data["prof"] = $this->input->post('prof');  
+        $data["action"] = $this->input->post('action');  
         $rand = rand(1,1000000);
         $data["clave"] = $rand;
          
@@ -133,10 +135,15 @@ class Tratamientos extends CI_Controller {
 //       var_dump(json_encode($data));
 //        exit;	
         $this->load->view('encabezado');
-        $this->load->view('asignar_tratamientos',$data); 
-        
+        $this->load->view('asignar_tratamientos',$data);         
     }
-    
+    function asignar_histo($clave){
+        $data =  $this->session->userdata($clave);  
+
+        $this->load->view('encabezado');
+        $this->load->view('histoABM',$data);  
+    }
+
     function agregar_tratamientos()
     {
         $clave = $this->input->post('clave');       

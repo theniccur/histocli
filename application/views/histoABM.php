@@ -32,13 +32,13 @@
             var idPacienteJs = 0;  
             var urlHistoRun = null;             
             var nombre = "<?php echo $nombre;?>";     
-            var apellido = "<?php echo $apellido;?>";    
-            var modo = "<?php echo $modo;?>";
-            var idHisto = "<?php echo $idHisto;?>";
+            var apellido = "<?php echo $apellido;?>"; 
+            var action =  "<?php echo $action;?>"; 
+            var idTrat = "<?php echo $idTrat;?>";  
             var fotos = [];
             
             $(document).ready(function () {
-               
+
                 $('#fotos').fileinput({
                    // uploadUrl: "<?=base_url();?>resources/UploadHandler.php", // your upload server url
                    //uploadUrl: "<?=base_url();?>resources/fileserver.php", 
@@ -82,7 +82,13 @@
                 $.each(profesionales,function(key, value){
                     $("#profesional").append('<option value=' + value.idProf + '>' + value.nombre + '</option>');
                 });
-
+                //cargar los datos si es que esta pantalla es llamada desde la lista de tratamientos (boton historia)
+                if(action == 'asignar'){
+                    var descrip ="<?php echo str_replace('<br />','\n',$descrip);?>";
+                    $("#profesional").val("<?php echo $prof;?>");
+                    $("#txtIntervencion").val(descrip);                    
+                }
+                //-------
                 $('.input-group.date').datepicker({
                         format: "dd/mm/yyyy",
                         language: "es",
@@ -124,7 +130,6 @@
                     ] ,
                     onSuccess: function(){
                         var parametros = { 
-                            "idHisto" : idHisto,
                             "idPaciente" :idPacienteJs ,
                             "fecha" :  $("#fecha").val(),
                             "profesional" : $("#profesional").val(),
@@ -132,6 +137,7 @@
                             "diagnostico" : $("#txtDiagnostico").val().trim(),
                             "medicamentos" : $("#txtMedicamentos").val().trim(),
                             "intervencion" : $("#txtIntervencion").val().trim(),
+                            "idTrat":idTrat,
                             "fotos" : fotos
                         }; 
                         
@@ -237,6 +243,7 @@
                 });     
                         
             });
+
         </script>	
     </head>
     <body>
@@ -290,23 +297,6 @@
                                     </fieldset>
                             </form>
                         </div>
-                        <!--<div class="panel panel-default">
-                            <div class="panel-body">
-                                
-                                <div class="row">
-                                    <div class="col-md-2 col-sm-6 col-xs-12">
-                                        <div class="thumbnail">
-                                        <img src="<?=base_url();?>resources/fotos/thumbnail/DNI NICOLAS NIEVES DORSOpng.png" alt="...">
-                                        <div class="caption">                                            
-                                            <p><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button>
-                                            </p>
-                                        </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div> -->
                     <div class="col-lg-1 col-md-1 col-sm-1"></div>                 
                     <div class="panel-footer">
                         <button id="btnGuardarHisto" type="button" class="btn btn-primary">Guardar</button>

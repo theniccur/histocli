@@ -77,7 +77,7 @@
              var urlBase = "<?php echo base_url(); ?>";
              var nombre = "<?php echo $paciente->nombre; ?>";
              var apellido = "<?php echo $paciente->apellido;?>";
-             var idPacienteJs = 0; 
+             var idPacienteJs =  <?php echo $idPaciente ;?>;                    
              var tratamientos;
                        
             $('#volver').on('click', function () {                
@@ -148,8 +148,6 @@
                 
             $(document).ready(function () { 
                                 
-                idPacienteJs =  <?php echo $idPaciente ;?>;                    
-                                
                      $.ajax({type:"GET",
                         async: false,
                         url: urlBase + "histo/load_tratamientos/"+idPacienteJs,
@@ -210,13 +208,13 @@
             }
             
             $("#nueva_historia" ).click(function() {
-                histoParam = {"modo":"alta","idHisto":0,"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
+                histoParam = {"action":'alta',"idHisto":0,"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
                 abm_histo(histoParam,1);                
             });
 
             $('#tratamientos tbody').on( 'click', 'button.editar', function (e) { 
                 var idHisto = $(this).closest('tr').children('td.idHisto').text();
-                histoParam = {"modo":"edit","idHisto":idHisto,"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
+                histoParam = {"idHisto":idHisto,"idPaciente":idPacienteJs,"nombre":nombre,"apellido":apellido}; 
    
                 abm_histo(histoParam,2);                
             });

@@ -173,9 +173,10 @@
              var descrip = $(this).closest('tr').children('td.descrip').text();
              var turno = $(this).closest('tr').children('td.turno').text(); 
              var idPacienteId =  <?php echo $paciente->idPaciente;?>; 
-             var nombrePaciente = "<?php echo $paciente->nombre.' '.$paciente->apellido;?>"; 
+             var nombre = "<?php echo $paciente->nombre;?>"; 
+             var apellido = "<?php echo $paciente->apellido;?>"; 
              var url = urlBase + "tratamientos/asignarCITrat";         
-             var trat = {"id":idPacienteId,"nombre":nombrePaciente,"prof":prof,"descrip":descrip,"turno":turno,"idTrat":idTrat}; 
+             var trat = {"id":idPacienteId,"nombre":nombre,"apellido":apellido,"prof":prof,"descrip":descrip,"turno":turno,"idTrat":idTrat}; 
 
              $.ajax({type: "POST",
                  url: url,
@@ -186,6 +187,28 @@
                  dataType: "json"
              });
          });
+         $('#pendientes tbody').on( 'click', 'button.historia', function (e) {
+             var idTrat = $(this).closest('tr').children('td.idTrat').text();
+             var prof = $(this).closest('tr').children('td.idProf').text();
+             var descrip = $(this).closest('tr').children('td.descrip').text().replace(/\n/g, "<br />");
+             var turno = $(this).closest('tr').children('td.turno').text(); 
+             var idPacienteId =  <?php echo $paciente->idPaciente;?>; 
+             var nombre = "<?php echo $paciente->nombre;?>"; 
+             var apellido = "<?php echo $paciente->apellido;?>"; 
+             var url = urlBase + "tratamientos/asignarCITrat";  
+             var action = "asignar"       
+             var trat = {"action":action,"id":idPacienteId,"nombre":nombre,"apellido":apellido,"prof":prof,"descrip":descrip,"turno":turno,"idTrat":idTrat}; 
+             
+             $.ajax({type: "POST",
+                 url: url,
+                 data: trat,
+                 success: function(data){
+                     window.location.href = "<?php echo base_url().'tratamientos/asignar_histo/';?>"+data.clave_random;
+                 },
+                 dataType: "json"
+             });
+         });
+
      </script>
  </html>	
       
