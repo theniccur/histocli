@@ -7,6 +7,7 @@ class Main extends CI_Controller {
 		parent::__construct();		
 		$this->load->library('session');				
 		$this->load->helper('url');
+                $this->load->model('main_model');
 		
 		$user_logged = $this->session->userdata("usuario");
 		if (isset($user_logged) and $user_logged!='') {							

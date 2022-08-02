@@ -6,6 +6,7 @@ class main_model extends CI_Model{
 	{
         parent::__construct();	
 	    $this->load->database();
+
     }
 	
     public function traerMenuTree()
@@ -17,5 +18,20 @@ class main_model extends CI_Model{
 		return $query->result();
     }
 		
-   
+    public function get_turnos_profesional($username) {
+        $this->db->select('a.id id_turno, '
+                        . 'a.turno, '
+                        . 'a.descripcion, '
+                        . 'b.nombre, '
+                        . 'b.apellido'
+                        . 'b.notas'
+                        );    
+        $this->db->from('trat_paciente a');
+        $this->db->join('paciente b', 'b.id = a.id_paciente');
+        $this->db->join('usuarioprofs c', 'c.id_profesional = a.id_profesional');
+        $this->db->where('c.username = '.$username.' and a.id_histo is null');
+        $this->db->order_by('a.turno');
+        
+        $query = $this->db->get();        
+    }
 }
