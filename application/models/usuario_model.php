@@ -15,23 +15,19 @@ class Usuario_model extends CI_Model{
         $this->db->where('clave', sha1($clave));
 		//$this->db->where('clave', $clave);
         $usuario = $this->db->get()->row();
-        if (empty($usuario))
-		{	
-			$this->session->sess_destroy();
-			return array('valido'=>false);
-        } 
-		else 
-		{
+        if (empty($usuario)){	
+            $this->session->sess_destroy();
+            return array('valido'=>false);
+        }else{
             $this->session->set_userdata('usuario', $usuario);
-            return array(
-				'valido'=>true,
-				'estado' => $usuario->estado);
+            return array('valido'=>true,
+                        'estado' => $usuario->estado);
         }
     }
 		
     function actualizar($old,$new) {
          
-		$this->db->from('usuarios');
+        $this->db->from('usuarios');
         $this->db->where('username', $this->session->userdata('username'));
         $this->db->where('clave', sha1($old));
 	    //$this->db->where('clave', $old);

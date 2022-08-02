@@ -15,9 +15,22 @@ class Main extends CI_Controller {
 		}
 		
     }
-  
+    function index(){
+        $usuario = $this->session->userdata("usuario");
+        
+        if($usuario['acceso'] == 3 or $tipo_usuario == 1){//usuario operador-secretaria
+            $this->load->view('encabezado');
+            $this->load->view('fichapacientes');
+        }else { //profesional
+            $datos["nombre"] = $usuario['nombre']." ".$usuario['apellido'];
+            $datos["turnos"] = $this->main_model->get_turnos_profesional($usuario['username']);
+            $this->load->view('encabezado');
+            $this->load->view('main',json_encode($datos));
+        }
 
-     function en_construccion()
+    }
+
+    function en_construccion()
         {
 		$this->load->view('encabezado');
 		$this->load->view('enconstruccion');

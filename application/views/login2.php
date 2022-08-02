@@ -162,7 +162,7 @@
 								});
 							
 							} else {
-								var url = '<?=base_url();?>fichapacientes';
+								var url = '<?=base_url();?>main';
 								//$.post(url, $("#loginForm").serialize() );
 								$(location).attr('href',url);
 							}
