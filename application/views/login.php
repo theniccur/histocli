@@ -68,6 +68,7 @@
 								)
 							} else {
 								var url = '<?=base_url();?>main';
+								alert('banca1');
 								//$.post(url, $("#loginForm").serialize() );
 								$(location).attr('href',url);
 							}

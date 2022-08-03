@@ -7,7 +7,7 @@ class Main extends CI_Controller {
 		parent::__construct();		
 		$this->load->library('session');				
 		$this->load->helper('url');
-                $this->load->model('main_model');
+        $this->load->model('main_model');
 		
 		$user_logged = $this->session->userdata("usuario");
 		if (isset($user_logged) and $user_logged!='') {							
@@ -17,14 +17,17 @@ class Main extends CI_Controller {
 		
     }
     function index(){
-        //$usuario = $this->svession->userdata("usuario");
-        $acceso =  $this->session->userdata($acceso);        
-        
+        $usuario = $this->session->userdata('usuario')->username;
+        $acceso =  $this->session->userdata('usuario')->acceso; 	    
+
         if($acceso == 3){//usuario operador-secretaria
             $this->load->view('encabezado');
             $this->load->view('fichapacientes');
         }else { //profesional
-            $datos["turnos"] = $this->main_model->get_turnos_profesional($usuario['username']);
+            $turnos = [];
+            $turnos = $this->main_model->get_turnos_profesional($usuario);
+            $datos["turnos"] = $turnos;
+
             $this->load->view('encabezado');
             $this->load->view('main',json_encode($datos));
         }
@@ -43,6 +46,12 @@ class Main extends CI_Controller {
 
         echo json_encode(array("clave_random"=>$rand));
     } 
+    function eliminar_turno($idTurno){
+        
+        $resultado = $this->main_model->eliminar_turno($idTurno); 
+
+        return json_encode($resultado);
+    }  
     function en_construccion()
         {
 		$this->load->view('encabezado');

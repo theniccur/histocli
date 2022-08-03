@@ -7,7 +7,7 @@
         
          <script>    
              var urlBase = "<?php echo base_url(); ?>";          
-             $(document).ready(function() {
+           /*  $(document).ready(function() {
                  $('#profesionalSelect').on('click', function(){  
                      
         /*
@@ -24,7 +24,7 @@
                                                                 },
                                                                 dataType: "json"
                                                             });
-         */
+        
         
         
                      var arrayPaciente = {"id":idPacienteJs,"nombre":nombrePaciente}; 
@@ -39,6 +39,7 @@
                      });
                  }); 
              });
+             */
          </script>	
      </head>
      <style>
@@ -72,16 +73,13 @@
                                              <th class="col-xs-2">Descripcion</th>
                                              <th class="col-xs-1"></th>
                                              <th class="col-xs-1"></th>
-                                             <th class="col-xs-1"></th>
-                                             <th class="col-xs-1"></th>
-                                             <th class="col-xs-1"></th>
                                          </tr>
                                      </thead>
                                      <tbody>
                                    <?php
-                                   if(count($pendientes) == 0){
+                                   if(count($turnos) == 0){
                                     echo "<tr>";
-                                    echo "<td valign='top' colspan='4' class='dataTables_empty'>No hay registros de turnos pendientes</td>";
+                                    echo "<td valign='top' colspan='5' class='dataTables_empty'>No hay registros de turnos pendientes</td>";
                                     echo "</tr>";
                                    } else{
                                             foreach ($turnos as $value) {
@@ -90,19 +88,21 @@
                                                 }else{ 
                                                     echo "<tr>";
                                                 }
-                                                    echo    "<td>".$value->turno ."</td>"    ;
+                                                    echo    "<td>".$value->turno ."</td>";
                                                     echo    "<td>".$value->paciente."</td>";
                                                     echo    "<td>".$value->descripcion."</td>"; 
-                                                    $ids="";
-                                                    echo    "<td class='idTrat' style='display:none;'>".$value->id."</td>";
+                                                    echo    "<td class='idPaciente' style='display:none;'>".$value->id_paciente."</td>";
+                                                    echo    "<td class='idTurno' style='display:none;'>".$value->id_turno."</td>";
                                                     echo    "<td class='idProf' style='display:none;'>".$value->id_profesional."</td>";
-                                                    echo    "<td class='turno' style='display:none;'>".$value->turno_original."</td>";
                                                     echo    "<td class='descrip' style='display:none;'>".$value->descripcion."</td>";
-                                                    echo    "<td class='inter' style='display:none;'>".$ids."</td>";
-                                                    echo    "<td><button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Pasar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button></td>"
-                                                    . "<td><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td>"
-                                                    . "<td><button type='button' class='editar btn btn-outline' data-toggle='tooltip' title='Editar'><i class='fa fa-pencil-square-o fa-lg' style='color:#286090'></i></button></td>";                                       
-
+                                                    echo    "<td class='turno' style='display:none;'>".$value->turno."</td>";
+                                                    echo    "<td class='nombre' style='display:none;'>".$value->nombre."</td>";
+                                                    echo    "<td class='apellido' style='display:none;'>".$value->apellido."</td>";
+                                                    echo    "<td class='nomApe' style='display:none;'>".$value->paciente."</td>";
+                                                    echo    "<td colspan='2'><button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Pasar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button>"
+                                                        .    "<button type='button' class='datos btn btn-outline' data-toggle='tooltip' title='Ver paciente'><i class='fa fa-user fa-lg' style='color:#286090'></i></button>"                                       
+                                                        .    "<button type='button' class='anamnesis btn btn-outline' data-toggle='tooltip' title='Ver anamnesis'><i class='fa fa-stethoscope fa-lg' style='color:#286090'></i></button>"                                    
+                                                        .    "<button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td>";
                                                     echo "</tr>";
                                                 }; 
                                             }
@@ -113,10 +113,7 @@
                          </div>
                          <div class="panel-footer"> 
                              <div class="row">
-                                 <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12">
-                                     <button id="nuevo_tratamiento" type="button" class="btn btn-primary" >Agregar</button>
-                                     <button id="volver" type="button" class="btn btn-primary" >Volver</button>
-                                 </div>
+                                 <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>
                                  <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>              
                              </div>
                          </div>
@@ -128,16 +125,16 @@
      </body>
      <script>
          $('#pendientes tbody').on( 'click', 'button.eliminar', function (e) { 
-             var idTrat = $(this).closest('tr').children('td.idTrat').text();
+             var idTurno = $(this).closest('tr').children('td.idTurno').text();
              BootstrapDialog.show({
                  type: BootstrapDialog.TYPE_WARNING,
                  title: 'Atenci&oacute;n!!',
-                 message: "Confirma eliminar el tratamiento seleccionado?",
+                 message: "Confirma eliminar el turno seleccionado?",
                  draggable: true,								
                  buttons: [{
                          label: 'Si',
                          action: function(dialogRef){   
-                             var url = urlBase + "tratamientos/eliminar_tratamientos_paciente/"+idTrat;                                                     
+                             var url = urlBase + "main/eliminar_turno/"+idTurno;                                                     
                              $.ajax({
                                  type: "DELETE",
                                  dataType: "json",
@@ -153,7 +150,7 @@
                                          BootstrapDialog.show({
                                              type: BootstrapDialog.TYPE_DANGER,
                                              title: 'Error!!',
-                                             message: 'No se pudo eliminar el tratamiento',
+                                             message: 'No se pudo eliminar el turno',
                                              draggable: true,								
                                              buttons: [{
                                                      label: 'Ok',
@@ -176,37 +173,39 @@
              });
         
          }); 
-         $('#pendientes tbody').on( 'click', 'button.editar', function (e) {        
-             var idTrat = $(this).closest('tr').children('td.idTrat').text();
-             var prof = $(this).closest('tr').children('td.idProf').text();
-             var descrip = $(this).closest('tr').children('td.descrip').text();
-             var turno = $(this).closest('tr').children('td.turno').text(); 
-             var idPacienteId =  <?php echo $paciente->idPaciente;?>; 
-             var nombre = "<?php echo $paciente->nombre;?>"; 
-             var apellido = "<?php echo $paciente->apellido;?>"; 
-             var url = urlBase + "tratamientos/asignarCITrat";         
-             var trat = {"id":idPacienteId,"nombre":nombre,"apellido":apellido,"prof":prof,"descrip":descrip,"turno":turno,"idTrat":idTrat}; 
+         $('#pendientes tbody').on( 'click', 'button.datos', function (e) {
+                window.location.href = "<?php echo base_url().'fichapacientes/load_filiatorio/';?>"+paciente;
+                return false;
+         }
+         $('#pacientes tbody').on('click', 'button.anamnesis', function (e) {
+             var paciente = $(this).closest('tr').children('td.idPaciente').text(); 
+             var pacienteNombre = $(this).closest('tr').children('td.nomApe').text(); 
 
+             var pacienteArray = {"id":paciente,"nombreApe":pacienteNombre}; 
+             var url = urlBase + "fichapacientes/pacienteCI";
              $.ajax({type: "POST",
                  url: url,
-                 data: trat,
+                 data: pacienteArray,
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>"+data.clave_random;
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>"+data.clave_random;
                  },
                  dataType: "json"
              });
-         });
+                     
+            return false;
+         }); 
          $('#pendientes tbody').on( 'click', 'button.historia', function (e) {
-             var idTrat = $(this).closest('tr').children('td.idTrat').text();
+             var idTurno = $(this).closest('tr').children('td.idTurno').text();
              var prof = $(this).closest('tr').children('td.idProf').text();
              var descrip = $(this).closest('tr').children('td.descrip').text().replace(/\n/g, "<br />");
              var turno = $(this).closest('tr').children('td.turno').text(); 
-             var idPacienteId =  <?php echo $paciente->idPaciente;?>; 
-             var nombre = "<?php echo $paciente->nombre;?>"; 
-             var apellido = "<?php echo $paciente->apellido;?>"; 
+             var idPaciente = $(this).closest('tr').children('td.idPaciente').text(); 
+             var nombre = $(this).closest('tr').children('td.nombre').text(); 
+             var apellido = $(this).closest('tr').children('td.apellido').text(); 
+
              var url = urlBase + "tratamientos/asignarCITrat";  
              var action = "asignar"       
-             var trat = {"action":action,"id":idPacienteId,"nombre":nombre,"apellido":apellido,"prof":prof,"descrip":descrip,"turno":turno,"idTrat":idTrat}; 
+             var trat = {"action":action,"id":idPaciente,"nombre":nombre,"apellido":apellido,"prof":prof,"descrip":descrip,"turno":turno,"idTrat":idTurno}; 
              
              $.ajax({type: "POST",
                  url: url,

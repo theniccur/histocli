@@ -96,9 +96,8 @@
 		
 	$(document).ready(function (){				
 		
-
             $('#ingresarButton').on('click', function(){			
-                            $('#loginForm').jqxValidator('validate');
+				$('#loginForm').jqxValidator('validate');
 
             });
 		
@@ -162,10 +161,14 @@
 								});
 							
 							} else {
-                                                            window.location.href = "<?php echo base_url().'main';?>";								
+                                window.location.href = "<?php echo base_url().'main';?>";	
 							}
 						}
-                                        }
+					},
+					error(err){
+						alert('error');
+						console.log(err);
+					}
 				});
 			}
 		});

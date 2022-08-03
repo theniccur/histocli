@@ -20,8 +20,12 @@ class Usuario_model extends CI_Model{
             return array('valido'=>false);
         }else{
             $this->session->set_userdata('usuario', $usuario);
-            $this->session->set_userdata('username', $usuario['username']);
+            //$_SESSION["usuario"]=$usuario;
+/*
+            $this->session->set_userdata('usuario', $usuario);
+            $this->session->set_userdata('username', );
             $this->session->set_userdata('acceso', $usuario['acceso']);
+*/            
             return array('valido'=>true,
                         'estado' => $usuario->estado);
         }

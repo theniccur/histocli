@@ -259,16 +259,6 @@
                 });
             });
 
-
-
-
-
-
-
-
-
-        
-   
     $('#pacientes tbody').on( 'click', 'button.tratamientos', function (e) { 
         
         var tabla = $('#pacientes').DataTable();
