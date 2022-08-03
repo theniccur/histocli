@@ -97,12 +97,12 @@
 	$(document).ready(function (){				
 		
 
-		$('#ingresarButton').on('click', function(){			
-				$('#loginForm').jqxValidator('validate');
-	
-		});
+            $('#ingresarButton').on('click', function(){			
+                            $('#loginForm').jqxValidator('validate');
+
+            });
 		
-        $('#loginForm').jqxValidator({
+            $('#loginForm').jqxValidator({
 			hintType: 'label',
     		onSuccess: function()
 			{
@@ -162,12 +162,10 @@
 								});
 							
 							} else {
-								var url = '<?=base_url();?>main';
-								//$.post(url, $("#loginForm").serialize() );
-								$(location).attr('href',url);
+                                                            window.location.href = "<?php echo base_url().'main';?>";								
 							}
 						}
-	                }
+                                        }
 				});
 			}
 		});

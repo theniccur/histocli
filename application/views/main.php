@@ -7,14 +7,26 @@
         
          <script>    
              var urlBase = "<?php echo base_url(); ?>";          
-             var idPacienteJs;
-             var nombrePaciente;        
              $(document).ready(function() {
-                 idPacienteJs =  <?php echo $paciente->idPaciente;?>; 
-                 //console.log(idPacienteJs);
-                 nombrePaciente = "<?php echo $paciente->nombre.' '.$paciente->apellido;?>"; 
-                 //console.log(nombrePaciente);
-                 $('#nuevo_tratamiento').on('click', function(){  
+                 $('#profesionalSelect').on('click', function(){  
+                     
+        /*
+         * 
+         * var username = "<?php echo $_SESSION['username']?>;";
+                                                            var acceso = "<?php echo $_SESSION['acceso']?>;";
+                                                            var arrayPaciente = {"username":username,"acceso":acceso};
+                                                            var url = urlBase + "main/mainCI";
+                                                            $.ajax({type: "POST",
+                                                                url: url,
+                                                                data: arrayPaciente,
+                                                                success: function(data){
+                                                                    window.location.href = "<?php echo base_url().'main/main_page/';?>"+data.clave_random;
+                                                                },
+                                                                dataType: "json"
+                                                            });
+         */
+        
+        
                      var arrayPaciente = {"id":idPacienteJs,"nombre":nombrePaciente}; 
                      var url = urlBase + "tratamientos/asignarCI";
                      $.ajax({type: "POST",
@@ -26,9 +38,6 @@
                          dataType: "json"
                      });
                  }); 
-                 $('#volver').on('click', function () {                
-                    window.location.href = "<?php echo base_url().'fichapacientes';?>";
-                });
              });
          </script>	
      </head>
@@ -51,16 +60,18 @@
                  <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">   
                      <div class="panel panel-default" id="fichaTabla">
                          <div class="panel-heading">
-                             <h4>Tratamientos pendientes de <b><?php echo $paciente->nombre.' '.$paciente->apellido;?></b> </h4>
+                             <h4>Agenda de turnos </h4>
                          </div>
                          <div class="panel-body">
                              <div>
                                  <table class="table table-hover" id="pendientes">
                                      <thead>
                                          <tr>
-                                             <th class="col-xs-2">Profesional</th>
                                              <th class="col-xs-2">Turno</th>
+                                             <th class="col-xs-2">Paciente</th>
                                              <th class="col-xs-2">Descripcion</th>
+                                             <th class="col-xs-1"></th>
+                                             <th class="col-xs-1"></th>
                                              <th class="col-xs-1"></th>
                                              <th class="col-xs-1"></th>
                                              <th class="col-xs-1"></th>
@@ -73,14 +84,14 @@
                                     echo "<td valign='top' colspan='4' class='dataTables_empty'>No hay registros de turnos pendientes</td>";
                                     echo "</tr>";
                                    } else{
-                                            foreach ($pendientes as $value) {
+                                            foreach ($turnos as $value) {
                                                 if($value->estado == "warning"){
                                                     echo "<tr class='danger'>";   
                                                 }else{ 
                                                     echo "<tr>";
                                                 }
-                                                    echo    "<td>".$value->profesional ."</td>"    ;
-                                                    echo    "<td>".$value->turno."</td>";
+                                                    echo    "<td>".$value->turno ."</td>"    ;
+                                                    echo    "<td>".$value->paciente."</td>";
                                                     echo    "<td>".$value->descripcion."</td>"; 
                                                     $ids="";
                                                     echo    "<td class='idTrat' style='display:none;'>".$value->id."</td>";
