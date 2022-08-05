@@ -199,7 +199,7 @@
                                                             }, 2000);
                                                     },
                                             onhide: function(dialogRefh){
-                                                window.location = urlBase+'fichapacientes';
+                                                location.replace(document.referrer); //haciendo así hace el back con el refresco de la pantalla
                                             },
                                             type: BootstrapDialog.TYPE_SUCCESS,
                                             title: 'Informaci&oacute;n',
@@ -251,7 +251,7 @@
                
                $("#btnCancelAnamnesis").click(function() {  
                    cargarAnamnesis();
-                   window.history.back();
+                   location.replace(document.referrer); //haciendo así hace el back con el refresco de la pantalla
                 });
 
                 $('#btnAnamnesis').on('click', function(){	

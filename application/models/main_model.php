@@ -22,7 +22,7 @@ class main_model extends CI_Model{
         $this->db->select("a.id id_turno, 
                             a.turno, 
                             a.descripcion, 
-                            a.id id_paciente, 
+                            a.id_paciente, 
                             b.nombre, 
                             b.apellido, 
                             concat(b.nombre,' ',b.apellido) paciente, 
