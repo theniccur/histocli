@@ -65,19 +65,23 @@
                          </div>
                          <div class="panel-body">
                              <div>
-                                 <table class="table table-hover" id="pendientes">
+                                 <table class="table table-hover table-responsive" id="pendientes">
                                      <thead>
                                          <tr>
                                              <th class="col-xs-2">Turno</th>
+                                             <th class="col-xs-1"></th>
                                              <th class="col-xs-2">Paciente</th>
                                              <th class="col-xs-2">Descripcion</th>
                                              <th class="col-xs-1"></th>
                                              <th class="col-xs-1"></th>
+                                             <th class="col-xs-1"></th>
+                                             <th class="col-xs-1"></th>
+
                                          </tr>
                                      </thead>
                                      <tbody>
                                    <?php
-                                   if(count($turnos) == 0){
+                                   if(!$turnos) {
                                     echo "<tr>";
                                     echo "<td valign='top' colspan='5' class='dataTables_empty'>No hay registros de turnos pendientes</td>";
                                     echo "</tr>";
@@ -88,7 +92,7 @@
                                                 }else{ 
                                                     echo "<tr>";
                                                 }
-                                                    echo    "<td>".$value->turno ."</td>";
+                                                    echo    "<td colspan='2'>".$value->turno ."</td>";
                                                     echo    "<td>".$value->paciente."</td>";
                                                     echo    "<td>".$value->descripcion."</td>"; 
                                                     echo    "<td class='idPaciente' style='display:none;'>".$value->id_paciente."</td>";
@@ -99,10 +103,10 @@
                                                     echo    "<td class='nombre' style='display:none;'>".$value->nombre."</td>";
                                                     echo    "<td class='apellido' style='display:none;'>".$value->apellido."</td>";
                                                     echo    "<td class='nomApe' style='display:none;'>".$value->paciente."</td>";
-                                                    echo    "<td colspan='2'><button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Pasar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button>"
-                                                        .    "<button type='button' class='datos btn btn-outline' data-toggle='tooltip' title='Ver paciente'><i class='fa fa-user fa-lg' style='color:#286090'></i></button>"                                       
-                                                        .    "<button type='button' class='anamnesis btn btn-outline' data-toggle='tooltip' title='Ver anamnesis'><i class='fa fa-stethoscope fa-lg' style='color:#286090'></i></button>"                                    
-                                                        .    "<button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td>";
+                                                    echo    "<td><button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Pasar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button></td>";
+                                                    echo    "<td><button type='button' class='datos btn btn-outline' data-toggle='tooltip' title='Ver paciente'><i class='fa fa-user fa-lg' style='color:#286090'></i></button></td>";                                       
+                                                    echo    "<td><button type='button' class='anamnesis btn btn-outline' data-toggle='tooltip' title='Ver anamnesis'><i class='fa fa-stethoscope fa-lg' style='color:#286090'></i></button></td>" ;                                   
+                                                    echo    "<td><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td></td>";
                                                     echo "</tr>";
                                                 }; 
                                             }
@@ -176,7 +180,8 @@
          $('#pendientes tbody').on( 'click', 'button.datos', function (e) {
                 window.location.href = "<?php echo base_url().'fichapacientes/load_filiatorio/';?>"+paciente;
                 return false;
-         }
+         });
+
          $('#pacientes tbody').on('click', 'button.anamnesis', function (e) {
              var paciente = $(this).closest('tr').children('td.idPaciente').text(); 
              var pacienteNombre = $(this).closest('tr').children('td.nomApe').text(); 

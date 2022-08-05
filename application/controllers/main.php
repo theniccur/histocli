@@ -24,12 +24,15 @@ class Main extends CI_Controller {
             $this->load->view('encabezado');
             $this->load->view('fichapacientes');
         }else { //profesional
-            $turnos = [];
             $turnos = $this->main_model->get_turnos_profesional($usuario);
             $datos["turnos"] = $turnos;
-
+/*
+            echo "<pre>";
+            var_dump(json_encode($datos));
+            exit;	
+*/
             $this->load->view('encabezado');
-            $this->load->view('main',json_encode($datos));
+            $this->load->view('main',$datos);
         }
 
     }

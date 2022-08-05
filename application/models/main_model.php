@@ -37,6 +37,9 @@ class main_model extends CI_Model{
         $this->db->order_by('a.turno');
         
         $query = $this->db->get();  
+        //echo "<pre>";
+        //var_dump($this->db->last_query());
+        //exit;	
         return $query->result(); 
 
     }
