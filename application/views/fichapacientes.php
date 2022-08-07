@@ -3,11 +3,9 @@
 <head>
     <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/media/css/jquery.dataTables.css" >
     <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/css/dataTables.responsive.css" >             	
-    <link rel="stylesheet" href="<?=base_url();?>js/rating-star/star-rating.min.css" >
     
     <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/media/js/jquery.dataTables.js"></script>
     <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/js/dataTables.responsive.min.js"></script>
-    <script type="text/javascript" src="<?=base_url();?>js/rating-star/star-rating.min.js"></script>
 
     <script>
         var anterior = 0;
@@ -47,7 +45,7 @@
                      "render": function () {
                          return '<i class="glyphicon glyphicon-arrow-down" aria-hidden="true"></i>';
                      },
-                     width:"15px"
+                     "width":"15px"
                      },
                     { "data": "idPaciente"},    
                     { "data": "nombre" },

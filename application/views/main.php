@@ -2,44 +2,15 @@
  <html>
      <head>
          
-         <link rel="stylesheet" href="<?=base_url();?>js/bootstrap3-dialog-master/dist/css/bootstrap-dialog.min.css" >              
-         <script src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script>   
-        
+        <link rel="stylesheet" href="<?=base_url();?>js/bootstrap3-dialog-master/dist/css/bootstrap-dialog.min.css" >              
+        <script src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script>   
+        <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/media/css/jquery.dataTables.css" >
+        <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/css/dataTables.responsive.css" >             	
+        <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/media/js/jquery.dataTables.js"></script>
+        <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/js/dataTables.responsive.min.js"></script>
+
          <script>    
-             var urlBase = "<?php echo base_url(); ?>";          
-           /*  $(document).ready(function() {
-                 $('#profesionalSelect').on('click', function(){  
-                     
-        /*
-         * 
-         * var username = "<?php echo $_SESSION['username']?>;";
-                                                            var acceso = "<?php echo $_SESSION['acceso']?>;";
-                                                            var arrayPaciente = {"username":username,"acceso":acceso};
-                                                            var url = urlBase + "main/mainCI";
-                                                            $.ajax({type: "POST",
-                                                                url: url,
-                                                                data: arrayPaciente,
-                                                                success: function(data){
-                                                                    window.location.href = "<?php echo base_url().'main/main_page/';?>"+data.clave_random;
-                                                                },
-                                                                dataType: "json"
-                                                            });
-        
-        
-        
-                     var arrayPaciente = {"id":idPacienteJs,"nombre":nombrePaciente}; 
-                     var url = urlBase + "tratamientos/asignarCI";
-                     $.ajax({type: "POST",
-                         url: url,
-                         data: arrayPaciente,
-                         success: function(data){
-                             window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>"+data.clave_random;
-                         },
-                         dataType: "json"
-                     });
-                 }); 
-             });
-             */
+             var urlBase = "<?php echo base_url(); ?>";       
          </script>	
      </head>
      <style>
@@ -52,6 +23,37 @@
             table-layout: fixed;
             word-wrap: break-word;
         }
+
+
+        div.container { max-width: 1200px }  
+        .modal-dialog {
+            max-width: 350px;
+        }
+        @media(max-width:768px) {
+            .modal-dialog {
+                max-width: 300px;
+            }
+        }  
+        td.details-control {
+                text-align:center;
+                color:forestgreen;
+        cursor: pointer;
+        }
+        tr.shown td.details-control {
+            text-align:center; 
+            color:red;
+        }
+        table td {
+        word-wrap: break-word;
+        max-width: 400px;
+        }
+        #pendientes td {
+        white-space:inherit;
+        }
+        .table-responsive{
+            height: 65%;
+        }
+
          
      </style>
      <body>
@@ -64,56 +66,26 @@
                              <h4>Agenda de turnos </h4>
                          </div>
                          <div class="panel-body">
-                             <div>
-                                 <table class="table table-hover table-responsive" id="pendientes">
-                                     <thead>
-                                         <tr>
-                                             <th class="col-xs-2">Turno</th>
-                                             <th class="col-xs-1"></th>
-                                             <th class="col-xs-2">Paciente</th>
-                                             <th class="col-xs-2">Descripcion</th>
-                                             <th class="col-xs-1"></th>
-                                             <th class="col-xs-1"></th>
-                                             <th class="col-xs-1"></th>
-                                             <th class="col-xs-1"></th>
-
-                                         </tr>
-                                     </thead>
-                                     <tbody>
-                                   <?php
-                                   if(!$turnos) {
-                                    echo "<tr>";
-                                    echo "<td valign='top' colspan='5' class='dataTables_empty'>No hay registros de turnos pendientes</td>";
-                                    echo "</tr>";
-                                   } else{
-                                            foreach ($turnos as $value) {
-                                                if($value->estado == "warning"){
-                                                    echo "<tr class='danger'>";   
-                                                }else{ 
-                                                    echo "<tr>";
-                                                }
-                                                    echo    "<td colspan='2'>".$value->turno ."</td>";
-                                                    echo    "<td>".$value->paciente."</td>";
-                                                    echo    "<td>".$value->descripcion."</td>"; 
-                                                    echo    "<td class='idPaciente' style='display:none;'>".$value->id_paciente."</td>";
-                                                    echo    "<td class='idTurno' style='display:none;'>".$value->id_turno."</td>";
-                                                    echo    "<td class='idProf' style='display:none;'>".$value->id_profesional."</td>";
-                                                    echo    "<td class='descrip' style='display:none;'>".$value->descripcion."</td>";
-                                                    echo    "<td class='turno' style='display:none;'>".$value->turno."</td>";
-                                                    echo    "<td class='nombre' style='display:none;'>".$value->nombre."</td>";
-                                                    echo    "<td class='apellido' style='display:none;'>".$value->apellido."</td>";
-                                                    echo    "<td class='nomApe' style='display:none;'>".$value->paciente."</td>";
-                                                    echo    "<td><button type='button' class='historia btn btn-outline' data-toggle='tooltip' title='Pasar a historia clínica'><i class='fa fa-hospital-o fa-lg' style='color:#286090'></i></button></td>";
-                                                    echo    "<td><button type='button' class='datos btn btn-outline' data-toggle='tooltip' title='Ver paciente'><i class='fa fa-user fa-lg' style='color:#286090'></i></button></td>";                                       
-                                                    echo    "<td><button type='button' class='anamnesis btn btn-outline' data-toggle='tooltip' title='Ver anamnesis'><i class='fa fa-stethoscope fa-lg' style='color:#286090'></i></button></td>";                                   
-                                                    echo    "<td><button type='button' class='eliminar btn btn-outline' data-toggle='tooltip' title='Eliminar'><i class='fa fa-trash-o fa-lg' style='color:#286090'></i></button></td></td>";
-                                                    echo "</tr>";
-                                                }; 
-                                            }
-                                   ?>
-                                     </tbody>
-                                 </table>
-                             </div>                        
+                         <div class="table-responsive">
+                            <table id="pendientes" class="table table-striped table-bordered responsive nowrap compact" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th>Turno</th>
+                                        <th>Apellido</th>
+                                        <th>Tel&eacute;fono</th>
+                                        <th>operaciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>                      
                          </div>
                          <div class="panel-footer"> 
                              <div class="row">
@@ -128,6 +100,130 @@
          </div>
      </body>
      <script>
+        $(document).ready(function() {	
+            var table = $('#pendientes').DataTable( {
+                "Data": "<?php echo $turnos;?>"
+                "info": false,
+                select: {
+                    style: 'os'
+                },
+                language: {
+                    "sProcessing":     "Procesando...",
+                    "sZeroRecords":    "No se encontraron resultados",
+                    "sEmptyTable":     "No hay registros" ,
+                    "search": "_INPUT_",	
+                    "searchPlaceholder": "Buscar..."													
+                },
+                "responsive": false,
+                "scrollY": 300,     
+                "paging": false,
+                "columns": [
+                    {
+                     "className": 'details-control',
+                     "orderable": false,
+                     "data": null,
+                     "defaultContent": '',
+                     "orderable": false,
+                     "render": function () {
+                                    return '<i class="glyphicon glyphicon-arrow-down" aria-hidden="true"></i>';
+                                },
+                     width:"15px"
+                     },
+                    { "data": "id_paciente"},    
+                    { "data": "id_turno" },
+                    { "data": "id_profesional" },
+                    { "data": "nombre",
+                        "render": function () {
+                            if(estado=='warning'){
+                                class='danger'
+                            }
+                        } 
+                    },
+                    { "data": "apellido"},
+                    { "data": "turno",,
+                        "render": function () {
+                            if(estado=='warning'){
+                                class='danger'
+                            }
+                        }  },
+                    { "data": "paciente",
+                        "render": function () {
+                            if(estado=='warning'){
+                                class='danger'
+                            }
+                        }  },
+                    { "data": "descripcion",
+                        "render": function () {
+                            if(estado=='warning'){
+                                class='danger'
+                            }
+                        }  },
+                    { "orderable": false, 
+                        data: null,
+                        width: 90,
+                        className: "center",
+                        defaultContent: '<div class= "row">'+
+                                            '<div class="col-lg-11 col-sm-11 col-xs-12">'+
+                                                '<button type="button" class="eliminar btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Eliminar turno"><i class="fa fa-trash-o fa-lg" style="color:#286090"></i></button>'+
+                                            '</div>'+
+                                        '</div>'
+                    }
+                ],
+                "columnDefs": [
+                    {
+                        "targets": [ 1,2,3],
+                        "visible": false,
+                        "searchable": false
+                    }
+                ]
+            }) ;
+            $('#pendientes tbody').on('click', 'td.details-control', function () {
+                var tr = $(this).closest('tr');
+                var tdi = tr.find("i.glyphicon");
+                var row = table.row(tr);
+                //paciente = row.data().idPaciente;
+                //pacienteNombre = row.data().nombre + " " + row.data().apellido;
+                if (row.child.isShown()) {
+                    // This row is already open - close it
+                    row.child.hide();
+                    tr.removeClass('shown');
+                    tdi.first().removeClass('glyphicon-arrow-up');
+                    tdi.first().addClass('glyphicon-arrow-down');
+                }
+                else {
+                    // Open this row
+                    if(anterior != 0 && anterior != tr){
+                        var rowant = table.row(anterior);
+                        var tdiant = anterior.find("i.glyphicon");
+                        rowant.child.hide();                        
+                        anterior.removeClass('shown');
+                        tdiant.first().removeClass('glyphicon-arrow-up');
+                        tdiant.first().addClass('glyphicon-arrow-down');                    
+                    }; 
+                    anterior = tr;
+                    row.child(format(row.data())).show();                    
+                    tr.addClass('shown');
+                    tdi.first().removeClass('glyphicon-arrow-down');
+                    tdi.first().addClass('glyphicon-arrow-up');
+                }
+             });
+
+            $('#pendientes tbody').on("showDatos", function (e, dt, type, cell, originalEvent) {
+             if ($(cell.node()).hasClass("details-control")) {
+                 e.preventDefault();
+             }
+            });
+            function format(d){        
+                // `d` is the original data object for the row
+                var retorno ='<div class="panel panel-default">';
+                if(d.notas){
+                    retorno = retorno + '<div class="panel-body">'+d.notas+'</div>';          
+                }  
+                return retorno+'</div>';             
+                
+           } 
+        });
+
          $('#pendientes tbody').on( 'click', 'button.eliminar', function (e) { 
              var idTurno = $(this).closest('tr').children('td.idTurno').text();
              BootstrapDialog.show({

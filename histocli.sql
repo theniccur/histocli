@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 05-08-2022 a las 22:42:10
+-- Tiempo de generación: 07-08-2022 a las 05:33:55
 -- Versión del servidor: 10.1.38-MariaDB
 -- Versión de PHP: 5.6.40
 
@@ -125,8 +125,9 @@ CREATE TABLE `ci_sessions` (
 --
 
 INSERT INTO `ci_sessions` (`session_id`, `ip_address`, `user_agent`, `last_activity`, `user_data`) VALUES
-('5126239340dc214bd9d19d31a2084b5d', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36', 1659732038, 'a:9:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:4:\"juli\";s:5:\"clave\";s:40:\"d476eeb564dbef8050c9671ba0ed109f1b0ff34e\";s:6:\"acceso\";s:1:\"1\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"JULIETA\";s:8:\"apellido\";s:9:\"BENVENUTO\";}i:85785;a:3:{s:10:\"idPaciente\";s:2:\"26\";s:6:\"nombre\";s:17:\"Julieta Benvenuto\";s:5:\"clave\";i:85785;}i:828858;a:3:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:12:\"homero chino\";s:5:\"clave\";i:828858;}i:938996;a:3:{s:10:\"idPaciente\";s:2:\"26\";s:6:\"nombre\";s:17:\"Julieta Benvenuto\";s:5:\"clave\";i:938996;}i:476990;a:3:{s:10:\"idPaciente\";s:2:\"17\";s:6:\"nombre\";s:14:\"Jessica Fulana\";s:5:\"clave\";i:476990;}i:730164;a:3:{s:10:\"idPaciente\";s:2:\"26\";s:6:\"nombre\";s:17:\"Julieta Benvenuto\";s:5:\"clave\";i:730164;}i:713715;a:9:{s:10:\"idPaciente\";s:2:\"26\";s:6:\"nombre\";s:7:\"Julieta\";s:8:\"apellido\";s:9:\"Benvenuto\";s:6:\"idTrat\";s:2:\"32\";s:5:\"turno\";s:19:\"2022-07-27 23:49:00\";s:7:\"descrip\";s:91:\"                                        <br />                               Relleno labios\";s:4:\"prof\";s:1:\"1\";s:6:\"action\";s:7:\"asignar\";s:5:\"clave\";i:713715;}i:459290;a:9:{s:10:\"idPaciente\";s:2:\"26\";s:6:\"nombre\";s:7:\"Julieta\";s:8:\"apellido\";s:9:\"Benvenuto\";s:6:\"idTrat\";s:2:\"32\";s:5:\"turno\";s:19:\"2022-07-27 23:49:00\";s:7:\"descrip\";s:91:\"                                        <br />                               Relleno labios\";s:4:\"prof\";s:1:\"1\";s:6:\"action\";s:7:\"asignar\";s:5:\"clave\";i:459290;}}'),
-('e6a33305f14240327cb198840964bb44', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36', 1659730816, 'a:7:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:4:\"juli\";s:5:\"clave\";s:40:\"d476eeb564dbef8050c9671ba0ed109f1b0ff34e\";s:6:\"acceso\";s:1:\"1\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"JULIETA\";s:8:\"apellido\";s:9:\"BENVENUTO\";}i:467865;a:3:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:12:\"homero chino\";s:5:\"clave\";i:467865;}i:451417;a:3:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:12:\"homero chino\";s:5:\"clave\";i:451417;}i:689393;a:3:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:14:\"Cosme Fulanito\";s:5:\"clave\";i:689393;}i:340027;a:3:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:12:\"homero chino\";s:5:\"clave\";i:340027;}i:529908;a:3:{s:10:\"idPaciente\";s:2:\"24\";s:6:\"nombre\";s:12:\"homero chino\";s:5:\"clave\";i:529908;}}');
+('2f97d7e9352dc1950049bba86ef716e2', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1659813085, 'a:7:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:4:\"juli\";s:5:\"clave\";s:40:\"d476eeb564dbef8050c9671ba0ed109f1b0ff34e\";s:6:\"acceso\";s:1:\"1\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"JULIETA\";s:8:\"apellido\";s:9:\"BENVENUTO\";}i:444520;a:9:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:6:\"idTrat\";s:2:\"34\";s:5:\"turno\";s:19:\"2022-08-09 15:12:00\";s:7:\"descrip\";s:7:\"bla bla\";s:4:\"prof\";s:1:\"1\";s:6:\"action\";s:7:\"asignar\";s:5:\"clave\";i:444520;}i:634400;a:9:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:6:\"idTrat\";s:2:\"34\";s:5:\"turno\";s:19:\"2022-08-09 15:12:00\";s:7:\"descrip\";s:7:\"bla bla\";s:4:\"prof\";s:1:\"1\";s:6:\"action\";s:7:\"asignar\";s:5:\"clave\";i:634400;}i:253937;a:3:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:14:\"Cosme Fulanito\";s:5:\"clave\";i:253937;}i:491913;a:3:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:14:\"Cosme Fulanito\";s:5:\"clave\";i:491913;}i:993256;a:7:{s:10:\"idPaciente\";s:2:\"18\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:6:\"action\";b:0;s:5:\"clave\";i:993256;}}'),
+('b0169f6bcb715cd5478ac4b371db8b53', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1659841159, 'a:2:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"niccur\";s:5:\"clave\";s:40:\"f677a89b2e90b5f0b311db219e021c55470964e0\";s:6:\"acceso\";s:1:\"3\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"Nicolas\";s:8:\"apellido\";s:6:\"Nieves\";}}'),
+('f3579575321b8426cdc579f9d99a9ec4', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1659841079, 'a:2:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"niccur\";s:5:\"clave\";s:40:\"f677a89b2e90b5f0b311db219e021c55470964e0\";s:6:\"acceso\";s:1:\"3\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"Nicolas\";s:8:\"apellido\";s:6:\"Nieves\";}}');
 
 -- --------------------------------------------------------
 
@@ -303,7 +304,8 @@ INSERT INTO `fotos` (`id`, `id_paciente`, `id_histo`, `nombre`) VALUES
 (57, 13, 141, '16589605947651615910044514599864.jpg'),
 (59, 17, 123, 'Captura de pantalla 2022-04-22 183849.png'),
 (65, 17, 149, 'IMG_20220228_120417.jpg'),
-(64, 17, 149, 'IMG_20220228_120423.jpg');
+(64, 17, 149, 'IMG_20220228_120423.jpg'),
+(66, 15, 152, 'IMG_20220105_163607.jpg');
 
 -- --------------------------------------------------------
 
@@ -349,6 +351,7 @@ INSERT INTO `histo` (`id`, `id_turno`, `id_profesional`, `tratamiento`, `tags`, 
 (140, NULL, 1, '', NULL, '2022-07-27', 14, '0.00', 0, 'ssasasa', '', 'tres'),
 (141, NULL, 3, '', NULL, '2022-07-27', 13, '0.00', 0, 'Crema', '', 'Botox like'),
 (142, NULL, 1, '', NULL, '2022-07-28', 24, '0.00', 0, '', '', 'Gffff'),
+(152, NULL, 1, '', NULL, '2022-08-05', 15, '0.00', 0, '', '', 'hola2'),
 (150, NULL, 1, '', NULL, '2022-08-04', 16, '0.00', 0, '', '', 'demogorgon'),
 (151, NULL, 1, '', NULL, '2022-08-05', 26, '0.00', 0, '', '', 'Relleno labios'),
 (148, NULL, 3, 'desde turnos', NULL, '2022-08-01', 17, '0.00', 0, '', '', 'ddddddd \nkkkkkkkm   jvjhjhjhvhjvhjvjh\njhv'),
@@ -790,10 +793,12 @@ INSERT INTO `trat_paciente` (`id`, `id_paciente`, `id_histo`, `turno`, `descripc
 (17, 18, NULL, '2022-06-21 21:31:00', '                                        \n                                    caca', 3),
 (24, 17, 148, '2022-07-28 11:03:00', 'ddddddd \nkkkkkkkm   jvjhjhjhvhjvhjvjh\njhv', 3),
 (25, 15, NULL, '2022-06-12 23:18:00', '    jjj                                    \n                                    ', 6),
-(30, 15, NULL, '2022-06-30 23:39:00', '   hola2                                     \n                                    ', 6),
+(30, 15, 152, '2022-08-06 18:55:00', '   hola2                                     \n                                    ', 1),
 (31, 13, NULL, '2022-07-07 23:41:00', 'hhhhh         ', 3),
 (32, 26, 151, '2022-07-27 23:49:00', '                                        \n                               Relleno labios', 1),
-(33, 17, 149, '2022-08-18 15:21:00', 'lggffff', 7);
+(33, 17, 149, '2022-08-18 15:21:00', 'lggffff', 7),
+(34, 14, NULL, '2022-08-09 15:12:00', 'bla bla', 1),
+(35, 17, NULL, '2022-08-31 16:04:00', 'Prueba datos desplegable.', 1);
 
 -- --------------------------------------------------------
 
@@ -1180,13 +1185,13 @@ ALTER TABLE `estadosturnos`
 -- AUTO_INCREMENT de la tabla `fotos`
 --
 ALTER TABLE `fotos`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
 
 --
 -- AUTO_INCREMENT de la tabla `histo`
 --
 ALTER TABLE `histo`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=152;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=153;
 
 --
 -- AUTO_INCREMENT de la tabla `horarios`
@@ -1270,7 +1275,7 @@ ALTER TABLE `tratamiento_det`
 -- AUTO_INCREMENT de la tabla `trat_paciente`
 --
 ALTER TABLE `trat_paciente`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT COMMENT 'asignacion de tratamientos y paquetes de tratamientos a pacientes', AUTO_INCREMENT=35;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT COMMENT 'asignacion de tratamientos y paquetes de tratamientos a pacientes', AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT de la tabla `trat_paciente_inter`
