@@ -27,6 +27,8 @@ SET time_zone = "+00:00";
 --
 -- Estructura de tabla para la tabla `agenda`
 --
+create database histocli;
+use histocli;
 
 CREATE TABLE `agenda` (
   `id` int(20) NOT NULL,

@@ -1,19 +1,7 @@
  <!DOCTYPE html>
  <html>
      <head>
-         
-        <link rel="stylesheet" href="<?=base_url();?>js/bootstrap3-dialog-master/dist/css/bootstrap-dialog.min.css" >              
-        <script src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script>   
-        <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/media/css/jquery.dataTables.css" >
-        <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/css/dataTables.responsive.css" >             	
-        <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/media/js/jquery.dataTables.js"></script>
-        <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/js/dataTables.responsive.min.js"></script>
-
-         <script>    
-             var urlBase = "<?php echo base_url(); ?>";       
-         </script>	
-     </head>
-     <style>
+         <style>
          div.container { max-width: 1200px }
          button{
              min-width: 100px;
@@ -56,53 +44,29 @@
 
          
      </style>
-     <body>
-         <div id="wrapper">
-             <div id="page-wrapper">
-                 <div class="col-lg-1 col-md-1 col-sm-1 col-xs-12"></div>
-                 <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">   
-                     <div class="panel panel-default" id="fichaTabla">
-                         <div class="panel-heading">
-                             <h4>Agenda de turnos </h4>
-                         </div>
-                         <div class="panel-body">
-                         <div class="table-responsive">
-                            <table id="pendientes" class="table table-striped table-bordered responsive nowrap compact" width="100%" cellspacing="0">
-                                <thead>
-                                    <tr>
-                                        <th></th>
-                                        <th></th>
-                                        <th></th>
-                                        <th></th>
-                                        <th></th>
-                                        <th></th>
-                                        <th></th>
-                                        <th>Turno</th>
-                                        <th>Apellido</th>
-                                        <th>Tel&eacute;fono</th>
-                                        <th>operaciones</th>
-                                    </tr>
-                                </thead>
-                                <tbody></tbody>
-                            </table>
-                        </div>                      
-                         </div>
-                         <div class="panel-footer"> 
-                             <div class="row">
-                                 <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>
-                                 <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>              
-                             </div>
-                         </div>
-                     </div>
-                 </div>
-                 <div class="col-lg-1 col-md-1 col-sm-1 col-xs-12"></div>  
-             </div>
-         </div>
-     </body>
-     <script>
+        <link rel="stylesheet" href="<?=base_url();?>js/bootstrap3-dialog-master/dist/css/bootstrap-dialog.min.css" >              
+        <script src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script>   
+        <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/media/css/jquery.dataTables.css" >
+        <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/css/dataTables.responsive.css" >             	
+        <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/media/js/jquery.dataTables.js"></script>
+        <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/js/dataTables.responsive.min.js"></script>
+	     
+    <script type="text/javascript">    
+        var anterior = 0;
+        var idTurno = 0;
+        var idPaciente = 0;
+        var pacienteNombre = '';
+        var prof = 0;
+        var descrip = '';
+        var turno;
+        var nombre ='';
+        var apellido='';
+        var urlBase = "<?php echo base_url(); ?>";       
+        
         $(document).ready(function() {	
             var table = $('#pendientes').DataTable( {
-                "Data": "<?php echo $turnos;?>"
+                "sAjaxSource": "<?=base_url();?>main/get_turnos_main",
+                "sAjaxDataProp": "",
                 "info": false,
                 select: {
                     style: 'os'
@@ -132,32 +96,16 @@
                     { "data": "id_paciente"},    
                     { "data": "id_turno" },
                     { "data": "id_profesional" },
-                    { "data": "nombre",
-                        "render": function () {
-                            if(estado=='warning'){
-                                class='danger'
-                            }
-                        } 
-                    },
+                    { "data": "nombre"},
                     { "data": "apellido"},
-                    { "data": "turno",,
-                        "render": function () {
-                            if(estado=='warning'){
-                                class='danger'
-                            }
-                        }  },
-                    { "data": "paciente",
-                        "render": function () {
-                            if(estado=='warning'){
-                                class='danger'
-                            }
-                        }  },
-                    { "data": "descripcion",
-                        "render": function () {
-                            if(estado=='warning'){
-                                class='danger'
-                            }
-                        }  },
+                    { "data": "turno" //,
+                        //"render": function () {
+                        //    if(estado=='warning'){
+                        //        class='danger'
+                        //    ]}
+                     },  
+                    { "data": "paciente"},
+                    { "data": "descripcion"},
                     { "orderable": false, 
                         data: null,
                         width: 90,
@@ -171,7 +119,7 @@
                 ],
                 "columnDefs": [
                     {
-                        "targets": [ 1,2,3],
+                        "targets": [ 1,2,3,4,5,6],
                         "visible": false,
                         "searchable": false
                     }
@@ -181,8 +129,14 @@
                 var tr = $(this).closest('tr');
                 var tdi = tr.find("i.glyphicon");
                 var row = table.row(tr);
-                //paciente = row.data().idPaciente;
-                //pacienteNombre = row.data().nombre + " " + row.data().apellido;
+                idTurno = row.data().id_turno;
+                idPaciente = row.data().id_paciente;
+                pacienteNombre = row.data().nombre + " " + row.data().apellido;
+                prof = row.data().id_profesional;
+                descrip = row.data().descripcion.replace(/\n/g, "<br />");
+                turno = row.data().turno;
+                nombre = row.data().nombre;
+                apellido = row.data().apellido;
                 if (row.child.isShown()) {
                     // This row is already open - close it
                     row.child.hide();
@@ -208,7 +162,7 @@
                 }
              });
 
-            $('#pendientes tbody').on("showDatos", function (e, dt, type, cell, originalEvent) {
+            table.on("user-select", function (e, dt, type, cell, originalEvent) {
              if ($(cell.node()).hasClass("details-control")) {
                  e.preventDefault();
              }
@@ -219,13 +173,20 @@
                 if(d.notas){
                     retorno = retorno + '<div class="panel-body">'+d.notas+'</div>';          
                 }  
-                return retorno+'</div>';             
-                
+                retorno = retorno + '<div class="panel-footer">\n\
+                                        <div class="btn-group btn-group-justified btn-group-md">\n\
+                                            <div class="btn-group"><button type="button" class="btn btn-success btn-datos">Datos</button></div>\n\
+                                            <div class="btn-group"><button type="button" class="btn btn-success btn-anamnesis">Anamnesis</button></div>\n\
+                                            <div class="btn-group"><button type="button" class="btn btn-success btn-medidas">Medidas</button></div>\n\
+                                            <div class="btn-group"><button type="button" class="btn btn-success btn-historia">Historia</button></div>\n\
+                                        </div>\n\
+                                    </div>';                
+                return retorno+'</div>';
            } 
         });
 
          $('#pendientes tbody').on( 'click', 'button.eliminar', function (e) { 
-             var idTurno = $(this).closest('tr').children('td.idTurno').text();
+             //var idTurno = $(this).closest('tr').children('td.idTurno').text();
              BootstrapDialog.show({
                  type: BootstrapDialog.TYPE_WARNING,
                  title: 'Atenci&oacute;n!!',
@@ -273,16 +234,15 @@
              });
         
          }); 
-         $('#pendientes tbody').on( 'click', 'button.datos', function (e) {
-                var paciente = $(this).closest('tr').children('td.idPaciente').text(); 
-                window.location.href = "<?php echo base_url().'fichapacientes/load_filiatorio/';?>"+paciente;
+         $('#pendientes tbody').on( 'click', '.btn-datos', function (e) {
+                //var paciente = $(this).closest('tr').children('td.idPaciente').text(); 
+                window.location.href = "<?php echo base_url().'fichapacientes/load_filiatorio/';?>"+idPaciente;
                 return false;
          });
-
-         $('#pendientes tbody').on('click', 'button.anamnesis', function (e) {
-             var paciente = $(this).closest('tr').children('td.idPaciente').text(); 
-             var pacienteNombre = $(this).closest('tr').children('td.nomApe').text(); 
-             var pacienteArray = {"id":paciente,"nombreApe":pacienteNombre}; 
+         $('#pendientes tbody').on('click', '.btn-anamnesis', function (e) {
+            // var paciente = $(this).closest('tr').children('td.idPaciente').text(); 
+             //var pacienteNombre = $(this).closest('tr').children('td.nomApe').text(); 
+             var pacienteArray = {"id":idPaciente,"nombreApe":pacienteNombre}; 
              var url = urlBase + "fichapacientes/pacienteCI";
              $.ajax({type: "POST",
                  url: url,
@@ -295,14 +255,14 @@
                      
             return false;
          }); 
-         $('#pendientes tbody').on( 'click', 'button.historia', function (e) {
-             var idTurno = $(this).closest('tr').children('td.idTurno').text();
-             var prof = $(this).closest('tr').children('td.idProf').text();
-             var descrip = $(this).closest('tr').children('td.descrip').text().replace(/\n/g, "<br />");
-             var turno = $(this).closest('tr').children('td.turno').text(); 
-             var idPaciente = $(this).closest('tr').children('td.idPaciente').text(); 
-             var nombre = $(this).closest('tr').children('td.nombre').text(); 
-             var apellido = $(this).closest('tr').children('td.apellido').text(); 
+         $('#pendientes tbody').on( 'click', '.btn-historia', function (e) {
+            // var idTurno = $(this).closest('tr').children('td.idTurno').text();
+             //var prof = $(this).closest('tr').children('td.idProf').text();
+             //var descrip = $(this).closest('tr').children('td.descrip').text().replace(/\n/g, "<br />");
+             //var turno = $(this).closest('tr').children('td.turno').text(); 
+             //var idPaciente = $(this).closest('tr').children('td.idPaciente').text(); 
+             //var nombre = $(this).closest('tr').children('td.nombre').text(); 
+             //var apellido = $(this).closest('tr').children('td.apellido').text(); 
 
              var url = urlBase + "tratamientos/asignarCITrat";  
              var action = "asignar"       
@@ -317,7 +277,65 @@
                  dataType: "json"
              });
          });
+        $('#pendientes tbody').on('click', '.btn-medidas', function (e) {
+            var pacienteArray = {"id":idPaciente,"nombreApe":pacienteNombre}; 
+             var url = urlBase + "fichapacientes/pacienteCI";
+             $.ajax({type: "POST",
+                 url: url,
+                 data: pacienteArray,
+                 success: function(data){
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>"+data.clave_random;
+                 },
+                 dataType: "json"
+             });
+             
+            return false;
+         }); 
 
      </script>
+    </head>
+
+      <body>
+         <div id="wrapper">
+             <div id="page-wrapper">
+                 <div class="col-lg-1 col-md-1 col-sm-1 col-xs-12"></div>
+                 <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">   
+                     <div class="panel panel-default" id="fichaTabla">
+                         <div class="panel-heading">
+                             <h4>Agenda de turnos </h4>
+                         </div>
+                         <div class="panel-body">
+                         <div class="table-responsive">
+                            <table id="pendientes" class="table table-striped table-bordered responsive nowrap compact" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th>Turno</th>
+                                        <th>Apellido</th>
+                                        <th>Tel&eacute;fono</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>                      
+                         </div>
+                         <div class="panel-footer"> 
+                             <div class="row">
+                                 <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>
+                                 <div class="col-lg-4 col-lg-4 col-sm-4 col-xs-12"></div>              
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                 <div class="col-lg-1 col-md-1 col-sm-1 col-xs-12"></div>  
+             </div>
+         </div>
+     </body>
  </html>	
       
