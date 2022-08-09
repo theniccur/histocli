@@ -205,7 +205,7 @@
                     </div>
                     <div class="panel-body">
                         <div class="table-responsive">
-                            <table id="pacientes" class="table table-striped table-bordered responsive nowrap compact" width="100%" cellspacing="0">
+                            <table id="pacientes" class="table hover table-bordered responsive nowrap compact" width="100%" cellspacing="0">
                                 <thead>
                                     <tr>
                                         <th></th>

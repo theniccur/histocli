@@ -225,7 +225,8 @@
                                                             }, 2000);
                                                     },
                                             onhide: function(dialogRefh){
-                                                window.location = urlBase+'fichapacientes';
+                                                //window.location = urlBase+'fichapacientes';
+                                                window.history.back();
                                             },
                                             type: BootstrapDialog.TYPE_SUCCESS,
                                             title: 'Informaci&oacute;n',

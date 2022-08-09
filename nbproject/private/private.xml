@@ -6,9 +6,7 @@
         <group>
             <file>file:/C:/xampp/htdocs/histocli/application/controllers/main.php</file>
             <file>file:/C:/xampp/htdocs/histocli/application/views/fichapacientes.php</file>
-            <file>file:/C:/xampp/htdocs/histocli/application/models/fichapacientes_model.php</file>
             <file>file:/C:/xampp/htdocs/histocli/application/views/main.php</file>
-            <file>file:/C:/xampp/htdocs/histocli/application/controllers/fichapacientes.php</file>
             <file>file:/C:/xampp/htdocs/histocli/application/models/main_model.php</file>
         </group>
     </open-files>

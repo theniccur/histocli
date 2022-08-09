@@ -115,6 +115,7 @@
                     });   
                     $("#volver").click(function() {
                         window.history.back();
+                        //location.replace(document.referrer);
                     });
                    $("#nuevaMedida").click(function() {
                         if(idPacienteJs !==0){

@@ -63,7 +63,7 @@
                          </div>
                          <div class="panel-body">
                          <div class="table-responsive">
-                            <table id="turnos" class="table table-striped table-bordered responsive nowrap compact" width="100%" cellspacing="0">
+                            <table id="turnos" class="hover table table-bordered responsive nowrap compact" width="100%" cellspacing="0">
                                 <thead>
                                     <tr>
                                         <th></th>
@@ -106,9 +106,10 @@
         var nombre ='';
         var apellido='';
         var urlBase = "<?php echo base_url(); ?>";       
-        
+        var table;
+
         $(document).ready(function() {	
-            var table = $('#turnos').DataTable( {
+            table = $('#turnos').DataTable( {
                 "sAjaxSource": "<?=base_url();?>main/get_turnos_main",
                 "sAjaxDataProp": "",
                 "info": false,
@@ -142,7 +143,13 @@
                     { "data": "id_profesional" },
                     { "data": "notas" },
                     { "data": "estado" },
-                    { "data": "turno" },
+                    { "data": "turno",
+                      createdCell: function (td, cellData, rowData, row, col) {
+                                        if( rowData.estado == 'warning' ) {
+                                              $(td).addClass('danger');
+                                          }
+                                      }
+                    },
                     { "data": "descripcion" },
                     { "data": "nombre"},
                     { "data": "apellido"},                    
@@ -162,9 +169,10 @@
                         "targets": [1,2,3,4,5],
                         "visible": false,
                         "searchable": false
-                    }
+                    }               
                 ]
             }) ;
+                
             $('#turnos tbody').on('click', 'td.details-control', function () {
                 var tr = $(this).closest('tr');
                 var tdi = tr.find("i.glyphicon");
@@ -224,10 +232,13 @@
                 return retorno+'</div>';
            } 
         });
-
+     
+        
         $('#turnos tbody').on( 'click', 'button.btn-eliminar', function (e) {
-             var idTurno = $(this).closest('tr').children('td.btn_eliminar').text();
-             BootstrapDialog.show({
+                var tr = $(this).closest('tr');
+                var row = table.row(tr);
+                idTurno = row.data().id_turno;
+                BootstrapDialog.show({
                  type: BootstrapDialog.TYPE_WARNING,
                  title: 'Atenci&oacute;n!!',
                  message: "Confirma eliminar el turno seleccionado?",

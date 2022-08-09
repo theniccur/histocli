@@ -27,7 +27,7 @@ class main_model extends CI_Model{
                                 b.nombre, 
                                 b.apellido,
                                 b.notas,
-                                if((DATE_ADD(NOW(), INTERVAL 1 HOUR) >=  a.turno),'warning','ok') estado",FALSE
+                                if((DATE_ADD(NOW(), INTERVAL 24 HOUR) >=  a.turno),'warning','ok') estado",FALSE
                         );         
         $this->db->from('trat_paciente a');
         $this->db->join('paciente b', 'b.id = a.id_paciente');
