@@ -114,7 +114,7 @@
                                 ]                                                                                      
                     });   
                     $("#volver").click(function() {
-                        window.location.href = "<?php echo base_url().'fichapacientes';?>";
+                        window.history.back();
                     });
                    $("#nuevaMedida").click(function() {
                         if(idPacienteJs !==0){

@@ -19,17 +19,16 @@ class main_model extends CI_Model{
     }
 		
     public function get_turnos_profesional($username) {
-        $this->db->select("a.id id_turno, 
-                            a.turno, 
-                            a.descripcion, 
-                            a.id_paciente, 
-                            b.nombre, 
-                            b.apellido, 
-                            concat(b.nombre,' ',b.apellido) paciente, 
-                            b.notas, 
-                            a.id_profesional, 
-                            if((DATE_ADD(NOW(), INTERVAL 1 HOUR) >=  a.turno),'warning','ok') estado",FALSE
-                );    
+          $this->db->select(" a.id_paciente, 
+                                a.id id_turno, 
+                                a.id_profesional, 
+                                a.turno,
+                                a.descripcion,
+                                b.nombre, 
+                                b.apellido,
+                                b.notas,
+                                if((DATE_ADD(NOW(), INTERVAL 1 HOUR) >=  a.turno),'warning','ok') estado",FALSE
+                        );         
         $this->db->from('trat_paciente a');
         $this->db->join('paciente b', 'b.id = a.id_paciente');
         $this->db->join('usuarioprofs c', 'c.id_profesional = a.id_profesional');

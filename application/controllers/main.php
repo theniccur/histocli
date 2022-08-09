@@ -36,8 +36,8 @@ class Main extends CI_Controller {
   
            // echo "<pre>";
            // var_dump(json_encode($turnos));
-            //exit;	
-         return json_encode($turnos);
+          // exit;	
+         echo json_encode($turnos);
 
     }
     function mainCI(){
