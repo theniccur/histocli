@@ -7,7 +7,8 @@ class Main extends CI_Controller {
 		parent::__construct();		
 		$this->load->library('session');				
 		$this->load->helper('url');
-        $this->load->model('main_model');
+                $this->load->model('main_model');
+                $this->load->model('Tratamientos_model');
 		
 		$user_logged = $this->session->userdata("usuario");
 		if (isset($user_logged) and $user_logged!='') {							
@@ -19,11 +20,10 @@ class Main extends CI_Controller {
     function index(){
         $acceso =  $this->session->userdata('usuario')->acceso; 	    
 
-        if($acceso == 3){//usuario operador-secretaria
+        if($acceso == 3 || $acceso == 1){//usuario operador-secretaria
             $this->load->view('encabezado');
             $this->load->view('fichapacientes');
-        }else { //profesional
-           
+        }else { //profesional           
             $this->load->view('encabezado');
             $this->load->view('main');
         }
@@ -39,6 +39,12 @@ class Main extends CI_Controller {
           // exit;	
          echo json_encode($turnos);
 
+    }
+    function load_profesionales_session(){
+        $data['profesionales'] = $this->Tratamientos_model->load_profesionales(); 
+        $usuario = $this->session->userdata('usuario')->username;
+        $data['idProf'] = $this->main_model->get_id_profesional_session($usuario);
+        echo json_encode($data);        
     }
     function mainCI(){
          

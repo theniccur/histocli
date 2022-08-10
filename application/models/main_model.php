@@ -40,8 +40,15 @@ class main_model extends CI_Model{
         //var_dump($this->db->last_query());
         //exit;	
         return $query->result(); 
-
     }
+    function get_id_profesional_session($username){
+        $this->db->select("a.id_profesional",FALSE);
+        $this->db->from("usuarioprofs a");
+        $this->db->where("username = '".$username."'");
+        $query = $this->db->get();
+	return $query->row();    
+    }
+        
     public function eliminar_turno($idTurno){
         $this->db->where('id',$idTurno);
         $this->db->delete('trat_paciente');
