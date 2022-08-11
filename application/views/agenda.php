@@ -58,8 +58,17 @@
                  <div class="col-lg-1 col-md-1 col-sm-1 col-xs-12"></div>
                  <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">   
                      <div class="panel panel-default" id="fichaTabla">
-                         <div class="panel-heading">
-                             <h4>Agenda de turnos </h4>
+                         <div class="panel-heading">                             
+                              <div class="form-group row">
+                                  <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                                      <h2>Agenda de turnos </h2>
+                                  </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                                    <label>Profesional:</label>
+                                    <select id="profSelect" class="form-control selectpicker" data-live-search="true" title="Seleccione un Profesional..." data-width="70%">                                        
+                                    </select>
+                                </div>
+                            </div>
                          </div>
                          <div class="panel-body">
                          <div class="table-responsive">
@@ -107,8 +116,10 @@
         var apellido='';
         var urlBase = "<?php echo base_url(); ?>";       
         var table;
+        var profesionales;
+        var idProfSelectSession=0;
 
-        $(document).ready(function() {	
+        $(document).ready(function() {
             table = $('#turnos').DataTable( {
                 "sAjaxSource": "<?=base_url();?>main/get_turnos_main",
                 "sAjaxDataProp": "",
@@ -172,6 +183,27 @@
                     }               
                 ]
             }) ;
+                //Obtener lista de profesionales ajax
+                $.ajax({
+                        async: false,
+                        url: "<?=base_url();?>main/load_profesionales_session",
+                        success: function (data, status, xhr) {
+                            profesionales = $.parseJSON(data).profesionales;   
+                            idProfSelectSession= $.parseJSON(data).idProf.id_profesional;
+                        }
+                    });               
+                //cargar la lista de profesinales
+                $("#profSelect").append('<option value='+0+'>' + "Todos" + '</option>');
+                $.each(profesionales,function(key, value){
+                    if(value.idProf==idProfSelectSession){
+                        $("#profSelect").append('<option value=' + value.idProf + ' selected>' + value.nombre + '</option>');
+                    }else
+                        $("#profSelect").append('<option value=' + value.idProf + '>' + value.nombre + '</option>');
+                });
+                
+                $('#profSelect').on('change', function() {
+                     table.ajax.url("<?=base_url();?>main/get_turnos_main_profesional/"+this.value ).load();
+                });
                 
             $('#turnos tbody').on('click', 'td.details-control', function () {
                 var tr = $(this).closest('tr');

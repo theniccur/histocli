@@ -18,7 +18,7 @@ class main_model extends CI_Model{
 		return $query->result();
     }
 		
-    public function get_turnos_profesional($username) {
+    public function get_turnos_profesional_main($username) {
           $this->db->select(" a.id_paciente, 
                                 a.id id_turno, 
                                 a.id_profesional, 
@@ -40,8 +40,37 @@ class main_model extends CI_Model{
         //var_dump($this->db->last_query());
         //exit;	
         return $query->result(); 
-
     }
+    public function get_turnos_profesional($idProf) {
+        $this->db->select(" a.id_paciente, 
+                              a.id id_turno, 
+                              a.id_profesional, 
+                              a.turno,
+                              a.descripcion,
+                              b.nombre, 
+                              b.apellido,
+                              b.notas,
+                              if((DATE_ADD(NOW(), INTERVAL 24 HOUR) >=  a.turno),'warning','ok') estado",FALSE
+                      );         
+      $this->db->from('trat_paciente a');
+      $this->db->join('paciente b', 'b.id = a.id_paciente');
+      $this->db->where('a.id_profesional = "'.$idProf.'" and a.id_histo is null');
+      $this->db->order_by('a.turno');
+      
+      $query = $this->db->get();  
+      //echo "<pre>";
+      //var_dump($this->db->last_query());
+      //exit;	
+      return $query->result(); 
+  }
+    function get_id_profesional_session($username){
+        $this->db->select("a.id_profesional",FALSE);
+        $this->db->from("usuarioprofs a");
+        $this->db->where("username = '".$username."'");
+        $query = $this->db->get();
+	return $query->row();    
+    }
+        
     public function eliminar_turno($idTurno){
         $this->db->where('id',$idTurno);
         $this->db->delete('trat_paciente');
