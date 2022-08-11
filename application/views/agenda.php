@@ -201,6 +201,9 @@
                         $("#profSelect").append('<option value=' + value.idProf + '>' + value.nombre + '</option>');
                 });
                 
+                $('#profSelect').on('change', function() {
+                     table.ajax.url("<?=base_url();?>main/get_turnos_main_profesional/"+this.value ).load();
+                });
                 
             $('#turnos tbody').on('click', 'td.details-control', function () {
                 var tr = $(this).closest('tr');

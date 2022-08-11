@@ -32,14 +32,18 @@ class Main extends CI_Controller {
     function get_turnos_main(){
          $usuario = $this->session->userdata('usuario')->username;
 
-         $turnos = $this->main_model->get_turnos_profesional($usuario);
+         $turnos = $this->main_model->get_turnos_profesional_main($usuario);
   
            // echo "<pre>";
            // var_dump(json_encode($turnos));
           // exit;	
          echo json_encode($turnos);
-
     }
+    function get_turnos_main_profesional($idProf){
+        $turnos = $this->main_model->get_turnos_profesional($idProf);
+ 
+        echo json_encode($turnos);
+   }
     function load_profesionales_session(){
         $data['profesionales'] = $this->Tratamientos_model->load_profesionales(); 
         $usuario = $this->session->userdata('usuario')->username;
