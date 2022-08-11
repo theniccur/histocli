@@ -18,16 +18,16 @@ class Main extends CI_Controller {
 		
     }
     function index(){
-        $acceso =  $this->session->userdata('usuario')->acceso; 	    
+        // $acceso =  $this->session->userdata('usuario')->acceso; 	    
 
-        if($acceso == 3 || $acceso == 1){//usuario operador-secretaria
+        // if($acceso == 3 || $acceso == 1){//usuario operador-secretaria
             $this->load->view('encabezado');
             $this->load->view('fichapacientes');
-        }else { //profesional           
-            $this->load->view('encabezado');
-            $this->load->view('main');
-        }
-
+    
+    }
+    function agenda(){        
+        $this->load->view('encabezado');
+        $this->load->view('agenda');
     }
     function get_turnos_main(){
          $usuario = $this->session->userdata('usuario')->username;
