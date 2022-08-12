@@ -119,8 +119,10 @@ class Histo extends CI_Controller {
     function abm_histo($clave)
 	{           
             $data =  $this->session->userdata($clave); 
-            $data["idProfesional"] = 0;
+            $data["prof"] = 0;
             $data["idTrat"] = 0;
+            $data["descrip"] = '';
+
             
             $this->load->view('encabezado');
             $this->load->view('histoABM',$data);               

@@ -49,7 +49,7 @@ class Fichapacientes_model extends CI_Model{
 	return $query->row();  
     }
     
-        public function get_Pacientes()
+    public function get_Pacientes()
     {
 		
         $this->db->select("a.id as idPaciente, 
@@ -176,9 +176,74 @@ class Fichapacientes_model extends CI_Model{
 
         return $tratamientos;
     }	
-    public function rate_paciente($update,$id)
-    {
-      $this->db->where('id', $id);    
-      $this->db->update('paciente', $update); 
-    }   
+    public function eliminar_histo($idHisto){
+        //ELIMINAR FOTOS
+        $targetFileFoto = '/histocli/resources/fotos/';
+        $targetFileFoto = $_SERVER['DOCUMENT_ROOT'] . $targetFileFoto;
+        $targetFileThumb = '/histocli/resources/fotos/thumbnail/';
+        $targetFileThumb = $_SERVER['DOCUMENT_ROOT'] . $targetFileThumb;
+
+        $query = $this->db->query("select nombre from fotos where id_histo = ".$idHisto);
+        $fotos = $query->result();
+
+        foreach($fotos as $foto){
+            if (file_exists($targetFileFoto . $foto->nombre)) 
+                unlink($targetFileFoto . $foto->nombre);                     
+            if (file_exists($targetFileThumb . $foto->nombre)) 
+                unlink($targetFileThumb . $foto->nombre);                                   
+        };
+        $this->db->where('id_histo',$idHisto);
+        $this->db->delete('fotos');
+        // --------------------------------
+
+        $this->db->where('id',$idHisto);
+        $this->db->delete('histo');
+
+        if ($this->db->_error_message())
+         return array('valido'=>false);
+
+    }
+    public function eliminar_paciente($idPaciente){
+
+        //eliminar historia clinica y sus fotos
+        $query = $this->db->query("select id from histo where id_paciente = ".$idPaciente);
+        $histo = $query->result();
+
+        foreach($histo as $valor){
+            $this->eliminar_histo($valor->id);              
+        };
+
+        $this->db->where('id_paciente',$idPaciente);
+        $this->db->delete('anamnesis');
+        if ($this->db->_error_message()) 
+            return array('valido'=>false);
+
+        $this->db->where('id_paciente',$idPaciente);
+        $this->db->delete('medidas');
+        if ($this->db->_error_message()) 
+        return array('valido'=>false);
+
+        $this->db->where('id_paciente',$idPaciente);
+        $this->db->delete('turno');
+        if ($this->db->_error_message()) 
+        return array('valido'=>false);
+
+        $this->db->where('id_paciente',$idPaciente);
+        $this->db->delete('trat_paciente');
+        if ($this->db->_error_message()) 
+        return array('valido'=>false);        
+
+        $this->db->where('id',$idPaciente);
+        $this->db->delete('paciente');
+
+        if ($this->db->_error_message()) {
+         return array('valido'=>false);
+        } else if (!$this->db->affected_rows()) {
+            return array('valido'=>false);
+        } else {
+            return array('valido'=>true);
+        }
+
+    }
+ 
 }

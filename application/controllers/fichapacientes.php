@@ -7,7 +7,7 @@ class Fichapacientes extends CI_Controller {
 		parent::__construct();		
 		$this->load->library('session');				
 		$this->load->helper('url');
-                $this->load->model('Fichapacientes_model');
+      $this->load->model('Fichapacientes_model');
 		
 		$user_logged = $this->session->userdata("usuario");
 		if (isset($user_logged) and $user_logged!='') {							
@@ -19,8 +19,10 @@ class Fichapacientes extends CI_Controller {
  
      function index()
 	{
+      $data["acceso"] = $this->session->userdata('usuario')->acceso;
+
 		$this->load->view('encabezado');
-		$this->load->view('fichapacientes');
+		$this->load->view('fichapacientes',$data);
                
     }
     
@@ -44,13 +46,6 @@ class Fichapacientes extends CI_Controller {
        // print_r($amex);        
         //var_dump($amex);
         //exit;		
-     }
-     function ratePaciente(){
-        $idPaciente = $this->input->post('paciente');  
-        $data['ranking'] = $this->input->post('rank'); 
-        
-        $resultado = $this->Fichapacientes_model->rate_paciente($data,$idPaciente);  
-        echo json_encode($resultado);
      }
 
   function load_filiatorio($idPaciente)
@@ -89,6 +84,9 @@ class Fichapacientes extends CI_Controller {
         $this->load->view('encabezado');
         $this->load->view('medidas',$data);               
      }      
-        
+   function eliminar_paciente($idPaciente){
+      $resultado = $this->Fichapacientes_model->eliminar_paciente($idPaciente); 
+      return json_encode($resultado);
+  }
 }
 ?>

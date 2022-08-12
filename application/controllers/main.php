@@ -18,9 +18,10 @@ class Main extends CI_Controller {
 		
     }
     function index(){
-  
+        $data["acceso"] = $this->session->userdata('usuario')->acceso;
+
         $this->load->view('encabezado');
-        $this->load->view('fichapacientes');
+        $this->load->view('fichapacientes',$data);
                 
     }
     function agenda(){        

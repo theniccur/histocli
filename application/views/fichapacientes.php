@@ -12,9 +12,25 @@
         var paciente = 0;
         var pacienteNombre = "";
         var urlBase = "<?php echo base_url(); ?>"; 
-        
+        var accesoUsuario = "<?php echo $acceso; ?>"; 
+        var botonera = '';
         $(document).ready(function() {	
-           
+            if(accesoUsuario==4){
+                botonera = '<div class= "row">\n\
+                                    <div class="col-lg-11 col-sm-11 col-xs-12">\n\
+                                        <button type="button" class="historia btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Historia clínica"><i class="fa fa-hospital-o fa-lg" style="color:#286090"></i></button>\n\
+                                        <button type="button" class="tratamientos btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Turnos"><i class="fa fa-medkit fa-lg" style="color:#286090"></i></button>\n\
+                                        </div>\n\
+                                </div>'
+            }else botonera = '<div class= "row">\n\
+                                    <div class="col-lg-11 col-sm-11 col-xs-12">\n\
+                                        <button type="button" class="historia btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Historia clínica"><i class="fa fa-hospital-o fa-lg" style="color:#286090"></i></button>\n\
+                                        <button type="button" class="tratamientos btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Turnos"><i class="fa fa-medkit fa-lg" style="color:#286090"></i></button>\n\
+                                        <button type="button" class="btn-eliminar btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Eliminar paciente"><i class="fa fa-trash-o fa-lg" style="color:red"></i></button>\n\
+                                        </div>\n\
+                                </div>';
+
+
 
             $('#altas').on('click', function(){
                 var url = "<?php echo base_url().'fichapacientes/new_filiatorio';?>";
@@ -57,12 +73,7 @@
                         data: null,
                         width: 90,
                         className: "center",
-                        defaultContent: '<div class= "row">\n\
-                                    <div class="col-lg-11 col-sm-11 col-xs-12">\n\
-                                        <button type="button" class="historia btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Historia clínica"><i class="fa fa-hospital-o fa-lg" style="color:#286090"></i></button>\n\
-                                        <button type="button" class="tratamientos btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Turnos"><i class="fa fa-medkit fa-lg" style="color:#286090"></i></button>\n\
-                                    </div>\n\
-                                </div>'
+                        defaultContent: botonera
                     }
                 ],
                 "columnDefs": [
@@ -73,7 +84,61 @@
                     }
                 ]
             }) ;
-            
+            $('#pacientes tbody').on( 'click', 'button.btn-eliminar', function (e) {
+                var tr = $(this).closest('tr');
+                var row = table.row(tr);
+                idPaciente = row.data().idPaciente;
+                BootstrapDialog.show({
+                 type: BootstrapDialog.TYPE_WARNING,
+                 title: '¡Atenci&oacute;n!',
+                 message: "El paciente puede contener historias clínicas, si se elimina se perderan todos sus datos. ¿Confirma eliminar el paciente seleccionado?",
+                 draggable: true,								
+                 buttons: [{
+                         label: 'Si',
+                         action: function(dialogRef){   
+                             var url = urlBase + "fichapacientes/eliminar_paciente/"+idPaciente;                                                     
+                             $.ajax({
+                                 type: "DELETE",
+                                 dataType: "json",
+                                 url: url,
+                                 error: function(err){
+                                     if(err.status == 200){
+                                        console.log('hay error1');
+                                     }else{
+                                        console.log('hay error2');
+                                     } 
+                                     console.log(err); 
+                                     location.reload();
+                                 },                          
+                                 success:  function (data) {
+                                     if(!data.valido){
+                                         BootstrapDialog.show({
+                                             type: BootstrapDialog.TYPE_DANGER,
+                                             title: 'Error!!',
+                                             message: 'No se pudo eliminar el paciente',
+                                             draggable: true,								
+                                             buttons: [{
+                                                     label: 'Ok',
+                                                     action: function(dialogRef){dialogRef.close();}
+                                                 }]
+                                         });  
+                                     }else{                                                                   
+                                         location.reload();
+                                     }                                                            
+                                 }
+                             });
+                             dialogRef.close();
+                         }
+                     },
+                     {
+                         label: 'No',
+                         action: function(dialogRef){dialogRef.close();}
+                     }
+                 ]
+             });
+        
+         }); 
+
              $('#pacientes tbody').on('click', 'td.details-control', function () {
                 var tr = $(this).closest('tr');
                 var tdi = tr.find("i.glyphicon");

@@ -57,17 +57,7 @@
 	<!-- Latest compiled and minified JavaScript -->
 	<script src="<?=base_url();?>js/bootstrap-select-1.12.4/js/bootstrap-select.js"></script>
 
-        <!--
-        <script>
-            $(function(){
-                $.ajaxSetup ({
-                    cache: false
-                });
-                theme = getTheme();
-            })
-        </script>
-		-->
-
+    
 </head>
 <style>
 	body {background-image: url("<?=base_url();?>img/bg_body.jpg");
@@ -99,9 +89,7 @@
 						<li class="hidden">
 							<a href="#page-top"></a>
 						</li>
-						<li class="page-scroll dropdown-user">
-							<a href="#portfolio"><i class="fa fa-user fa-fw"></i>Niccur</a>
-						</li>
+
 						<li class="page-scroll">
 							<a href="<?=base_url();?>login/logout"><i class="fa fa-sign-out fa-fw"></i>Logout</a>
 						</li>
