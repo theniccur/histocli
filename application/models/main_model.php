@@ -68,7 +68,7 @@ class main_model extends CI_Model{
         $this->db->from("usuarioprofs a");
         $this->db->where("username = '".$username."'");
         $query = $this->db->get();
-	return $query->row();    
+	    return $query->num_rows();    
     }
         
     public function eliminar_turno($idTurno){

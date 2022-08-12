@@ -7,8 +7,8 @@ class Main extends CI_Controller {
 		parent::__construct();		
 		$this->load->library('session');				
 		$this->load->helper('url');
-                $this->load->model('main_model');
-                $this->load->model('Tratamientos_model');
+        $this->load->model('main_model');
+        $this->load->model('Tratamientos_model');
 		
 		$user_logged = $this->session->userdata("usuario");
 		if (isset($user_logged) and $user_logged!='') {							
@@ -18,12 +18,10 @@ class Main extends CI_Controller {
 		
     }
     function index(){
-        // $acceso =  $this->session->userdata('usuario')->acceso; 	    
-
-        // if($acceso == 3 || $acceso == 1){//usuario operador-secretaria
-            $this->load->view('encabezado');
-            $this->load->view('fichapacientes');
-    
+  
+        $this->load->view('encabezado');
+        $this->load->view('fichapacientes');
+                
     }
     function agenda(){        
         $this->load->view('encabezado');

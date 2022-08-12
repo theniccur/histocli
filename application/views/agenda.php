@@ -193,7 +193,7 @@
                         }
                     });               
                 //cargar la lista de profesinales
-                $("#profSelect").append('<option value='+0+'>' + "Todos" + '</option>');
+                $("#profSelect").append('<option value='+0+'>' + "Seleccionar..." + '</option>');
                 $.each(profesionales,function(key, value){
                     if(value.idProf==idProfSelectSession){
                         $("#profSelect").append('<option value=' + value.idProf + ' selected>' + value.nombre + '</option>');

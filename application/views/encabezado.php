@@ -89,7 +89,7 @@
 						<span class="icon-bar"></span>
 					</button>
 					<a class="navbar-brand" href="#">
-						<img src="<?=base_url();?>img/logo_brand.png" class="logo_brand" alt="">
+						<img src="<?=base_url();?>img/logo.png" class="logo_brand" alt="">
 					</a>
 				</div>
             <!-- Collect the nav links, forms, and other content for toggling -->
@@ -109,8 +109,10 @@
 					<!-- EL MENU -->
 					<ul class="nav navbar-nav">
 						<li><a href="<?=base_url();?>fichapacientes"><i class="fa fa-archive fa-fw"></i>Pacientes</a>						</li>
-						<li><a href="<?=base_url();?>calendar"><i class="fa fa-calendar fa-fw"></i>Agenda</a></li>
-						<li><a href="<?=base_url();?>intervenciones"><i class="fa fa-stethoscope fa-fw"></i>Intervenciones</a></li>
+						<li><a href="<?=base_url();?>main/agenda"><i class="fa fa-calendar-plus-o fa-fw"></i>Agenda de turnos</a>						</li>
+
+						<!--<li><a href="<?=base_url();?>calendar"><i class="fa fa-calendar fa-fw"></i>Agenda</a></li> -->
+						<!-- <li><a href="<?=base_url();?>intervenciones"><i class="fa fa-stethoscope fa-fw"></i>Intervenciones</a></li> -->
 					</ul>
 				</div>         
 			</div>

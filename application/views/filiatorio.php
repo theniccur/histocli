@@ -226,7 +226,7 @@
                                                     },
                                             onhide: function(dialogRefh){
                                                 //window.location = urlBase+'fichapacientes';
-                                                window.history.back();
+                                                location.replace(document.referrer); //haciendo así hace el back con el refresco de la pantalla
                                             },
                                             type: BootstrapDialog.TYPE_SUCCESS,
                                             title: 'Informaci&oacute;n',

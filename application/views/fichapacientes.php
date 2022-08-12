@@ -14,6 +14,8 @@
         var urlBase = "<?php echo base_url(); ?>"; 
         
         $(document).ready(function() {	
+           
+
             $('#altas').on('click', function(){
                 var url = "<?php echo base_url().'fichapacientes/new_filiatorio';?>";
                 $(location).attr('href',url); 
@@ -55,7 +57,7 @@
                         data: null,
                         width: 90,
                         className: "center",
-                defaultContent: '<div class= "row">\n\
+                        defaultContent: '<div class= "row">\n\
                                     <div class="col-lg-11 col-sm-11 col-xs-12">\n\
                                         <button type="button" class="historia btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Historia clínica"><i class="fa fa-hospital-o fa-lg" style="color:#286090"></i></button>\n\
                                         <button type="button" class="tratamientos btn btn-outline col-lg-4 col-sm-4 col-xs-4" data-toggle="tooltip" title="Turnos"><i class="fa fa-medkit fa-lg" style="color:#286090"></i></button>\n\
@@ -114,13 +116,13 @@
                 if(d.notas){
                     retorno = retorno + '<div class="panel-body">'+d.notas+'</div>';          
                 }  
-                retorno = retorno + '<div class="panel-footer">\n\
-                                        <div class="btn-group btn-group-justified btn-group-md">\n\
-                                            <div class="btn-group"><button type="button" class="btn btn-success btn-datos">Datos</button></div>\n\
-                                            <div class="btn-group"><button type="button" class="btn btn-success btn-anamnesis">Anamnesis</button></div>\n\
-                                            <div class="btn-group"><button type="button" class="btn btn-success btn-medidas">Medidas</button></div>\n\
-                                        </div>\n\
-                                    </div>';                
+                    retorno = retorno + '<div class="panel-footer">\n\
+                                            <div class="btn-group btn-group-justified btn-group-md">\n\
+                                                <div class="btn-group"><button type="button" class="btn btn-success btn-datos">Datos</button></div>\n\
+                                                <div class="btn-group"><button type="button" class="btn btn-success btn-anamnesis">Anamnesis</button></div>\n\
+                                                <div class="btn-group"><button type="button" class="btn btn-success btn-medidas">Medidas</button></div>\n\
+                                            </div>\n\
+                                        </div>';              
                 return retorno+'</div>';             
                 
            }            
@@ -213,7 +215,7 @@
                                         <th>Nombre</th>
                                         <th>Apellido</th>
                                         <th>Tel&eacute;fono</th>
-                                        <th>operaciones</th>
+                                        <th></th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
