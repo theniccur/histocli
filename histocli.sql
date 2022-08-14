@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 07-08-2022 a las 05:33:55
+-- Tiempo de generación: 14-08-2022 a las 02:27:45
 -- Versión del servidor: 10.1.38-MariaDB
 -- Versión de PHP: 5.6.40
 
@@ -27,8 +27,6 @@ SET time_zone = "+00:00";
 --
 -- Estructura de tabla para la tabla `agenda`
 --
-create database histocli;
-use histocli;
 
 CREATE TABLE `agenda` (
   `id` int(20) NOT NULL,
@@ -97,14 +95,10 @@ INSERT INTO `anamnesis` (`id`, `id_paciente`, `patologicos`, `rm`, `fisica`, `al
 (2, 17, 'rossseaigm', 'exacto', 2, 'vegana vvlkuygfkif', 1, 0, '', '', '', NULL),
 (4, 18, 'patapataaaa', '', 2, 'p8y6fp98fZS', 1, 0, '8', 'al agua', '', NULL),
 (5, 1, 'vejez milenaria', 'ninguno', 0, 'eces', 0, 2, '', '', '', NULL),
-(6, 14, 'cosme', '', 0, 'carnivoro', 1, 3, '8', '', '', NULL),
-(7, 15, 'lalala patologico', '', 3, '', 0, 1, '', '', '', 0),
 (12, 13, '', '', 1, 'wewewe', 0, 0, '', '', '', NULL),
 (13, 21, '', '', 2, '', NULL, NULL, '', '', '', NULL),
-(14, 19, '', '', NULL, ';jh;iujh', NULL, 0, '', '', '', NULL),
 (15, 22, '', '', NULL, '', NULL, 1, '', '', '', NULL),
 (16, 23, '', '', NULL, '', 1, NULL, '', '', '', NULL),
-(17, 25, '', '', 2, '', 0, 2, '', '', '', 0),
 (18, 24, 'no bebe cerveza', '', NULL, '', 1, 3, '', '', '', 2),
 (19, 26, '', 'nose', 2, 'boludeses', 0, 2, '', 'piel', '', 3);
 
@@ -127,9 +121,10 @@ CREATE TABLE `ci_sessions` (
 --
 
 INSERT INTO `ci_sessions` (`session_id`, `ip_address`, `user_agent`, `last_activity`, `user_data`) VALUES
-('2f97d7e9352dc1950049bba86ef716e2', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1659813085, 'a:7:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:4:\"juli\";s:5:\"clave\";s:40:\"d476eeb564dbef8050c9671ba0ed109f1b0ff34e\";s:6:\"acceso\";s:1:\"1\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"JULIETA\";s:8:\"apellido\";s:9:\"BENVENUTO\";}i:444520;a:9:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:6:\"idTrat\";s:2:\"34\";s:5:\"turno\";s:19:\"2022-08-09 15:12:00\";s:7:\"descrip\";s:7:\"bla bla\";s:4:\"prof\";s:1:\"1\";s:6:\"action\";s:7:\"asignar\";s:5:\"clave\";i:444520;}i:634400;a:9:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:5:\"Cosme\";s:8:\"apellido\";s:8:\"Fulanito\";s:6:\"idTrat\";s:2:\"34\";s:5:\"turno\";s:19:\"2022-08-09 15:12:00\";s:7:\"descrip\";s:7:\"bla bla\";s:4:\"prof\";s:1:\"1\";s:6:\"action\";s:7:\"asignar\";s:5:\"clave\";i:634400;}i:253937;a:3:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:14:\"Cosme Fulanito\";s:5:\"clave\";i:253937;}i:491913;a:3:{s:10:\"idPaciente\";s:2:\"14\";s:6:\"nombre\";s:14:\"Cosme Fulanito\";s:5:\"clave\";i:491913;}i:993256;a:7:{s:10:\"idPaciente\";s:2:\"18\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:6:\"action\";b:0;s:5:\"clave\";i:993256;}}'),
-('b0169f6bcb715cd5478ac4b371db8b53', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1659841159, 'a:2:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"niccur\";s:5:\"clave\";s:40:\"f677a89b2e90b5f0b311db219e021c55470964e0\";s:6:\"acceso\";s:1:\"3\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"Nicolas\";s:8:\"apellido\";s:6:\"Nieves\";}}'),
-('f3579575321b8426cdc579f9d99a9ec4', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1659841079, 'a:2:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"niccur\";s:5:\"clave\";s:40:\"f677a89b2e90b5f0b311db219e021c55470964e0\";s:6:\"acceso\";s:1:\"3\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:7:\"Nicolas\";s:8:\"apellido\";s:6:\"Nieves\";}}');
+('421fbeeec85435bcb9a9040f95b7de52', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1660436819, ''),
+('5a6871c01ee53136526e0cf085ae5163', '192.168.0.8', 'Mozilla/5.0 (Linux; Android 11; SAMSUNG SM-T220) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/17.0 Chrome/96.0.', 1660344510, 'a:4:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"romina\";s:5:\"clave\";s:40:\"62ff595c229d4dd34c3e065cb742fa802b949944\";s:6:\"acceso\";s:1:\"4\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:6:\"Romina\";s:8:\"apellido\";s:8:\"Delfabro\";}i:55695;a:7:{s:10:\"idPaciente\";s:1:\"1\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:6:\"action\";b:0;s:5:\"clave\";i:55695;}i:881012;a:7:{s:10:\"idPaciente\";s:1:\"1\";s:6:\"nombre\";s:12:\"Mirta chiqui\";s:8:\"apellido\";s:7:\"Legrand\";s:4:\"modo\";b:0;s:7:\"idHisto\";s:2:\"18\";s:6:\"action\";b:0;s:5:\"clave\";i:881012;}}'),
+('5ab30efd24abf1d6fa118e7350f114bf', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1660436819, ''),
+('7ecf33ede0ff46a019d0b3c892414b7e', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1660343828, 'a:2:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"romina\";s:5:\"clave\";s:40:\"62ff595c229d4dd34c3e065cb742fa802b949944\";s:6:\"acceso\";s:1:\"4\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:6:\"Romina\";s:8:\"apellido\";s:8:\"Delfabro\";}}');
 
 -- --------------------------------------------------------
 
@@ -292,14 +287,6 @@ CREATE TABLE `fotos` (
 --
 
 INSERT INTO `fotos` (`id`, `id_paciente`, `id_histo`, `nombre`) VALUES
-(49, 14, 139, 'IMG_20220221_090129.jpg'),
-(48, 14, 139, 'DNI NICO.jpg'),
-(45, 14, 138, 'IMG_20220228_120422.jpg'),
-(41, 14, 138, 'IMG_20211219_204502.jpg'),
-(42, 14, 138, 'IMG_20211205_094801.jpg'),
-(43, 14, 138, 'IMG_20220228_120213.jpg'),
-(53, 14, 140, '1658959247591435144686171545090.jpg'),
-(52, 14, 140, 'IMG_20220221_082248.jpg'),
 (54, 24, 110, '16589603316683940738324367393691.jpg'),
 (55, 24, 110, '16589603775334639013038794792487.jpg'),
 (58, 24, 142, '16589784071584280832713961982462.jpg'),
@@ -307,7 +294,7 @@ INSERT INTO `fotos` (`id`, `id_paciente`, `id_histo`, `nombre`) VALUES
 (59, 17, 123, 'Captura de pantalla 2022-04-22 183849.png'),
 (65, 17, 149, 'IMG_20220228_120417.jpg'),
 (64, 17, 149, 'IMG_20220228_120423.jpg'),
-(66, 15, 152, 'IMG_20220105_163607.jpg');
+(70, 24, 142, '1660344326172448330473087990876.jpg');
 
 -- --------------------------------------------------------
 
@@ -337,29 +324,15 @@ CREATE TABLE `histo` (
 INSERT INTO `histo` (`id`, `id_turno`, `id_profesional`, `tratamiento`, `tags`, `fecha`, `id_paciente`, `costo`, `moneda`, `medicacion`, `diagnostico`, `descrip_intervencion`) VALUES
 (37, NULL, 7, 'mmm', NULL, '2022-07-09', 2, '0.00', 0, 'cocaina', '', 'mmmm'),
 (18, NULL, 1, '', NULL, '0000-00-00', 1, '0.00', 0, '', '', 'Mirta intervencion'),
-(27, NULL, 0, '', NULL, '2022-06-29', 15, '0.00', 0, '', '', 'ccddcd'),
-(138, NULL, 6, 'wqwqjjj', NULL, '2022-07-27', 14, '0.00', 0, '', '', 'qqwqqwq'),
-(139, NULL, 1, '', NULL, '2022-07-27', 14, '0.00', 0, '', '', 'nnnnn'),
 (123, NULL, 1, '', NULL, '2022-07-23', 17, '0.00', 0, '', '', 'no guardar foto x duplicidad'),
 (118, NULL, 3, '', NULL, '2022-07-22', 17, '0.00', 0, '', '', 'nnn'),
-(126, NULL, 6, '', NULL, '2022-07-26', 15, '0.00', 0, '', '', 'ccaca'),
-(124, NULL, 3, '', NULL, '2022-07-26', 15, '0.00', 0, '', '', 'prueba'),
-(125, NULL, 3, 'sss', NULL, '2022-07-26', 15, '0.00', 0, '', '', 'prueba'),
 (110, NULL, 1, '', NULL, '2022-07-20', 24, '0.00', 0, '', '', 'ljljlknlkn'),
-(39, NULL, 1, 'rostro', NULL, '2022-07-09', 25, '0.00', 0, '', '', 'botox'),
-(127, NULL, 3, '', NULL, '2022-07-26', 15, '0.00', 0, '', '', 'jjjjjjj'),
-(128, NULL, 1, '', NULL, '2022-07-26', 15, '0.00', 0, '', '', 'hhhhhhh'),
-(129, NULL, 7, 'dup', NULL, '2022-07-26', 15, '0.00', 0, '', '', 'tttttttttttttttttt'),
-(140, NULL, 1, '', NULL, '2022-07-27', 14, '0.00', 0, 'ssasasa', '', 'tres'),
 (141, NULL, 3, '', NULL, '2022-07-27', 13, '0.00', 0, 'Crema', '', 'Botox like'),
 (142, NULL, 1, '', NULL, '2022-07-28', 24, '0.00', 0, '', '', 'Gffff'),
-(152, NULL, 1, '', NULL, '2022-08-05', 15, '0.00', 0, '', '', 'hola2'),
 (150, NULL, 1, '', NULL, '2022-08-04', 16, '0.00', 0, '', '', 'demogorgon'),
 (151, NULL, 1, '', NULL, '2022-08-05', 26, '0.00', 0, '', '', 'Relleno labios'),
 (148, NULL, 3, 'desde turnos', NULL, '2022-08-01', 17, '0.00', 0, '', '', 'ddddddd \nkkkkkkkm   jvjhjhjhvhjvhjvjh\njhv'),
 (149, NULL, 7, 'esde turno', NULL, '2022-08-01', 17, '0.00', 0, '', '', 'lggffff'),
-(76, NULL, 1, '', NULL, '2022-07-18', 20, '0.00', 0, '', '', 'tt'),
-(77, NULL, 3, '', NULL, '2022-07-18', 20, '0.00', 0, '', '', 'ssss'),
 (78, NULL, 3, '', NULL, '2022-07-18', 4, '0.00', 0, 'mas papa', 'papa', 'aguante leaim'),
 (79, NULL, 1, 'lalala', NULL, '2022-07-18', 18, '0.00', 0, '', 'faah', 'prueba con pirulo'),
 (83, NULL, 3, '', NULL, '2022-07-18', 18, '0.00', 0, '', '', 'sin fotos'),
@@ -369,9 +342,6 @@ INSERT INTO `histo` (`id`, `id_turno`, `id_profesional`, `tratamiento`, `tags`, 
 (89, NULL, 6, '', NULL, '2022-07-18', 1, '0.00', 0, '', '', 'mmmmmm'),
 (90, NULL, 7, '', NULL, '2022-07-18', 1, '0.00', 0, '', '', 'llll'),
 (98, NULL, 1, '', NULL, '2022-07-19', 22, '0.00', 0, '', 'ddddd', 'eeeeee'),
-(93, NULL, 3, '', NULL, '2022-07-19', 19, '0.00', 0, '', '', 'qqqqqq'),
-(94, NULL, 7, '', NULL, '2022-07-19', 19, '0.00', 0, '', '', 'ssaqq2'),
-(95, NULL, 7, '', NULL, '2022-07-19', 19, '0.00', 0, '', '', 'aaaffiiuuu'),
 (96, NULL, 7, '', NULL, '2022-07-19', 3, '0.00', 0, 'chimuelo', '', 'belerofonte'),
 (99, NULL, 6, '', NULL, '2022-07-19', 22, '0.00', 0, 'sin foto', '', 'weewewdewd'),
 (101, NULL, 3, '', NULL, '2022-07-19', 22, '0.00', 0, '', '', 'foto erase'),
@@ -465,8 +435,6 @@ CREATE TABLE `medidas` (
 INSERT INTO `medidas` (`id`, `id_paciente`, `fecha`, `brazo`, `busto`, `cintura`, `cadera_alta`, `cadera_baja`, `gluteos`, `muslo_superior`, `muslo_inferior`, `rodilla`, `pantorrilla`, `tobillo`) VALUES
 (6, 2, '2015-08-27', '56.00', NULL, NULL, '66.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (7, 1, '2015-08-28', NULL, NULL, '80.00', '56.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(10, 15, '2018-09-03', '88.00', '80.00', '7.00', NULL, '88.00', NULL, NULL, NULL, NULL, NULL, NULL),
-(12, 14, '2018-09-03', '10.00', '50.00', '45.00', '45.00', '7.00', NULL, NULL, NULL, NULL, '7.00', '8.00'),
 (13, 13, '2022-06-08', '99.00', NULL, '88.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (14, 21, '2022-06-08', NULL, '99.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (15, 21, '2022-06-09', '88.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
@@ -477,8 +445,6 @@ INSERT INTO `medidas` (`id`, `id_paciente`, `fecha`, `brazo`, `busto`, `cintura`
 (20, 0, '2022-06-18', '7.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (21, 0, '2022-06-18', '8.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (22, 0, '2022-06-18', NULL, NULL, '8.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(23, 14, '2022-06-18', '8.00', '110.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(24, 14, '2022-06-18', NULL, '90.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '8.00', NULL),
 (28, 13, '2022-06-19', '100.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (29, 4, '2022-07-09', NULL, NULL, NULL, '44.00', '88.00', NULL, NULL, NULL, NULL, NULL, NULL);
 
@@ -602,19 +568,15 @@ INSERT INTO `paciente` (`id`, `nombre`, `apellido`, `fecha_nac`, `edad`, `ocupac
 (2, 'Susana golfa', 'Gimenes', NULL, 75, 'conductora TV', 2, 'cucha cucha ', '1429', 'F', '11-5895-5441', '4743-98206', 'holasusana@hotmail.com', NULL, NULL, 2, 'Susana Education includes a BA in psychology from Colorado State University in 1999. She also completed \'The Art of the Cold Call.\' Nancy is a member of Toastmasters niccures.', '2015-01-01 00:00:00', 1, NULL, NULL),
 (3, 'Robelfo', 'Chilli', NULL, 50, 'programador', 1, NULL, NULL, 'M', '156-8596-6541', '4747-1245', NULL, NULL, NULL, NULL, 'Robelfo has a BS degree in chemistry from Boston College (1984). She has also completed a certificate program in food retailing management. Janet was hired as a sales associate in 1991 and promoted to sales representative in February 1992.', '2015-01-01 00:00:00', 1, NULL, NULL),
 (4, 'Liam', 'Neeson', NULL, 56, 'actor principal ', 0, 'cucha cucha 1234', '', 'F', '11-2345-4532', '112', '', NULL, NULL, 14, 'De la saga Taken3 masomenos', '2015-01-01 00:00:00', 4, NULL, NULL),
-(14, 'Cosme', 'Fulanito', '1960-06-10', 1, 'jefe', 7, 'egfveefo', '', 'M', '', '', '', 'OSDE 310', '1-5454-5454887-6', NULL, 'habia una vez\ntruz..i\nlala', '2015-02-12 00:00:00', 2, 2333358, NULL),
 (13, 'Nicolas', 'Nieves', NULL, 41, 'Programador', 1, '', '', 'M', '', '', '', NULL, NULL, NULL, 'holaaaa mundo!', '2015-01-01 00:00:00', NULL, NULL, NULL),
-(15, 'John', 'Doe', '1969-04-15', 29, 'paja', 0, 'cucha chuchau', '', 'M', '15-5123-4567', '4235-5987', '', NULL, NULL, NULL, 'fulano de ejemplo nada.', '2015-01-01 00:00:00', 3, NULL, NULL),
 (17, 'Jessica', 'Fulana', '2022-07-01', 29, 'golfa', 1, 'kufjytfa', '667788', 'F', '', '2332222', '', 'OSDE 210', '2-55448-6878-0', NULL, 'hola mundo ejemplo de update.m', '2015-05-01 00:00:00', 3, 35778887, NULL),
 (18, 'Juan', 'Pirulo', '1980-11-14', 28, 'paja', 3, 'oo', '', 'M', '', '', '', NULL, NULL, NULL, 'Este tipo Juan es un jodido.', '2015-07-17 00:00:00', 3, NULL, NULL),
-(19, 'prueba', 'nueva', NULL, 0, 'jhgjyg', 0, '', '', 'F', '', '', '', NULL, NULL, NULL, '', '2018-09-13 00:00:00', NULL, NULL, NULL),
-(20, 'prueba 1', 'vieja', '2018-09-27', 0, '', 0, '', '', 'M', '', '', '', NULL, NULL, NULL, '', '2018-09-14 00:00:00', NULL, NULL, NULL),
 (21, 'Nico', 'niccur', NULL, 0, '', 0, '', '', 'M', '', '', '', NULL, NULL, NULL, '', '2022-06-08 00:00:00', NULL, NULL, NULL),
 (22, 'mr. Bean', 'Bean', NULL, 0, '', 0, '', '', '', '', '', '', NULL, NULL, NULL, '', '2022-06-09 00:00:00', NULL, NULL, NULL),
 (23, 'MR. Culo', 'Marron', NULL, 0, 'nada', 0, 'cucha cucha 123', '', '', '', '', '', NULL, NULL, NULL, 'tipo que nada', '2022-06-18 00:00:00', NULL, NULL, NULL),
 (24, 'homero', 'chino', NULL, 32, '', 0, '', '', 'M', '', '', '', '', '', NULL, 'homero chino no toma cerveza.', '2022-06-24 00:00:00', NULL, 23333555, NULL),
-(25, 'Paula', 'Palla', NULL, 47, 'PODER JUDICIAL', 2, '', '', 'F', '', '', '', 'SWISS MEDICAL', '455-8552-6', NULL, 'Prima de Nico', '2022-07-09 00:00:00', NULL, 22568044, NULL),
-(26, 'Julieta', 'Benvenuto', '1982-12-20', 39, 'Medica', 2, 'Adolfo bellocq', '163', 'F', '1567429227', '1567429227', 'Julibenvenuto@hotmail.com', 'Osde 210', '6134695908', NULL, 'Recomendacion hermana', '2022-07-27 00:00:00', NULL, 29732891, NULL);
+(26, 'Julieta', 'Benvenuto', '1982-12-20', 39, 'Medica', 2, 'Adolfo bellocq', '163', 'F', '1567429227', '1567429227', 'Julibenvenuto@hotmail.com', 'Osde 210', '6134695908', NULL, 'Recomendacion hermana', '2022-07-27 00:00:00', NULL, 29732891, NULL),
+(27, 'Barnie', 'Gomez', '1980-01-24', 0, '', 0, '', '', 'M', '', '', '', '', '', NULL, 'borracho', '2022-08-12 00:00:00', NULL, 12345678, NULL);
 
 -- --------------------------------------------------------
 
@@ -701,7 +663,7 @@ CREATE TABLE `profesional` (
 
 INSERT INTO `profesional` (`id`, `nombre`, `apellido`, `email`, `sexo`, `telefono`, `celular`, `tratamiento`, `color`, `id_foto`, `medico`) VALUES
 (1, 'Julieta', 'Benvenuto', NULL, 'F', NULL, NULL, 'Dra.', '#CC5974', NULL, 'S'),
-(6, 'Adriana', 'Carmena', NULL, 'F', NULL, NULL, 'Dra.', '#268EA0', NULL, 'S'),
+(6, 'Romina', 'Delfabro', NULL, 'F', NULL, NULL, 'Dra.', '#268EA0', NULL, 'S'),
 (3, 'Fulano', 'de tal', NULL, 'M', NULL, NULL, NULL, '#B45F04', NULL, 'N'),
 (7, 'Nicolas', 'Nieves', NULL, 'M', NULL, NULL, NULL, '#A0AA7C', NULL, 'N');
 
@@ -790,17 +752,13 @@ CREATE TABLE `trat_paciente` (
 INSERT INTO `trat_paciente` (`id`, `id_paciente`, `id_histo`, `turno`, `descripcion`, `id_profesional`) VALUES
 (2, 17, 1, '2017-09-12 11:30:00', 'modificado    \nplasma y meso    \ncambio a nada   \nagrego soprano                                 ', 3),
 (10, 1, NULL, '2018-09-19 17:30:00', 'efswfweferwgfreg      ', 3),
-(15, 15, NULL, '2022-06-20 18:43:00', 'hola                                    ', 6),
-(16, 14, 150, '2022-06-30 17:19:00', '                                        demogorgon\n                                    ', 1),
 (17, 18, NULL, '2022-06-21 21:31:00', '                                        \n                                    caca', 3),
 (24, 17, 148, '2022-07-28 11:03:00', 'ddddddd \nkkkkkkkm   jvjhjhjhvhjvhjvjh\njhv', 3),
-(25, 15, NULL, '2022-06-12 23:18:00', '    jjj                                    \n                                    ', 6),
-(30, 15, 152, '2022-08-06 18:55:00', '   hola2                                     \n                                    ', 1),
 (31, 13, NULL, '2022-07-07 23:41:00', 'hhhhh         ', 3),
 (32, 26, 151, '2022-07-27 23:49:00', '                                        \n                               Relleno labios', 1),
 (33, 17, 149, '2022-08-18 15:21:00', 'lggffff', 7),
-(34, 14, NULL, '2022-08-09 15:12:00', 'bla bla', 1),
-(35, 17, NULL, '2022-08-31 16:04:00', 'Prueba datos desplegable.', 1);
+(35, 17, NULL, '2022-08-31 16:04:00', 'Prueba datos desplegable.', 6),
+(36, 2, NULL, '2022-08-11 19:47:00', 'lalala', 7);
 
 -- --------------------------------------------------------
 
@@ -867,30 +825,23 @@ INSERT INTO `turno` (`id`, `id_paciente`, `id_profesional`, `start`, `end`, `des
 (21, 2, 7, '2015-09-08 09:30:00', '2015-09-08 10:15:00', 'turno de susana conmigo', 1, 'false', 'true'),
 (22, 3, 1, '2015-09-08 12:15:00', '2015-09-08 12:45:00', 'de juli', 1, 'false', 'true'),
 (23, 1, 6, '2015-09-30 10:30:00', '2015-09-30 11:30:00', 'de adriana', 1, 'false', 'true'),
-(25, 14, 1, '2015-11-18 14:00:00', '2015-11-18 14:15:00', 'sobreturno', 1, 'false', 'true'),
 (28, 2, 1, '2015-11-18 13:30:00', '2015-11-18 13:45:00', 'soprano', 1, 'false', 'true'),
 (29, 13, 1, '2015-11-18 14:00:00', '2015-11-18 14:15:00', 'soprano', 2, 'false', 'true'),
 (88, 18, 7, '2017-07-27 08:15:00', '2017-07-27 09:00:00', 'nevo3', 1, 'false', 'true'),
 (87, 18, 7, '2017-08-03 07:30:00', '2017-08-03 08:15:00', 'meso3', 1, 'false', 'true'),
 (86, 4, 3, '2017-07-20 08:00:00', '2017-07-20 08:30:00', 'iugiug', 1, 'false', 'true'),
 (85, 4, 3, '2017-07-19 07:15:00', '2017-07-19 07:45:00', 'jjjjjg', 1, 'false', 'true'),
-(84, 15, 6, '2017-07-14 07:15:00', '2017-07-14 08:00:00', 'tratas', 1, 'false', 'true'),
 (83, 2, 1, '2017-07-14 10:00:00', '2017-07-14 10:30:00', 'lala', 1, 'false', 'true'),
 (37, 4, 6, '2016-02-25 13:45:00', '2016-02-25 14:30:00', 'dale liam', 1, 'false', 'true'),
 (38, 4, 3, '2016-02-15 07:15:00', '2016-02-15 07:30:00', 'ccacaac', 1, 'false', 'true'),
 (39, 4, 6, '2016-02-15 08:30:00', '2016-02-15 08:45:00', '', 1, 'false', 'true'),
 (40, 4, 1, '2016-02-12 06:30:00', '2016-02-12 07:00:00', 'llll', 1, 'false', 'true'),
 (41, 3, 1, '2016-02-23 07:15:00', '2016-02-23 08:00:00', 'lloihouih', 1, 'false', 'true'),
-(43, 14, 6, '2016-02-18 00:00:00', '2016-02-19 00:00:00', 'lllk', 1, 'false', 'true'),
 (45, 13, 1, '2016-02-15 08:00:00', '2016-02-15 09:00:00', 'otro de nicolas', 1, 'false', 'true'),
-(82, 15, 1, '2016-04-22 09:00:00', '2016-04-22 09:15:00', 'Cola', 1, 'false', 'true'),
 (90, 4, 1, '2018-05-29 09:00:00', '2018-05-29 09:30:00', 'tratamiento pendiente de ejemplo para soprano o lo que fuere', 1, 'false', 'true'),
 (89, 18, 6, '2017-07-19 08:15:00', '2017-07-19 08:45:00', 'iyguygf', 1, 'false', 'true'),
-(81, 15, 1, '2016-04-20 14:00:00', '2016-04-20 14:15:00', 'Hola', 1, 'false', 'true'),
-(80, 15, 1, '2016-04-20 11:00:00', '2016-04-20 11:15:00', 'Ddff', 1, 'false', 'true'),
 (79, 1, 1, '2016-04-20 09:45:00', '2016-04-20 10:00:00', 'Soprano cola 1 2', 1, 'false', 'true'),
 (91, 17, 1, '2018-09-12 08:00:00', '2018-09-12 08:45:00', 'hols', 1, 'false', 'true'),
-(92, 14, 1, '2022-06-14 07:00:00', '2022-06-14 07:30:00', 'm m kkkk', 1, 'false', 'true'),
 (93, 24, 3, '2022-07-12 07:15:00', '2022-07-12 08:00:00', 'lala', 1, 'false', 'true'),
 (94, 2, 6, '2022-07-13 10:30:00', '2022-07-13 11:45:00', 'lll', 1, 'false', 'true'),
 (95, 24, 3, '2022-07-27 08:15:00', '2022-07-27 08:30:00', 'Lalala', 1, 'false', 'true');
@@ -911,7 +862,9 @@ CREATE TABLE `usuarioprofs` (
 --
 
 INSERT INTO `usuarioprofs` (`username`, `id_profesional`) VALUES
-('juli', 1);
+('juli', 1),
+('niccur', 7),
+('romina', 6);
 
 -- --------------------------------------------------------
 
@@ -933,8 +886,10 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`username`, `clave`, `acceso`, `estado`, `nombre`, `apellido`) VALUES
-('niccur', 'f677a89b2e90b5f0b311db219e021c55470964e0', 3, 1, 'Nicolas', 'Nieves'),
-('juli', 'd476eeb564dbef8050c9671ba0ed109f1b0ff34e', 1, 1, 'JULIETA', 'BENVENUTO');
+('niccur', 'f677a89b2e90b5f0b311db219e021c55470964e0', 1, 1, 'Nicolas', 'Nieves'),
+('juli', 'd476eeb564dbef8050c9671ba0ed109f1b0ff34e', 2, 1, 'JULIETA', 'BENVENUTO'),
+('lara', '62ff595c229d4dd34c3e065cb742fa802b949944', 3, 1, 'Lara', 'Gomez'),
+('romina', '62ff595c229d4dd34c3e065cb742fa802b949944', 4, 1, 'Romina', 'Delfabro');
 
 --
 -- Índices para tablas volcadas
@@ -1187,13 +1142,13 @@ ALTER TABLE `estadosturnos`
 -- AUTO_INCREMENT de la tabla `fotos`
 --
 ALTER TABLE `fotos`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
 
 --
 -- AUTO_INCREMENT de la tabla `histo`
 --
 ALTER TABLE `histo`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=153;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=155;
 
 --
 -- AUTO_INCREMENT de la tabla `horarios`
@@ -1235,7 +1190,7 @@ ALTER TABLE `mov_paciente`
 -- AUTO_INCREMENT de la tabla `paciente`
 --
 ALTER TABLE `paciente`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT de la tabla `precios`
@@ -1277,7 +1232,7 @@ ALTER TABLE `tratamiento_det`
 -- AUTO_INCREMENT de la tabla `trat_paciente`
 --
 ALTER TABLE `trat_paciente`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT COMMENT 'asignacion de tratamientos y paquetes de tratamientos a pacientes', AUTO_INCREMENT=36;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT COMMENT 'asignacion de tratamientos y paquetes de tratamientos a pacientes', AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT de la tabla `trat_paciente_inter`
