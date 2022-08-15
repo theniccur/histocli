@@ -88,9 +88,11 @@ class Histo extends CI_Controller {
 
      function load_histo($clave)
 	{   
-            $data =  $this->session->userdata($clave);        
-	
-            $paciente = $this->Fichapacientes_model->get_paciente_data($data["idPaciente"]);          
+            $data =  $this->session->userdata($clave);    
+//echo '<pre>';
+//var_dump($data);
+//exit;
+	        $paciente = $this->Fichapacientes_model->get_paciente_data($data["idPaciente"]);          
             $data["idPaciente"] = $data["idPaciente"];
             $data["paciente"] = $paciente;
      
