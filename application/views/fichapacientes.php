@@ -310,14 +310,15 @@
                     data: histoParam,
                     error: function(err){
                                      if(err.status == 200){
-                                         console.log('no hay error'); 
+                                         console.log('no hay error1'); 
+                                         window.location.href = "<?php echo base_url().'histo/load_histo/';?>";
                                      }else{
                                         console.log('hay error ');
                                         console.log(err);
                                      } 
                                  },  
                     success: function(data){
-                        window.location.href = "<?php echo base_url().'histo/load_histo/';?>"+data.clave_random;
+                        window.location.href = "<?php echo base_url().'histo/load_histo/';?>";
 
                     },
                     dataType: "json"

@@ -192,7 +192,11 @@
                     data: histoParam,
                     error: function(err){
                                      if(err.status == 200){
-                                         console.log('no hay error'); 
+
+                                        if(cod === 1){
+                                            window.location.href = "<?php echo base_url().'histo/abm_histo/';?>";
+                                        }else window.location.href = "<?php echo base_url().'histo/abm_histo_edit/';?>";
+
                                      }else{
                                         console.log('hay error ');
                                         console.log(err);
@@ -200,8 +204,8 @@
                                  },  
                     success: function(data){
                         if(cod === 1){
-                            window.location.href = "<?php echo base_url().'histo/abm_histo/';?>"+data.clave_random;
-                        }else window.location.href = "<?php echo base_url().'histo/abm_histo_edit/';?>"+data.clave_random;
+                            window.location.href = "<?php echo base_url().'histo/abm_histo/';?>";
+                        }else window.location.href = "<?php echo base_url().'histo/abm_histo_edit/';?>";
                     },
                     dataType: "json"
                 });
