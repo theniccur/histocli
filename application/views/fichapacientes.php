@@ -98,7 +98,7 @@
                          action: function(dialogRef){   
                              var url = urlBase + "fichapacientes/eliminar_paciente/"+idPaciente;                                                     
                              $.ajax({
-                                 type: "DELETE",
+                                 type: "POST",
                                  dataType: "json",
                                  url: url,
                                  error: function(err){
@@ -108,10 +108,11 @@
                                         console.log('hay error2');
                                      } 
                                      console.log(err); 
-                                     location.reload();
+                                    location.reload();
                                  },                          
                                  success:  function (data) {
-                                     if(!data.valido){
+                                    console.log(data);
+                                     if(data.valido!=7){
                                          BootstrapDialog.show({
                                              type: BootstrapDialog.TYPE_DANGER,
                                              title: 'Error!!',
@@ -202,18 +203,8 @@
              $.ajax({type: "POST",
                  url: url,
                  data: pacienteArray,
-                 error: function(err){
-                    if(err.status==200){
-                        console.log("no hay error");
-                        console.log(err); 
-                        window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>";
-                    }else{
-                        console.log("si hay error");
-                        console.log(err); 
-                    }
-                 },
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>";
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>"+data.clave_random;
                  },
                  dataType: "json"
              });
@@ -226,18 +217,8 @@
              $.ajax({type: "POST",
                  url: url,
                  data: pacienteArray,
-                 error: function(err){
-                    if(err.status==200){
-                        console.log("no hay error");
-                        console.log(err); 
-                        window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>";
-                    }else{
-                        console.log("si hay error");
-                        console.log(err); 
-                    }
-                 },
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>";
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>"+data.clave_random;
                  },
                  dataType: "json"
              });
@@ -330,15 +311,14 @@
                     data: histoParam,
                     error: function(err){
                                      if(err.status == 200){
-                                         console.log('no hay error1'); 
-                                         window.location.href = "<?php echo base_url().'histo/load_histo/';?>";
+                                         console.log('no hay error'); 
                                      }else{
                                         console.log('hay error ');
                                         console.log(err);
                                      } 
                                  },  
                     success: function(data){
-                        window.location.href = "<?php echo base_url().'histo/load_histo/';?>";
+                        window.location.href = "<?php echo base_url().'histo/load_histo/';?>"+data.clave_random;
 
                     },
                     dataType: "json"

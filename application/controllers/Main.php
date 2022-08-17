@@ -54,16 +54,14 @@ class Main extends CI_Controller {
         $data["username"] = $this->input->post('username');  
         $data["acceso"] = $this->input->post('acceso');  
 
-        $this->session->set_userdata($data);
-
-
-        // $rand = rand(1,1000000);
-        // $data["clave"] = $rand;
+        $rand = rand(1,1000000);
+        $rand = 'X'.$rand;
+        $data["clave"] = $rand;
          
-        // $dataSession[$rand] = $data;
-        // $this->session->set_userdata($dataSession);
+        $dataSession[$rand] = $data;
+        $this->session->set_userdata($dataSession);
 
-        // echo json_encode(array("clave_random"=>$rand));
+        echo json_encode(array("clave_random"=>$rand));
     } 
     function eliminar_turno($idTurno){
         

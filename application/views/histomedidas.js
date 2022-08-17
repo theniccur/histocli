@@ -97,17 +97,7 @@ $('#tablaMedidas tbody').on( 'click', 'button.eliminarMedida', function (e) {
                                                             }else{
                                                                 tableMedidas.ajax.reload(null);
                                                             }                                                            
-                                                        },
-                                                        error: function(err){
-                                                            if(err.status==200){
-                                                                console.log("no hay error");
-                                                                console.log(err); 
-                                                                // tableMedidas.ajax.reload(null);
-                                                            }else{
-                                                                console.log("si hay error");
-                                                                console.log(err); 
-                                                            }
-                                                         }
+                                                        }
                                                 });
                                                 dialogRef.close();
                                             }

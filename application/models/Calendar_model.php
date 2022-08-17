@@ -186,7 +186,7 @@ class Calendar_model extends CI_Model{
         $insert_id = null;
 	$this->db->trans_start();
         $this->db->insert('turno',$data);
-        $insert_id = $this->db->mysql_insert_id()();
+        $insert_id = $this->db->insert_id();
         $this->db->trans_complete();
           
          if($insert_id != null){

@@ -21,18 +21,8 @@
                          url: url,
                          data: arrayPaciente,
                          success: function(data){
-                             window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>";
+                             window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>"+data.clave_random;
                          },
-                         error: function(err){
-                            if(err.status==200){
-                                console.log("no hay error");
-                                console.log(err); 
-                                window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>";
-                            }else{
-                                console.log("si hay error");
-                                console.log(err); 
-                            }
-                        },
                          dataType: "json"
                      });
                  }); 
@@ -190,7 +180,7 @@
                  url: url,
                  data: trat,
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>";
+                     window.location.href = "<?php echo base_url().'tratamientos/asignar/';?>"+data.clave_random;
                  },
                  dataType: "json"
              });
@@ -211,7 +201,7 @@
                  url: url,
                  data: trat,
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'tratamientos/asignar_histo/';?>";
+                     window.location.href = "<?php echo base_url().'tratamientos/asignar_histo/';?>"+data.clave_random;
                  },
                  dataType: "json"
              });

@@ -186,9 +186,8 @@ class Tratamientos_model extends CI_Model{
     }
     
     public function agregar_tratamiento_paciente($data){
-        // $paciente = $data["paciente"];
-        // $idPaciente = $paciente['idPaciente'];
-        $idPaciente = $data["idPaciente"];  
+        $paciente = $data["paciente"];
+        $idPaciente = $paciente['idPaciente'];
         $idProfesional =  $data["profesional"];  
         $descripcion =  $data["descripcion"];        
         $turno =  $data["turno"];
@@ -215,9 +214,7 @@ class Tratamientos_model extends CI_Model{
         $this->db->where('id',$idTrat);
         $this->db->delete('trat_paciente');
 
-        if ($this->db->_error_message()) {
-         return array('valido'=>false);
-        } else if (!$this->db->affected_rows()) {
+        if (!$this->db->affected_rows()) {
             return array('valido'=>false);
         } else {
             return array('valido'=>true);
@@ -228,11 +225,8 @@ class Tratamientos_model extends CI_Model{
     public function update_tratamientos_paciente($data2,$data){        
             $this->db->where('id', $data2["idTrat"]);    
             $resul = $this->db->update('trat_paciente', $data); 	
-            $validar = true;
-            if ($this->db->_error_message()) {
-                        $validar = false;                
-                 } 
-             if($validar){
+            
+             if($this->db->affected_rows()){
                  return array('valido'=>true,
                                'id' => $data2["idTrat"] );
               }else return array('valido'=>false,'id' => $data2["idTrat"]);

@@ -199,7 +199,7 @@ class Fichapacientes_model extends CI_Model{
         $this->db->where('id',$idHisto);
         $this->db->delete('histo');
 
-        if ($this->db->_error_message())
+        if ($this->db->error())
          return array('valido'=>false);
 
     }
@@ -215,33 +215,31 @@ class Fichapacientes_model extends CI_Model{
 
         $this->db->where('id_paciente',$idPaciente);
         $this->db->delete('anamnesis');
-        if ($this->db->_error_message()) 
-            return array('valido'=>false);
+        // if ($this->db->error()) 
+        //     return array('valido'=>1);
 
         $this->db->where('id_paciente',$idPaciente);
         $this->db->delete('medidas');
-        if ($this->db->_error_message()) 
-        return array('valido'=>false);
+        // if ($this->db->error()) 
+        // return array('valido'=>2);
 
         $this->db->where('id_paciente',$idPaciente);
         $this->db->delete('turno');
-        if ($this->db->_error_message()) 
-        return array('valido'=>false);
+        // if ($this->db->error()) 
+        // return array('valido'=>3);
 
         $this->db->where('id_paciente',$idPaciente);
         $this->db->delete('trat_paciente');
-        if ($this->db->_error_message()) 
-        return array('valido'=>false);        
+        // if ($this->db->error()) 
+        // return array('valido'=>4);        
 
         $this->db->where('id',$idPaciente);
         $this->db->delete('paciente');
 
-        if ($this->db->_error_message()) {
-         return array('valido'=>false);
-        } else if (!$this->db->affected_rows()) {
-            return array('valido'=>false);
+        if (!$this->db->affected_rows()) {
+            return array('valido'=>0);
         } else {
-            return array('valido'=>true);
+            return array('valido'=>7);
         }
 
     }

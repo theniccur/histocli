@@ -20,22 +20,18 @@ class Editar_medidas extends CI_Controller {
         $data["idMedida"] = $this->input->post('id');  
         $data["modo"] = $this->input->post('modo');  
         $data["idPaciente"] = $this->input->post('idPaciente');  
-        // $rand = rand(1,1000000);
-        // $data["claveMedida"] = $rand;
-        // $dataSession[$rand] = $data;
-    	$this->session->set_userdata($data);
-        // echo json_encode(array("clave_random"=>$rand));
+        $rand = rand(1,1000000);
+		$rand = 'X'.$rand;
+        $data["claveMedida"] = $rand;
+        $dataSession[$rand] = $data;
+    	$this->session->set_userdata($dataSession);
+        echo json_encode(array("clave_random"=>$rand));
 
     }   
 
-	function load_editar_medidas()
+	function load_editar_medidas($claveMedida)
 	{
-		$data["idMedida"] = $this->session->idMedida;
-		$data["modo"] = $this->session->modo;
-		$data["idPaciente"] = $this->session->idPaciente;
-
-
-		// $data =  $this->session->userdata($claveMedida);   
+		$data =  $this->session->userdata($claveMedida);   
 		$this->load->view('encabezado');
 		$this->load->view('editar_medidas',$data);
                
@@ -43,7 +39,7 @@ class Editar_medidas extends CI_Controller {
      function index()
 	{
 		$this->load->view('encabezado');
-		$this->load->view('editar_medidas');               
+		$this->load->view('editar_medidas',$data);               
     }        
 }
 ?>

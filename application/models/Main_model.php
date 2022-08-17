@@ -75,9 +75,7 @@ class main_model extends CI_Model{
         $this->db->where('id',$idTurno);
         $this->db->delete('trat_paciente');
 
-        if ($this->db->_error_message()) {
-         return array('valido'=>false);
-        } else if (!$this->db->affected_rows()) {
+        if (!$this->db->affected_rows()) {
             return array('valido'=>false);
         } else {
             return array('valido'=>true);

@@ -28,9 +28,7 @@ class Histo_model extends CI_Model{
         if (file_exists($targetFileThumb . $nombreFoto)) 
                 unlink($targetFileThumb . $nombreFoto);
 
-        if ($this->db->_error_message()) {
-            return array('valido'=>false);
-            } else if (!$this->db->affected_rows()) {
+            if (!$this->db->affected_rows()) {
                 return array('valido'=>false);
             } else {
                 return array('valido'=>true);
@@ -62,9 +60,7 @@ class Histo_model extends CI_Model{
         $this->db->where('id',$idHisto);
         $this->db->delete('histo');
 
-        if ($this->db->_error_message()) {
-         return array('valido'=>false);
-        } else if (!$this->db->affected_rows()) {
+        if (!$this->db->affected_rows()) {
             return array('valido'=>false);
         } else {
             return array('valido'=>true);
@@ -318,9 +314,7 @@ class Histo_model extends CI_Model{
     public function elimina_medida($data){
         $this->db->delete('medidas',$data); 
         
-        if ($this->db->_error_message()) {
-         return array('valido'=>false);
-        } else if (!$this->db->affected_rows()) {
+        if (!$this->db->affected_rows()) {
             return array('valido'=>false);
         } else {
             return array('valido'=>true);
