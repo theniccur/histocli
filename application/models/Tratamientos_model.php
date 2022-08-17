@@ -186,8 +186,9 @@ class Tratamientos_model extends CI_Model{
     }
     
     public function agregar_tratamiento_paciente($data){
-        $paciente = $data["paciente"];
-        $idPaciente = $paciente['idPaciente'];
+        // $paciente = $data["paciente"];
+        // $idPaciente = $paciente['idPaciente'];
+        $idPaciente = $data["idPaciente"];  
         $idProfesional =  $data["profesional"];  
         $descripcion =  $data["descripcion"];        
         $turno =  $data["turno"];

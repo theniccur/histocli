@@ -66,23 +66,30 @@ class Fichapacientes extends CI_Controller {
     function pacienteCI(){
         $data["idPaciente"] = $this->input->post('id');  
         $data["nombre"] = $this->input->post('nombreApe');  
-        $rand = rand(1,1000000);
-        $data["clave"] = $rand;
-        $dataSession[$rand] = $data;
-        $this->session->set_userdata($dataSession);
-        echo json_encode(array("clave_random"=>$rand));
+        $this->session->set_userdata($data);
+      //   $rand = rand(1,1000000);
+      //   $data["clave"] = $rand;
+      //   $dataSession[$rand] = $data;
+      //   $this->session->set_userdata($dataSession);
+      //   echo json_encode(array("clave_random"=>$rand));
     }      
-  function load_anamnesis($clave)
+  function load_anamnesis()
     {            
-        $data =  $this->session->userdata($clave); 
-        $this->load->view('encabezado');
-        $this->load->view('anamnesis',$data);               
+      //   $data =  $this->session->userdata($clave); 
+      $data["idPaciente"] = $this->session->idPaciente;
+      $data["nombre"] = $this->session->nombre;
+
+      $this->load->view('encabezado');
+      $this->load->view('anamnesis',$data);               
      } 
-  function load_medidas($clave)
+  function load_medidas()
     {            
-        $data =  $this->session->userdata($clave); 
-        $this->load->view('encabezado');
-        $this->load->view('medidas',$data);               
+      //   $data =  $this->session->userdata($clave); 
+      $data["idPaciente"] = $this->session->idPaciente;
+      $data["nombre"] = $this->session->nombre;
+
+      $this->load->view('encabezado');
+      $this->load->view('medidas',$data);               
      }      
    function eliminar_paciente($idPaciente){
       $resultado = $this->Fichapacientes_model->eliminar_paciente($idPaciente); 

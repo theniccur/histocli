@@ -202,8 +202,18 @@
              $.ajax({type: "POST",
                  url: url,
                  data: pacienteArray,
+                 error: function(err){
+                    if(err.status==200){
+                        console.log("no hay error");
+                        console.log(err); 
+                        window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>";
+                    }else{
+                        console.log("si hay error");
+                        console.log(err); 
+                    }
+                 },
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>"+data.clave_random;
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>";
                  },
                  dataType: "json"
              });
@@ -216,8 +226,18 @@
              $.ajax({type: "POST",
                  url: url,
                  data: pacienteArray,
+                 error: function(err){
+                    if(err.status==200){
+                        console.log("no hay error");
+                        console.log(err); 
+                        window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>";
+                    }else{
+                        console.log("si hay error");
+                        console.log(err); 
+                    }
+                 },
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>"+data.clave_random;
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>";
                  },
                  dataType: "json"
              });

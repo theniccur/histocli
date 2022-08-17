@@ -242,7 +242,7 @@
                                      } 
                                  },  
                     success: function(data){
-                        window.location.href = "<?php echo base_url().'histo/ver_fotos_historia/';?>"+data.clave_random;
+                        window.location.href = "<?php echo base_url().'histo/ver_fotos_historia/';?>";
                     },
                     dataType: "json"
                 });

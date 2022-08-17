@@ -131,11 +131,18 @@
                                 dataType: "json",
                                 success: function(dataResul){
                                         console.log(dataResul);
-                                        window.location.href = urlBase +'editar_medidas/load_editar_medidas/'+dataResul.clave_random;
+                                        window.location.href = urlBase +'editar_medidas/load_editar_medidas/';
                                 },
-                                error: function(xhr,status,error){
-                                    console.log("Hay error "+error);
-                                }
+                                error: function(err){
+                                    if(err.status==200){
+                                        console.log("no hay error");
+                                        console.log(err); 
+                                        window.location.href = urlBase +'editar_medidas/load_editar_medidas/';
+                                    }else{
+                                        console.log("si hay error");
+                                        console.log(err); 
+                                    }
+                                },
                             });                                                       
                         }else{
                             BootstrapDialog.show({
@@ -166,11 +173,18 @@
                             dataType: "json",
                             success: function(dataResul){
                                 console.log(dataResul);
-                                window.location.href = urlBase +'editar_medidas/load_editar_medidas/'+dataResul.clave_random;
+                                window.location.href = urlBase +'editar_medidas/load_editar_medidas/';
                             },
-                            error: function(xhr,status,error){
-                               console.log("Hay error "+error);
-                            }
+                            error: function(err){
+                                    if(err.status==200){
+                                        console.log("no hay error");
+                                        console.log(err); 
+                                        window.location.href = urlBase +'editar_medidas/load_editar_medidas/';
+                                    }else{
+                                        console.log("si hay error");
+                                        console.log(err); 
+                                    }
+                                },
                         });
                         tableMedidas.ajax.reload(null);                                        
 

@@ -24,7 +24,6 @@
                 prof = "<?php echo $prof; ?>";                
                 descrip = "<?php echo preg_replace("/\r\n|\r|\n/",'\n',$descrip); ?>";
                 turno = "<?php echo $turno; ?>";
-                clave = "<?php echo $clave; ?>";
             
                 //Obtener lista de profesionales ajax
                  $.ajax({
@@ -58,7 +57,7 @@
                 $('#aceptar').on('click', function () {  
                     if(!trat){
                         urlAjax = urlBase + "tratamientos/agregar_tratamientos";
-                        parametrosAjax = {"clave": clave,"profesional":$("#profesional").val(),"turno":$("#turno").find("input").val(),"descripcion":$("#descripcion").val()};
+                        parametrosAjax = {"profesional":$("#profesional").val(),"turno":$("#turno").find("input").val(),"descripcion":$("#descripcion").val()};
                     }else{
                         urlAjax = urlBase + "tratamientos/editar_tratamientos_paciente/"+trat;
                         parametrosAjax = {"prof":$("#profesional").val(),"turno":$("#turno").find("input").val(),"descrip":$("#descripcion").val()};

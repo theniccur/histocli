@@ -331,7 +331,7 @@
                  url: url,
                  data: pacienteArray,
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>"+data.clave_random;
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_anamnesis/';?>";
                  },
                  dataType: "json"
              });
@@ -355,7 +355,7 @@
                  url: url,
                  data: trat,
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'tratamientos/asignar_histo/';?>"+data.clave_random;
+                     window.location.href = "<?php echo base_url().'tratamientos/asignar_histo/';?>";
                  },
                  dataType: "json"
              });
@@ -367,7 +367,7 @@
                  url: url,
                  data: pacienteArray,
                  success: function(data){
-                     window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>"+data.clave_random;
+                     window.location.href = "<?php echo base_url().'fichapacientes/load_medidas/';?>";
                  },
                  dataType: "json"
              });

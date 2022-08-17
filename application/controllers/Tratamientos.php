@@ -90,12 +90,16 @@ class Tratamientos extends CI_Controller {
         $data["turno"] = null;
         $data["inter"] = null;
         $data["descrip"] = null;
-        $data["prof"] = null;
-        $rand = rand(1,1000000);
-        $data["clave"] = $rand;
-        $dataSession[$rand] = $data;
-        $this->session->set_userdata($dataSession);
-        echo json_encode(array("clave_random"=>$rand));
+        $data["prof"] = null;  
+        $data["action"] = null;
+        $this->session->set_userdata($data);
+
+        // $data["prof"] = null;
+        // $rand = rand(1,1000000);
+        // $data["clave"] = $rand;
+        // $dataSession[$rand] = $data;
+        // // $this->session->set_userdata($dataSession);
+        // echo json_encode(array("clave_random"=>$rand));
     }   
      function asignarCITrat(){
          
@@ -107,13 +111,15 @@ class Tratamientos extends CI_Controller {
         $data["descrip"] = $this->input->post('descrip');  
         $data["prof"] = $this->input->post('prof');  
         $data["action"] = $this->input->post('action');  
-        $rand = rand(1,1000000);
-        $data["clave"] = $rand;
-         
-        $dataSession[$rand] = $data;
-        $this->session->set_userdata($dataSession);
 
-        echo json_encode(array("clave_random"=>$rand));
+        $this->session->set_userdata($data);
+        // $rand = rand(1,1000000);
+        // $data["clave"] = $rand;
+         
+        // $dataSession[$rand] = $data;
+        // $this->session->set_userdata($dataSession);
+
+        // echo json_encode(array("clave_random"=>$rand));
     } 
     function dar_turno($idPaciente){
         
@@ -126,8 +132,17 @@ class Tratamientos extends CI_Controller {
         $this->load->view('calendar',$data); 
         
     }    
-    function asignar($clave){
-        $data =  $this->session->userdata($clave);        
+    function asignar(){
+        $data["idPaciente"] = $this->session->idPaciente;
+        $data["nombre"] = $this->session->nombre;
+        $data["idTrat"] = $this->session->idTrat;
+        $data["turno"] = $this->session->turno;
+        $data["inter"] = $this->session->inter;
+        $data["descrip"] = $this->session->descrip;
+        $data["prof"] =  $this->session->prof;
+        $data["action"] =  $this->session->action;
+
+        // $data =  $this->session->userdata($clave);        
        // $this->session->unset_userdata($clave);
 //        
 //          echo "<pre>";
@@ -137,8 +152,17 @@ class Tratamientos extends CI_Controller {
         $this->load->view('encabezado');
         $this->load->view('asignar_tratamientos',$data);         
     }
-    function asignar_histo($clave){
-        $data =  $this->session->userdata($clave);  
+    function asignar_histo(){
+        $data["idPaciente"] = $this->session->idPaciente;
+        $data["nombre"] = $this->session->nombre;
+        $data["idTrat"] = $this->session->idTrat;
+        $data["turno"] = $this->session->turno;
+        $data["inter"] = $this->session->inter;
+        $data["descrip"] = $this->session->descrip;
+       
+        $data["prof"] = $this->session->prof;
+        $data["action"] = $this->session->action; 
+        // $data =  $this->session->userdata($clave);  
 
         $this->load->view('encabezado');
         $this->load->view('histoABM',$data);  
@@ -146,7 +170,7 @@ class Tratamientos extends CI_Controller {
 
     function agregar_tratamientos()
     {
-        $clave = $this->input->post('clave');       
+        // $clave = $this->input->post('clave');       
         $turno = $this->input->post('turno');
         $turnoArray = explode(" ",$turno);
         $fechaArray = explode("/",$turnoArray[0]);
@@ -161,9 +185,9 @@ class Tratamientos extends CI_Controller {
         $data["profesional"] = $this->input->post('profesional');
         $data["descripcion"] = $this->input->post('descripcion');
         $data["turno"] = $fecha;
-        $data["paciente"] = $this->session->userdata($clave);
-        
-        $this->session->unset_userdata($clave);
+        // $data["paciente"] = $this->session->userdata($clave);
+        $data["idPaciente"] = $this->session->idPaciente;
+        // $this->session->unset_userdata($clave);
      
         $resultado = $this->Tratamientos_model->agregar_tratamiento_paciente($data);        
         return json_encode($resultado);

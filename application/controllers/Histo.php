@@ -68,19 +68,22 @@ class Histo extends CI_Controller {
         $data["idHisto"] = $this->input->post('idHisto');
         $data["nombre"] = $this->input->post('nombre');
         $data["apellido"] = $this->input->post('apellido');
-
         $data["fecha"] = $this->input->post('fecha');
 
-        $rand = rand(1,1000000);
-        $data["clave"] = $rand;
+        $this->session->set_userdata($data);
 
-        $dataSession[$rand] = $data;
-        $this->session->set_userdata($dataSession);
+        // $rand = rand(1,1000000);
+        // $data["clave"] = $rand;
+        // $dataSession[$rand] = $data;
+        // $this->session->set_userdata($dataSession);
 
-        echo json_encode(array("clave_random"=>$rand));
+        // echo json_encode(array("clave_random"=>$rand));
     }
-    function ver_fotos_historia($clave){
-        $data =  $this->session->userdata($clave);
+    function ver_fotos_historia(){
+        $data["nombre"] = $this->session->nombre;
+        $data["apellido"] = $this->session->apellido;
+        $data["fecha"] = $this->session->fecha;
+        $data["idHisto"] = $this->session->idHisto;
 
         $this->load->view('encabezado');
         $this->load->view('fotos_histo',$data);
@@ -117,11 +120,12 @@ class Histo extends CI_Controller {
             $data['modo'] = $this->input->post('modo');
             $data['idHisto'] = $this->input->post('idHisto');
             $data['action'] = $this->input->post('action');
+            
+            $this->session->set_userdata($data);
 
             // $rand = rand(1,1000000);
             // $data["clave"] = $rand;
             // $dataSession[$rand] = $data;
-            $this->session->set_userdata($data);
             //$this->session->mark_as_flash($data);
             // echo '<pre>';
             // var_dump($this->session->idPaciente);
@@ -143,11 +147,7 @@ class Histo extends CI_Controller {
             $data["action"] = $this->session->action;
 
             $array_items = array('idPaciente', 'nombre','apellido','modo','idHisto','action');
-            //$this->session->unset_userdata($array_items);
-
-    // echo '<pre>';
-    // var_dump($data);
-    // exit;
+            $this->session->unset_userdata($array_items);
 
             $this->load->view('encabezado');
             $this->load->view('histoABM',$data);
