@@ -1,14 +1,13 @@
 -- phpMyAdmin SQL Dump
--- version 4.8.5
+-- version 5.1.1
 -- https://www.phpmyadmin.net/
 --
--- Servidor: 127.0.0.1
--- Tiempo de generación: 14-08-2022 a las 02:27:45
--- Versión del servidor: 10.1.38-MariaDB
--- Versión de PHP: 5.6.40
+-- Servidor: localhost
+-- Tiempo de generación: 17-08-2022 a las 03:13:34
+-- Versión del servidor: 10.4.20-MariaDB
+-- Versión de PHP: 7.4.21
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -21,7 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `histocli`
 --
-
+create database histocli;
+use histocli;
 -- --------------------------------------------------------
 
 --
@@ -33,7 +33,7 @@ CREATE TABLE `agenda` (
   `id_profesional` int(20) NOT NULL,
   `start` datetime NOT NULL,
   `end` datetime NOT NULL,
-  `descrip` text,
+  `descrip` text DEFAULT NULL,
   `ocupado` varchar(10) NOT NULL DEFAULT 'false',
   `editable` varchar(10) NOT NULL DEFAULT 'true'
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
@@ -74,15 +74,15 @@ INSERT INTO `agenda` (`id`, `id_profesional`, `start`, `end`, `descrip`, `ocupad
 CREATE TABLE `anamnesis` (
   `id` int(20) NOT NULL,
   `id_paciente` int(20) NOT NULL,
-  `patologicos` text COMMENT 'antecedentes patologicos',
-  `rm` text COMMENT 'ritmo menstrual',
+  `patologicos` text DEFAULT NULL COMMENT 'antecedentes patologicos',
+  `rm` text DEFAULT NULL COMMENT 'ritmo menstrual',
   `fisica` int(1) DEFAULT NULL COMMENT 'actividad fisica 0:alta,1:media,2:baja,3:nula',
-  `alimentario` text COMMENT 'habitos alimentarios',
+  `alimentario` text DEFAULT NULL COMMENT 'habitos alimentarios',
   `tabaco` int(1) DEFAULT NULL COMMENT '0: no fuma 1:fumador',
   `alcohol` int(1) DEFAULT NULL COMMENT '0:alto,1:medio,2:bajo,3:abstemio',
   `sueno` varchar(5) DEFAULT NULL COMMENT 'horas de sueno',
-  `alergias` text,
-  `observaciones` text,
+  `alergias` text DEFAULT NULL,
+  `observaciones` text DEFAULT NULL,
   `sol` int(1) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -109,22 +109,39 @@ INSERT INTO `anamnesis` (`id`, `id_paciente`, `patologicos`, `rm`, `fisica`, `al
 --
 
 CREATE TABLE `ci_sessions` (
-  `session_id` varchar(40) NOT NULL DEFAULT '0',
-  `ip_address` varchar(45) NOT NULL DEFAULT '0',
-  `user_agent` varchar(120) NOT NULL,
-  `last_activity` int(10) UNSIGNED NOT NULL DEFAULT '0',
-  `user_data` text NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `id` varchar(40) NOT NULL,
+  `ip_address` varchar(45) NOT NULL,
+  `timestamp` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `data` blob NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Volcado de datos para la tabla `ci_sessions`
 --
 
-INSERT INTO `ci_sessions` (`session_id`, `ip_address`, `user_agent`, `last_activity`, `user_data`) VALUES
-('421fbeeec85435bcb9a9040f95b7de52', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1660436819, ''),
-('5a6871c01ee53136526e0cf085ae5163', '192.168.0.8', 'Mozilla/5.0 (Linux; Android 11; SAMSUNG SM-T220) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/17.0 Chrome/96.0.', 1660344510, 'a:4:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"romina\";s:5:\"clave\";s:40:\"62ff595c229d4dd34c3e065cb742fa802b949944\";s:6:\"acceso\";s:1:\"4\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:6:\"Romina\";s:8:\"apellido\";s:8:\"Delfabro\";}i:55695;a:7:{s:10:\"idPaciente\";s:1:\"1\";s:6:\"nombre\";s:2:\"xx\";s:8:\"apellido\";s:2:\"xx\";s:4:\"modo\";b:0;s:7:\"idHisto\";b:0;s:6:\"action\";b:0;s:5:\"clave\";i:55695;}i:881012;a:7:{s:10:\"idPaciente\";s:1:\"1\";s:6:\"nombre\";s:12:\"Mirta chiqui\";s:8:\"apellido\";s:7:\"Legrand\";s:4:\"modo\";b:0;s:7:\"idHisto\";s:2:\"18\";s:6:\"action\";b:0;s:5:\"clave\";i:881012;}}'),
-('5ab30efd24abf1d6fa118e7350f114bf', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1660436819, ''),
-('7ecf33ede0ff46a019d0b3c892414b7e', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36', 1660343828, 'a:2:{s:9:\"user_data\";s:0:\"\";s:7:\"usuario\";O:8:\"stdClass\":6:{s:8:\"username\";s:6:\"romina\";s:5:\"clave\";s:40:\"62ff595c229d4dd34c3e065cb742fa802b949944\";s:6:\"acceso\";s:1:\"4\";s:6:\"estado\";s:1:\"1\";s:6:\"nombre\";s:6:\"Romina\";s:8:\"apellido\";s:8:\"Delfabro\";}}');
+INSERT INTO `ci_sessions` (`id`, `ip_address`, `timestamp`, `data`) VALUES
+('180323a8813229e9cc48953ddd5969210ed0dee3', '::1', 1660535556, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303533353534323b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('1cd9fb10560e0b280bd2df304e73fd16b3c092bc', '::1', 1660595925, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303539353932353b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d696450616369656e74657c4e3b6e6f6d6272657c4e3b6170656c6c69646f7c4e3b6d6f646f7c4e3b6964486973746f7c4e3b616374696f6e7c4e3b636c6176657c693a3332333636393b),
+('1d780aaf6e56ab7e1c22e5e0296b2dd80707459d', '::1', 1660534827, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303533343832373b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('22b1daed95c59e22e7bf0145a1ef513019a811e7', '::1', 1660535542, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303533353534323b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('34bf5741288fd21b10c7b4af1a01452be233cde1', '::1', 1660534031, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303533343033313b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('3e5b1806c1abf5b84244326089bd171825c23d5c', '::1', 1660592633, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303539323633333b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('44de44a35412af8eaadcb0a109735372b8eb61ce', '::1', 1660599703, 0x7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d5f5f63695f6c6173745f726567656e65726174657c693a313636303539393637373b),
+('5be6f76702f4b3ee381af34c8e5c5b12ed141ed1', '::1', 1660532095, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303533323039353b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('5ccdbf4881b2c593dd017cfcd82ed9dcda2f972f', '::1', 1660597413, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303539373431333b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d696450616369656e74657c733a323a223237223b6e6f6d6272657c733a323a227878223b6170656c6c69646f7c733a323a227878223b6d6f646f7c4e3b6964486973746f7c4e3b616374696f6e7c4e3b636c6176657c693a3332333636393b),
+('662863b92de47e7e7b73199536bfe1ae20d16503', '::1', 1660598469, 0x7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d5f5f63695f6c6173745f726567656e65726174657c693a313636303539383436393b696450616369656e74657c4e3b6e6f6d6272657c4e3b6170656c6c69646f7c4e3b6d6f646f7c4e3b6964486973746f7c4e3b616374696f6e7c4e3b),
+('88e44a6e35cca8b3de1aa2d585659b3940cec841', '::1', 1660596506, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303539363530363b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d696450616369656e74657c4e3b6e6f6d6272657c4e3b6170656c6c69646f7c4e3b6d6f646f7c4e3b6964486973746f7c4e3b616374696f6e7c4e3b636c6176657c693a3332333636393b),
+('bb8d5d18d78618c9f501aa3758119eb329c53996', '::1', 1660531676, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303533313637363b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('bc6468c36c10bb1470ebbc4c24124885b8446273', '::1', 1660597809, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303539373830393b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d696450616369656e74657c733a323a223237223b6e6f6d6272657c733a323a227878223b6170656c6c69646f7c733a323a227878223b6d6f646f7c4e3b6964486973746f7c4e3b616374696f6e7c4e3b636c6176657c693a3332333636393b),
+('bd230e4bb77536eec11773810ee30e8b8ee246ae', '::1', 1660599677, 0x7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d5f5f63695f6c6173745f726567656e65726174657c693a313636303539393637373b),
+('be9f9442b8b7cf14dabd0b19f2bab677cd75a9cf', '::1', 1660599320, 0x7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d5f5f63695f6c6173745f726567656e65726174657c693a313636303539393332303b),
+('c670167b80db9c49a2b82286b189b309b4883ca5', '::1', 1660535139, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303533353133393b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('cb5094c3b0565332836372770934de5009cc7203', '::1', 1660593747, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303539333734373b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('ccd4ea349aa2ddefa7fa072be8fba4843b64460b', '::1', 1660698799, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303639383739393b),
+('d6b8758def88756ce359a71b75c3f08fa4e06f7d', '::1', 1660594849, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303539343834393b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d),
+('df5f97b1d68fc11e7e85f28e0b8e86afdfbc3b99', '::1', 1660598026, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303539383032363b),
+('ed4366557846b87b09962c4cc6e2854aba846d44', '::1', 1660598994, 0x7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d5f5f63695f6c6173745f726567656e65726174657c693a313636303539383939343b),
+('f4a74816b5eb53f8377c2442cb13d62d35a03c8f', '::1', 1660594054, 0x5f5f63695f6c6173745f726567656e65726174657c693a313636303539343035343b7573756172696f7c4f3a383a22737464436c617373223a363a7b733a383a22757365726e616d65223b733a363a226e6963637572223b733a353a22636c617665223b733a34303a2266363737613839623265393062356630623331316462323139653032316335353437303936346530223b733a363a2261636365736f223b733a313a2231223b733a363a2265737461646f223b733a313a2231223b733a363a226e6f6d627265223b733a373a224e69636f6c6173223b733a383a226170656c6c69646f223b733a363a224e6965766573223b7d);
 
 -- --------------------------------------------------------
 
@@ -136,11 +153,11 @@ CREATE TABLE `ctacont_mes` (
   `id` int(11) NOT NULL,
   `anio` int(4) NOT NULL,
   `mes` int(2) NOT NULL,
-  `total_pesos_caja` decimal(15,2) NOT NULL DEFAULT '0.00',
-  `total_dolar_caja` decimal(15,2) NOT NULL DEFAULT '0.00',
-  `total_pesos_cc` decimal(15,2) NOT NULL DEFAULT '0.00',
-  `total_dolar_cc` decimal(15,2) NOT NULL DEFAULT '0.00',
-  `total_otros_caja` decimal(15,2) NOT NULL DEFAULT '0.00',
+  `total_pesos_caja` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_dolar_caja` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_pesos_cc` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_dolar_cc` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_otros_caja` decimal(15,2) NOT NULL DEFAULT 0.00,
   `username` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -155,8 +172,8 @@ CREATE TABLE `ctacont_mes_paciente` (
   `id_paciente` int(20) NOT NULL,
   `anio` int(4) NOT NULL,
   `mes` int(2) NOT NULL,
-  `saldo_pesos` decimal(15,2) NOT NULL DEFAULT '0.00',
-  `saldo_dolares` decimal(15,2) NOT NULL DEFAULT '0.00',
+  `saldo_pesos` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `saldo_dolares` decimal(15,2) NOT NULL DEFAULT 0.00,
   `username` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -191,14 +208,14 @@ INSERT INTO `departamento` (`id`, `nombre`) VALUES
 
 CREATE TABLE `descuentos` (
   `id` int(20) NOT NULL,
-  `estado` int(1) NOT NULL DEFAULT '0' COMMENT '0:activo, 1:inactivo',
+  `estado` int(1) NOT NULL DEFAULT 0 COMMENT '0:activo, 1:inactivo',
   `id_tratamiento_cab` int(20) DEFAULT NULL,
   `id_producto` int(20) DEFAULT NULL,
   `nombre` varchar(50) NOT NULL COMMENT 'nombre del descuento',
-  `descripcion` text,
+  `descripcion` text DEFAULT NULL,
   `fecha_desde` date NOT NULL,
   `fecha_hasta` date DEFAULT NULL COMMENT 'el fecha hasta es opcional para el caso de los descuentos de pacientes..E lpaciente al tener solo fecha descuento "desde", tiene un descuento "activo" vigente para usar en su proximo tratamiento o cosa. Cuando se lo toma sl sistema pondra fecha hasta y de esta manera se "cierra/inactiva" el descuento',
-  `porcentaje` decimal(5,2) NOT NULL DEFAULT '0.00',
+  `porcentaje` decimal(5,2) NOT NULL DEFAULT 0.00,
   `id_intervencion` int(20) DEFAULT NULL,
   `id_paciente` int(20) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -220,7 +237,7 @@ INSERT INTO `descuentos` (`id`, `estado`, `id_tratamiento_cab`, `id_producto`, `
 CREATE TABLE `diagnostico` (
   `id` int(20) NOT NULL,
   `nombre` varchar(100) NOT NULL,
-  `descrip` text
+  `descrip` text DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
 --
@@ -294,7 +311,8 @@ INSERT INTO `fotos` (`id`, `id_paciente`, `id_histo`, `nombre`) VALUES
 (59, 17, 123, 'Captura de pantalla 2022-04-22 183849.png'),
 (65, 17, 149, 'IMG_20220228_120417.jpg'),
 (64, 17, 149, 'IMG_20220228_120423.jpg'),
-(70, 24, 142, '1660344326172448330473087990876.jpg');
+(70, 24, 142, '1660344326172448330473087990876.jpg'),
+(71, 27, 155, 'wp4551859-grub-wallpapers.png');
 
 -- --------------------------------------------------------
 
@@ -306,14 +324,14 @@ CREATE TABLE `histo` (
   `id` int(20) NOT NULL,
   `id_turno` int(20) DEFAULT NULL,
   `id_profesional` int(20) NOT NULL,
-  `tratamiento` text,
+  `tratamiento` text DEFAULT NULL,
   `tags` varchar(500) DEFAULT NULL COMMENT 'hastags labels',
   `fecha` date NOT NULL COMMENT 'visualmente (front end) por medio de este campo es que se agrupan y se obtienen los registros de esta tabla.',
   `id_paciente` int(20) NOT NULL,
-  `costo` decimal(15,2) NOT NULL DEFAULT '0.00' COMMENT 'el sistema sugerira el precio de la tabla de precios...si la intervencion no tiene precio o si se desea perzonalizar el precio se puede cambiar.\nsi el paciente paga por adelantado un tratamiento completo a precio de cabecera, puede informarse el costo en la primer sesion...y las demas lineas con costo 0cero\nEste campo se utiliza para comparar los pagos y saber el estado de cuenta del paciente.\nsi el costo hace referencia a un producto (crema) se muestra el total sumando las cantidades informadas',
-  `moneda` int(1) NOT NULL DEFAULT '0',
-  `medicacion` text,
-  `diagnostico` text,
+  `costo` decimal(15,2) NOT NULL DEFAULT 0.00 COMMENT 'el sistema sugerira el precio de la tabla de precios...si la intervencion no tiene precio o si se desea perzonalizar el precio se puede cambiar.\nsi el paciente paga por adelantado un tratamiento completo a precio de cabecera, puede informarse el costo en la primer sesion...y las demas lineas con costo 0cero\nEste campo se utiliza para comparar los pagos y saber el estado de cuenta del paciente.\nsi el costo hace referencia a un producto (crema) se muestra el total sumando las cantidades informadas',
+  `moneda` int(1) NOT NULL DEFAULT 0,
+  `medicacion` text DEFAULT NULL,
+  `diagnostico` text DEFAULT NULL,
   `descrip_intervencion` text NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COMMENT='tabla de tratamientos y consultas medicas';
 
@@ -345,7 +363,8 @@ INSERT INTO `histo` (`id`, `id_turno`, `id_profesional`, `tratamiento`, `tags`, 
 (96, NULL, 7, '', NULL, '2022-07-19', 3, '0.00', 0, 'chimuelo', '', 'belerofonte'),
 (99, NULL, 6, '', NULL, '2022-07-19', 22, '0.00', 0, 'sin foto', '', 'weewewdewd'),
 (101, NULL, 3, '', NULL, '2022-07-19', 22, '0.00', 0, '', '', 'foto erase'),
-(102, NULL, 1, '', NULL, '2022-08-04', 22, '0.00', 0, '', '', 'foto borrar');
+(102, NULL, 1, '', NULL, '2022-08-04', 22, '0.00', 0, '', '', 'foto borrar'),
+(155, NULL, 1, '', NULL, '2022-08-15', 27, '0.00', 0, '', '', 'Barnie');
 
 -- --------------------------------------------------------
 
@@ -382,7 +401,7 @@ CREATE TABLE `horarios` (
 CREATE TABLE `intervencion` (
   `id` int(20) NOT NULL,
   `nombre` varchar(200) NOT NULL,
-  `descrip` text,
+  `descrip` text DEFAULT NULL,
   `id_departamento` int(20) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
@@ -459,7 +478,7 @@ CREATE TABLE `menutree` (
   `nombre` varchar(50) NOT NULL,
   `ruta` varchar(500) DEFAULT NULL,
   `imagen` varchar(500) DEFAULT NULL,
-  `descrip` text,
+  `descrip` text DEFAULT NULL,
   `id_padre` int(20) DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
@@ -499,8 +518,8 @@ CREATE TABLE `mov_caja` (
   `id_paciente` int(20) DEFAULT NULL,
   `moneda` int(1) NOT NULL COMMENT '0:pesos\n1:dolar\n2:otro',
   `tipo_cta` int(1) NOT NULL COMMENT '0:caja\n1:cta cte bancaria',
-  `monto` decimal(15,2) NOT NULL DEFAULT '0.00',
-  `descripcion` text,
+  `monto` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `descripcion` text DEFAULT NULL,
   `cierre_mes` int(1) NOT NULL COMMENT '0:periodo en curso\n1:balance cerrado.',
   `usu_alta` varchar(50) NOT NULL,
   `usu_mod` varchar(50) DEFAULT NULL,
@@ -524,8 +543,8 @@ CREATE TABLE `mov_paciente` (
   `id_histo` int(20) DEFAULT NULL,
   `id_producto` int(20) DEFAULT NULL,
   `moneda` int(1) NOT NULL COMMENT '0:pesos\n1:dolar\n2:otro',
-  `monto` decimal(15,2) NOT NULL DEFAULT '0.00',
-  `descripcion` text,
+  `monto` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `descripcion` text DEFAULT NULL,
   `cierre_mes` int(1) NOT NULL COMMENT '0:periodo en curso\n1:balance cerrado.'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -552,7 +571,7 @@ CREATE TABLE `paciente` (
   `obrasocial` varchar(100) DEFAULT NULL,
   `nro_afiliado` varchar(50) DEFAULT NULL,
   `id_foto` int(20) DEFAULT NULL,
-  `notas` text,
+  `notas` text DEFAULT NULL,
   `fecha_ingreso` datetime NOT NULL,
   `ranking` int(2) DEFAULT NULL,
   `dni` int(8) DEFAULT NULL,
@@ -565,7 +584,7 @@ CREATE TABLE `paciente` (
 
 INSERT INTO `paciente` (`id`, `nombre`, `apellido`, `fecha_nac`, `edad`, `ocupacion`, `hijos`, `direccion`, `codpostal`, `sexo`, `celular`, `telefono`, `email`, `obrasocial`, `nro_afiliado`, `id_foto`, `notas`, `fecha_ingreso`, `ranking`, `dni`, `username`) VALUES
 (1, 'Mirta chiqui', 'Legrand', '1900-01-02', 1, 'conductora', 3, 'cucha ', '', 'F', '11-67538-3584', '4790-5896', 'chiqui@hotmail.com', NULL, NULL, 4, 'Mirta has a BS degree in chemistry from Boston College (1984). She fuck has also completed a certificate program in food retailing management. Janet was hired as a sales associate in 1991 and promoted to sales representative in February 1992.', '2015-01-01 00:00:00', 3, NULL, NULL),
-(2, 'Susana golfa', 'Gimenes', NULL, 75, 'conductora TV', 2, 'cucha cucha ', '1429', 'F', '11-5895-5441', '4743-98206', 'holasusana@hotmail.com', NULL, NULL, 2, 'Susana Education includes a BA in psychology from Colorado State University in 1999. She also completed \'The Art of the Cold Call.\' Nancy is a member of Toastmasters niccures.', '2015-01-01 00:00:00', 1, NULL, NULL),
+(2, 'Susana golfa', 'Gimenes', NULL, 75, 'conductora TV', 2, 'cucha cucha ', '1429', 'F', '11-5895-5441', '4743-98206', 'holasusana@hotmail.com', '', '', 2, 'Susana Education includes a BA in psychology from Colorado State University in 1999. She also completed \'The Art of the Cold Call.\' Nancy is a member of Toastmasters niccures.zz', '2015-01-01 00:00:00', 1, 47555444, NULL),
 (3, 'Robelfo', 'Chilli', NULL, 50, 'programador', 1, NULL, NULL, 'M', '156-8596-6541', '4747-1245', NULL, NULL, NULL, NULL, 'Robelfo has a BS degree in chemistry from Boston College (1984). She has also completed a certificate program in food retailing management. Janet was hired as a sales associate in 1991 and promoted to sales representative in February 1992.', '2015-01-01 00:00:00', 1, NULL, NULL),
 (4, 'Liam', 'Neeson', NULL, 56, 'actor principal ', 0, 'cucha cucha 1234', '', 'F', '11-2345-4532', '112', '', NULL, NULL, 14, 'De la saga Taken3 masomenos', '2015-01-01 00:00:00', 4, NULL, NULL),
 (13, 'Nicolas', 'Nieves', NULL, 41, 'Programador', 1, '', '', 'M', '', '', '', NULL, NULL, NULL, 'holaaaa mundo!', '2015-01-01 00:00:00', NULL, NULL, NULL),
@@ -588,9 +607,9 @@ CREATE TABLE `precios` (
   `id` int(20) NOT NULL,
   `vigencia` date NOT NULL,
   `id_intervencion` int(20) NOT NULL,
-  `precio` decimal(15,2) NOT NULL DEFAULT '0.00',
-  `moneda` int(1) NOT NULL DEFAULT '0' COMMENT '0:pesos\n1:dolar\n2:otros',
-  `descripcion` text,
+  `precio` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `moneda` int(1) NOT NULL DEFAULT 0 COMMENT '0:pesos\n1:dolar\n2:otros',
+  `descripcion` text DEFAULT NULL,
   `id_producto` int(20) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -613,7 +632,7 @@ INSERT INTO `precios` (`id`, `vigencia`, `id_intervencion`, `precio`, `moneda`, 
 CREATE TABLE `producto` (
   `id` int(20) NOT NULL,
   `nombre` varchar(50) NOT NULL,
-  `descripcion` text
+  `descripcion` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -688,8 +707,8 @@ CREATE TABLE `referidos` (
 CREATE TABLE `tratamiento_cab` (
   `id` int(20) NOT NULL,
   `nombre` varchar(20) NOT NULL,
-  `descripcion` text,
-  `estado` int(1) NOT NULL DEFAULT '0' COMMENT '0: activo\n1: inactivo'
+  `descripcion` text DEFAULT NULL,
+  `estado` int(1) NOT NULL DEFAULT 0 COMMENT '0: activo\n1: inactivo'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -713,8 +732,8 @@ CREATE TABLE `tratamiento_det` (
   `id` int(20) NOT NULL,
   `id_tratamiento_cab` int(20) NOT NULL,
   `id_intervencion` int(20) NOT NULL,
-  `sesiones` int(11) NOT NULL DEFAULT '1',
-  `estado` int(1) NOT NULL DEFAULT '0' COMMENT '0:activo\n1:inactivo'
+  `sesiones` int(11) NOT NULL DEFAULT 1,
+  `estado` int(1) NOT NULL DEFAULT 0 COMMENT '0:activo\n1:inactivo'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -741,7 +760,7 @@ CREATE TABLE `trat_paciente` (
   `id_paciente` int(20) NOT NULL,
   `id_histo` int(20) DEFAULT NULL COMMENT 'los valores nulos son tratamientos pendientes que no fueron ingresados al sistema de historia clinica.\nLos tratamientos con con id_histo dejan de estar pendientes',
   `turno` datetime DEFAULT NULL COMMENT 'al momento de dar un turno se puede cargar un tratamiento pendiente id_intervencion.\nO al entrar a la "asignacion de tratamientos por paciente" se debera poder asignarle un turno a cada uno',
-  `descripcion` text,
+  `descripcion` text DEFAULT NULL,
   `id_profesional` int(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -799,8 +818,8 @@ CREATE TABLE `turno` (
   `id_profesional` int(20) NOT NULL,
   `start` datetime NOT NULL,
   `end` datetime NOT NULL,
-  `descrip` text,
-  `id_estadoturno` int(20) NOT NULL DEFAULT '1',
+  `descrip` text DEFAULT NULL,
+  `id_estadoturno` int(20) NOT NULL DEFAULT 1,
   `ocupado` varchar(10) NOT NULL DEFAULT 'false',
   `editable` varchar(10) NOT NULL DEFAULT 'true'
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
@@ -875,8 +894,8 @@ INSERT INTO `usuarioprofs` (`username`, `id_profesional`) VALUES
 CREATE TABLE `usuarios` (
   `username` varchar(50) NOT NULL,
   `clave` varchar(200) NOT NULL,
-  `acceso` int(1) DEFAULT '0',
-  `estado` int(1) NOT NULL DEFAULT '0',
+  `acceso` int(1) DEFAULT 0,
+  `estado` int(1) NOT NULL DEFAULT 0,
   `nombre` varchar(50) NOT NULL,
   `apellido` varchar(50) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
@@ -911,8 +930,8 @@ ALTER TABLE `anamnesis`
 -- Indices de la tabla `ci_sessions`
 --
 ALTER TABLE `ci_sessions`
-  ADD PRIMARY KEY (`session_id`),
-  ADD KEY `last_activity_idx` (`last_activity`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ci_sessions_timestamp` (`timestamp`);
 
 --
 -- Indices de la tabla `ctacont_mes`
@@ -1142,13 +1161,13 @@ ALTER TABLE `estadosturnos`
 -- AUTO_INCREMENT de la tabla `fotos`
 --
 ALTER TABLE `fotos`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=72;
 
 --
 -- AUTO_INCREMENT de la tabla `histo`
 --
 ALTER TABLE `histo`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=155;
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=156;
 
 --
 -- AUTO_INCREMENT de la tabla `horarios`
