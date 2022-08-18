@@ -56,6 +56,9 @@ class Histo_model extends CI_Model{
 
         $this->db->where('id in (select id_turno from histo where id = '.$idHisto.')');
         $this->db->delete('turno');
+        
+        $this->db->where('id_histo',$idHisto);
+        $this->db->delete('trat_paciente');
 
         $this->db->where('id',$idHisto);
         $this->db->delete('histo');

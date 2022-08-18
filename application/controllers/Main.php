@@ -28,6 +28,14 @@ class Main extends CI_Controller {
         $this->load->view('encabezado');
         $this->load->view('agenda');
     }
+    function profesional(){        
+        $this->load->view('encabezado');
+        $this->load->view('listaprof');
+    }
+    function profesionalForm(){        
+        $this->load->view('encabezado');
+        $this->load->view('profesional');
+    }
     function get_turnos_main(){
          $usuario = $this->session->userdata('usuario')->username;
 
@@ -49,6 +57,10 @@ class Main extends CI_Controller {
         $data['idProf'] = $this->main_model->get_id_profesional_session($usuario);
         echo json_encode($data);        
     }
+    function load_profesionales(){
+        $resultado = $this->main_model->load_profesionales();  
+        echo json_encode($resultado);        
+    }
     function mainCI(){
          
         $data["username"] = $this->input->post('username');  
@@ -64,11 +76,22 @@ class Main extends CI_Controller {
         echo json_encode(array("clave_random"=>$rand));
     } 
     function eliminar_turno($idTurno){
-        
         $resultado = $this->main_model->eliminar_turno($idTurno); 
-
-        return json_encode($resultado);
+        echo json_encode($resultado);
     }  
+    function eliminar_profesional($idProf){
+        $resultado = $this->main_model->eliminar_profesional($idProf); 
+        echo json_encode($resultado);
+    }  
+    function new_profesional()
+	{              
+        $data["nombre"] = $this->input->post('nombre');
+        $data["apellido"] = $this->input->post('apellido');
+        
+        $resultado = $this->main_model->agregar_profesional($data);        
+        echo json_encode($resultado);
+             
+   } 
     function en_construccion()
         {
 		$this->load->view('encabezado');

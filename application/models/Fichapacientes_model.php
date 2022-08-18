@@ -199,6 +199,9 @@ class Fichapacientes_model extends CI_Model{
         $this->db->where('id',$idHisto);
         $this->db->delete('histo');
 
+        $this->db->where('id_histo',$idHisto);
+        $this->db->delete('trat_paciente');
+
         if ($this->db->error())
          return array('valido'=>false);
 

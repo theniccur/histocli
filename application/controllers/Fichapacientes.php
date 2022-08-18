@@ -61,7 +61,7 @@ class Fichapacientes extends CI_Controller {
             
             $this->load->view('encabezado');
             $this->load->view('filiatorio',$data);               
-         }     
+   }     
          
     function pacienteCI(){
         $data["idPaciente"] = $this->input->post('id');  

@@ -98,7 +98,7 @@
 					<ul class="nav navbar-nav">
 						<li><a href="<?=base_url();?>fichapacientes"><i class="fa fa-archive fa-fw"></i>Pacientes</a>						</li>
 						<li><a href="<?=base_url();?>main/agenda"><i class="fa fa-calendar-plus-o fa-fw"></i>Agenda de turnos</a>						</li>
-
+						<li><a href="<?=base_url();?>main/profesional"><i class="fa fa-user-md fa-fw"></i>Profesionales</a>						</li>
 						<!--<li><a href="<?=base_url();?>calendar"><i class="fa fa-calendar fa-fw"></i>Agenda</a></li> -->
 						<!-- <li><a href="<?=base_url();?>intervenciones"><i class="fa fa-stethoscope fa-fw"></i>Intervenciones</a></li> -->
 					</ul>

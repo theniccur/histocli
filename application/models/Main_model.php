@@ -17,6 +17,14 @@ class main_model extends CI_Model{
 		
 		return $query->result();
     }
+    public function load_profesionales(){
+        $this->db->select("a.id as idProf,a.nombre,a.apellido", FALSE);      
+        $this->db->from("profesional a");							
+        $this->db->order_by("a.nombre");
+        $query = $this->db->get();		
+	return $query->result();  
+        
+    }
 		
     public function get_turnos_profesional_main($username) {
           $this->db->select(" a.id_paciente, 
@@ -81,4 +89,49 @@ class main_model extends CI_Model{
             return array('valido'=>true);
         }
     }
+    public function eliminar_profesional($idProf){
+
+        $this->db->select('id_profesional');
+        $this->db->from('trat_paciente');
+        $this->db->where("id_profesional = ".$idProf);
+        $num_results = $this->db->count_all_results();
+        if($num_results > 0 ){
+            return array('valido'=>3);
+        } //error existe dependencia de HC
+
+        $this->db->select('id_profesional');
+        $this->db->from('histo');
+        $this->db->where("id_profesional = ".$idProf);
+        $num_results = $this->db->count_all_results();
+        if($num_results > 0 ){
+            return array('valido'=>2);
+        } //error existe dependencia de HC
+
+        $this->db->where('id',$idProf);
+        $this->db->delete('profesional');
+
+        if (!$this->db->affected_rows()) {
+            return array('valido'=>1); //error no borro nada
+        } else {
+            return array('valido'=>0); // ok
+        }
+    }
+
+    public function agregar_profesional($data)
+    {
+		//array es de objetos con flechita $data->start;
+		//array simple con corchetes corchetes  $data['start'];
+        $insert_id = null;
+	    $this->db->trans_start();
+        $this->db->insert('profesional',$data);
+        $insert_id = $this->db->insert_id();
+        $this->db->trans_complete();
+         
+//aca devolver el id del paciente 
+         if($insert_id != null){
+            return array('valido'=>true,
+                           'id' => $insert_id );
+          }else return array('valido'=>false,'id' => 0);
+	
+    } 
 }
