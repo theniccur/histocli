@@ -41,7 +41,7 @@ class Fichapacientes_model extends CI_Model{
 				WHEN 'F' THEN IFNULL(b.nombre,'female_profile.jpg')
                                 WHEN 'M' THEN IFNULL(b.nombre,'male_profile.jpg')
 				ELSE 'profilex.jpg'
-			   END as foto, ranking", FALSE);
+			   END as foto", FALSE);
         $this->db->from("paciente as a");
         $this->db->join('fotos as b', 'a.id_foto = b.id', 'left outer');
         $this->db->where('a.id = '.$idPaciente);
