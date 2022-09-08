@@ -42,7 +42,7 @@ function loadAnamnesis(){
                         }
         });
 
-    if(jsonAnamnesis.length !== 0){
+    if(jsonAnamnesis){
         urlAnamnesisRun = urlBase + 'histo/update_anamnesis';
         cambioAnamnesis = false;
         $("#txtPatologicos").val(jsonAnamnesis.patologicos);
