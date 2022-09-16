@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "vocal-generator-361800",
+  "private_key_id": "e83d4a45ef831de4cd97708f03bf991eb6730476",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDNw5rnQeE6XW1r\nFvYnvs3Bu9GouIiJV3wQBvSMLFWVM7blLF61oQ17XcoaqCA4mP1MjCkHfKRUfsGh\nqmsIBH+CUGYQHEVLUVJb5KeneSz/BtZW6wctPJJRORAASFsCSPszOPj5FIz+EDlU\nxhh2RVNf6a8r+TL7ogFUQ8sMTLHhvDtNkq/2ENKQX+qDP+9LtD3pE+1n0O1yiZBv\nl2ulxe5C/cP4cRS56rQVmXa1ZeVhIZm24EV7+G9i3VQ6ZnvFkBcWWZ82hNaQ5mKt\n2iAITeKvrhXWuRsr9fJg4wVAADtGdfAPjuK28zf1rSdkcsfHzHh4jUaZfyQpK26F\nJAq1EeHnAgMBAAECggEANUjn1uZZGJ+0I6zdDvra1sY4K5yqAwMMRiw+7QPYH9y2\nCs/8MMXls2Jc4Z1TRsTbp5SOVXmCJr1ykFaNBBUCHjGK1LY1faUwEkr63aREMkDH\nhde0UpMigvUnfyM9qjBTGPcyhnI7dtmltx3bnNkkF6zw547PlJlmBbfOn79Gu2Fo\nDB5zMfU88x7Tvw4VKApviZx73F8iaM3r/PE1YsDsHK84jfCtlxHBQeD3OeCKe6lq\n9LAC0tQmoavmiqI3NcD2ivno5AHnmIAQ+Qx2PQtVGVwpTg99OXoi1Ewgl87WqD7S\niCZBuAT4UPiXEc+uU8jAnaFmVCsn+pJ9fwJd5Lms9QKBgQDnbI4m25eZRngNdbaP\n6B0RPMUFZWb+rbyEKq9+ZOqdSk7/b92hSUzIqv/K6jIKGcnGWB9WKxj5HtSlTT4J\n4Wp3bbLwtmsZ6oBePll6vtSiCjr9yBQzww3Fswds5JU6L5pfFJwovIZOIOzBn5jS\nWjXtKIrBTug3MRJ+9YsESrgcbQKBgQDjnXasG4PtZxTt5WSQbuMbU11MBO7Tt2Dv\niTYeK/P5KkoQBP5nhQz2wfTgJUIbCUIj9oPxKoeLegjYlKXoysumZv2dBtW8dn8Y\nVlnKzRTZu2aMjlWSgmaz9kUMwS8ZJa2Z0eo+X/YXPh9+pOZD51iHAf6dT9EBOy84\nthodyXCbIwKBgG36p9+NkhD0bU8wNs9S5qVvdM4or3auyB0jT/1IJjsTulEoL3Jb\nrFLc+OzMuXUVZk+NR28i0h5p6XKZL7dwWbFh/5znhCRvzgt7o/hyQgizxe8fK4Kh\n2qSufQPh6Y0aXEl9OO0fEtCEUx99IhotZt1K3A4b2r2H45tUQ3mJrM9NAoGBANpT\n/TQDRJ2gpfu3cKn2I1Pft/smNCvSl2HMvKNeR6x1+wq4r4p+njvHOesS8gDa9Z1n\nZZIb2F5aVUfh9e6BL6zS12wa1UPsaebfVUvpQZnEXw5trPlWqcrva7ZbS6EUehu0\ntbrU80nCJhWleNYjf9AogqFEoVdL/PSqAA0YXzH/AoGBAMlM6Fikq7cmzbusxx2f\n08WXp5JO4iiEN1U3izRv8acU6gtxVKAhKc7jNNTQRLTCK1TYFabaMOqYL0Ljl9ns\njKOyZgtKJEKH6RlhHwAgQaa7BhFii5gFSn7Z3++G28HejRREjMADZd8v2do8jLO2\nsCxnFxskcgZlOoQ29JWow6Xk\n-----END PRIVATE KEY-----\n",
+  "client_email": "calendar1@vocal-generator-361800.iam.gserviceaccount.com",
+  "client_id": "113071676016471454318",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/calendar1%40vocal-generator-361800.iam.gserviceaccount.com"
+}
