@@ -63,11 +63,30 @@
 		-webkit-box-shadow: 0 0 8px #D0D0D0;
 	}
 	</style>
+	<script>
+		var calendario;
+		$(document).ready(function () {
+					//Obtener calendario evento del dia ajax
+					console.log("hola0");                       
+
+					$.ajax({
+                        async: false,
+                        url: "<?=base_url();?>GoogleCalendar/getEvents",
+                        success: function (data, status, xhr) {
+                            calendario = $.parseJSON(data);
+							console.log(calendario);     
+							console.log("hola");                       
+                        }
+                    });      
+
+		});
+	</script>	
+
 </head>
 <body>
 
 <div id="container">
-	<h1>Welcome to CodeIgniter!</h1>
+	<h1>Hola mundo!</h1>
 
 	<div id="body">
 		<p>The page you are looking at is being generated dynamically by CodeIgniter.</p>

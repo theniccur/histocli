@@ -1,15 +1,5 @@
 <?php
 
-/* * ***
- * Version: 1.0.0
- *
- * Description of Google Calendar Controller
- *
- * @author TechArise Team
- *
- * @email  info@techarise.com
- *
- * *** */
 if (!defined('BASEPATH'))
     exit('No direct script access allowed');
 
@@ -26,8 +16,7 @@ class GoogleCalendar extends CI_Controller {
     public function index() { 
         if (!$this->isLogin()) {
             $this->session->sess_destroy();    
-            //redirect('gc/auth/login');
-            header("Location: gc/auth/login");
+            redirect('gc/auth/login');
         } else {
             $data = array();
             $data['metaDescription'] = 'Google Calendar';
@@ -42,8 +31,7 @@ class GoogleCalendar extends CI_Controller {
     public function getCalendar() { 
         if (!$this->isLogin()) {
             $this->session->sess_destroy();    
-            //redirect('gc/auth/login');
-            header("Location: gc/auth/login");
+            redirect('gc/auth/login');
         } else {     
             $data = array();
             $curentDate = date('Y-m-d', time());
@@ -77,7 +65,7 @@ class GoogleCalendar extends CI_Controller {
             $googleEventArr = array();
             $calendarData = array();
 
-            $eventData = $this->getEvents('primary', $start, $end, 40);    
+            $eventData = $this->getEvents('8apa2ir9806bl3bttn4cs3p33c@group.calendar.google.com', $start, $end, 40);    
             
             foreach ($eventData as $element) {
                 $googleEventArr[ltrim(date('d', strtotime($element['start_date'])), 0)] = '<a data-google_event="' . ltrim(date('Y-m-d', strtotime($element['start_date'])), 0) . '" href="#" data-caltoggle="tooltip" data-placement="bottom" title="Google Events" class="small google-event" data-toggle="modal" data-target="#google-cal-data"><i class="fa fa-fw fa-circle text-primary"></i></a>';            
@@ -165,15 +153,15 @@ class GoogleCalendar extends CI_Controller {
     // login method
     public function login() {  
     if ($this->session->userdata('is_authenticate_user') == TRUE) {
-            //redirect('gc/auth/index');
-            header("Location: gc/auth/login");
+            redirect('gc/auth/index');
         } else {        
             $data = array();
             $data['metaDescription'] = 'Google Plus Login';
             $data['metaKeywords'] = 'Google Plus Login';
             $data['title'] = "Google Plus Login - TechArise";
             $data['breadcrumbs'] = array('Google Plus Login' => '#');
-            $data['loginUrl'] = $this->loginUrl();
+            // $data['loginUrl'] = $this->loginUrl();
+            $data['loginUrl'] = "http://localhost/histocli/gc/auth/oauth";
             $this->load->view('google-calendar/login', $data);
         }
     }
@@ -214,7 +202,7 @@ class GoogleCalendar extends CI_Controller {
         return $this->googleapi->getUser();
     }
     // get Events
-    public function getEvents($calendarId = 'primary', $timeMin = false, $timeMax = false, $maxResults = 10) {
+    public function getEvents($calendarId = '8apa2ir9806bl3bttn4cs3p33c@group.calendar.google.com', $timeMin = false, $timeMax = false, $maxResults = 10) {
         if ( ! $timeMin) {
             $timeMin = date("c", strtotime(date('Y-m-d ').' 00:00:00'));
 
@@ -282,7 +270,7 @@ class GoogleCalendar extends CI_Controller {
             redirect(base_url(), 'refresh');
         } else {
             $json = array();
-            $calendarId = 'primary';
+            $calendarId = '8apa2ir9806bl3bttn4cs3p33c@group.calendar.google.com';
             $post = $this->input->post();
             if(empty(trim($post['summary']))){
                 $json['error']['summary'] = 'Please enter summary';
@@ -334,9 +322,9 @@ class GoogleCalendar extends CI_Controller {
                     'dateTime' => $data['start'],
                     'timeZone' => 'Asia/Kolkata',
                 ),
-                'attendees'   => array(
-                    array('email' => 'info@techarise.com'),
-                ),
+                // 'attendees'   => array(
+                //     array('email' => 'info@techarise.com'),
+                // ),
             )
         );
         return $this->calendarapi->events->insert($calendarId, $event);
@@ -352,7 +340,7 @@ class GoogleCalendar extends CI_Controller {
             $google_event_date = $this->input->post('google_event_date');
             $start = date($google_event_date).' 00:00:00';
             $end = date($google_event_date).' 23:59:59';
-            $eventData = $this->getEvents('primary', $start, $end, null);   
+            $eventData = $this->getEvents('8apa2ir9806bl3bttn4cs3p33c@group.calendar.google.com', $start, $end, null);   
             /*echo "<pre>";
             print_r($eventData);die; */         
             $json['eventData'] = $eventData;

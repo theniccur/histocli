@@ -9,7 +9,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <meta name="description" content="">
   <meta name="author" content="">
 
-  <title><?php print $title; ?></title>
+  <title><?php echo $title; ?></title>
+  <link rel="icon" type="image/ico" href="http://localhost/histocli/assets/images/favicon.ico">
   <!-- Bootstrap core CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css" />
   <!-- Custom fonts for this template -->
@@ -17,7 +18,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.4.1/css/simple-line-icons.css" />
   <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">
   <!-- Custom styles for this template -->
-
+  <link href="http://localhost/histocli/assets/css/style.css" rel="stylesheet">
 </head>
 <body>
   <!-- Navigation -->

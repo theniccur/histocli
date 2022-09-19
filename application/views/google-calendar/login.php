@@ -5,10 +5,9 @@
       <div class="pb-2 mt-4 mb-2 border-bottom">
         <h2>Integrate Google Calendar API with Codeigniter Calendar Library</h2>
       </div> 
-      <form action="http://localhost/histocli/gc/auth/doLogin" class="remember-login-frm" id="remember-login-frm" method="post" accept-charset="utf-8" enctype="multipart/form-data">
+      <form action="http://localhost/histocli/GoogleCalendar/auth/doLogin" class="remember-login-frm" id="remember-login-frm" method="post" accept-charset="utf-8" enctype="multipart/form-data">
       <div class="row justify-content-center">
 		<div class="col-12 col-md-8 col-lg-6 pb-5">
-		<div class="row">error validate login</div>
         <!--Form with header-->
             <div class="card border-info rounded-0">
                 <div class="card-header p-0">

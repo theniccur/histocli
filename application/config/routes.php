@@ -41,7 +41,7 @@
 $route['default_controller'] = "login";
 $route['404_override'] = 'main/en_construccion';
 
-$route['default_controller'] = 'GoogleCalendar/index';
+
 $route['gc/auth/index'] = 'GoogleCalendar/index';
 $route['gc/auth/login'] = 'GoogleCalendar/login';
 $route['gc/auth/oauth'] = 'GoogleCalendar/oauth';

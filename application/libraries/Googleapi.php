@@ -1,13 +1,4 @@
 <?php
-/**
- * @package Google API :  Google Client API
- *
- * @author TechArise Team
- *
- * @email  info@techarise.com
- *   
- * Description of Contact Controller
- */
 
 if (!defined('BASEPATH'))
     exit('No direct script access allowed');
@@ -19,7 +10,7 @@ class Googleapi
      */
     public function __construct() {        
         // load google client api 
-        require_once 'vendor/autoload.php';
+        require_once BASEPATH.'vendor/autoload.php';
         $this->client = new Google_Client();
         $this->client->setApplicationName('Calendar Api');
         $this->ci =& get_instance();

@@ -22,17 +22,25 @@ class Calendar extends CI_Controller {
          echo json_encode($resultado);
     }
     
-  function index()
+  // function index()
+  //   {
+	//     $data["idPaciente"] = 0;	
+	//     $profs = $this->Calendar_model->get_Prof();  
+	//     $data["profesionales"] = json_encode($profs);
+	//     $this->load->view('encabezado');
+	//     $this->load->view('calendar',$data);
+	//     //$this->load->view('calendar_responsive',$data);
+	//     //$this->load->view('pie');           
+  //   } 
+		
+    function index()
     {
-	    $data["idPaciente"] = 0;	
-	    $profs = $this->Calendar_model->get_Prof();  
-	    $data["profesionales"] = json_encode($profs);
+	  
 	    $this->load->view('encabezado');
-	    $this->load->view('calendar',$data);
+	    $this->load->view('welcome_message');
 	    //$this->load->view('calendar_responsive',$data);
 	    //$this->load->view('pie');           
     } 
-		
   function turno_paciente($idPaciente)
         {
 		$data["idPaciente"] = $idPaciente;
