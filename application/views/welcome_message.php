@@ -1,6 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+	
+<meta charset='utf-8' />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">	
+
+		<!-- Custom CSS -->
+                                
+		<link href="<?=base_url();?>css/encabezado.css" rel="stylesheet" type="text/css">
+
+		<link rel="stylesheet" href="<?=base_url();?>css/bootstrap.min.css" >
+		<link rel="stylesheet" href="<?=base_url();?>js/bootstrap3-dialog-master/dist/css/bootstrap-dialog.min.css" >
+			
+	        <link rel="stylesheet" href="<?=base_url();?>js/jqwidgets/styles/jqx.base.css" type="text/css" />
+		<link href="<?=base_url();?>js/jqwidgets/styles/jqx.bootstrap.css" rel="stylesheet"> 
+			
+		<!-- MetisMenu CSS -->
+		<link href="<?=base_url();?>css/metisMenu.min.css" rel="stylesheet" type="text/css">
+
+		<!-- Custom Fonts -->
+		<link rel="stylesheet" href="<?=base_url();?>css/font-awesome-4.5.0/css/font-awesome.css">
+		
+		<script type="text/javascript" src="<?=base_url();?>js/jquery-1.10.2.min.js"></script> 
+
+		<!-- Bootstrap Core JavaScript -->
+		<script type="text/javascript" src="<?=base_url();?>js/bootstrap.min.js"></script> 
+		<script type="text/javascript" src="<?=base_url();?>js/bootstrap3-dialog-master/dist/js/bootstrap-dialog.min.js"></script> 
+		<script type="text/javascript" src="<?=base_url();?>js/metisMenu.min.js"></script>
+	    <script type="text/javascript" src="<?=base_url();?>js/sb-admin-2.js"></script>
+		
+	 	<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxcore.js"></script>
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxdata.js"></script>
+    	<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxscrollbar.js"></script>
+		<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxtree.js"></script>
+    	<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxbuttons.js"></script>
+    	<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxpanel.js"></script>  
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxlistbox.js"></script>
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxradiobutton.js"></script>
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxwindow.js"></script>      
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxtabs.js"></script>     			
+    	<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxdropdownlist.js"></script>
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxinput.js"></script>
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxnumberinput.js"></script>
+    	<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxtooltip.js"></script>       
+    	<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxdatetimeinput.js"></script> 
+    	<script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxcalendar.js"></script> 
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/globalization/globalize.js"></script>
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxrangeselector.js"></script>
+        <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxvalidator.js"></script>
+	
+	<!-- bootstrap-select https://silviomoreto.github.io/bootstrap-select/ -->
+	<!-- Latest compiled and minified CSS -->
+	<link rel="stylesheet" href="<?=base_url();?>js/bootstrap-select-1.12.4/dist/css/bootstrap-select.css">
+
+	<!-- Latest compiled and minified JavaScript -->
+	<script src="<?=base_url();?>js/bootstrap-select-1.12.4/js/bootstrap-select.js"></script>
+
+    
 	<meta charset="utf-8">
 	<title>Welcome to CodeIgniter</title>
 
@@ -63,6 +120,22 @@
 		-webkit-box-shadow: 0 0 8px #D0D0D0;
 	}
 	</style>
+		
+	<script type="text/javascript"> 
+		var calendario;
+		$(document).ready(function () {
+			$.ajax({
+                        async: false,
+                        url: "http://localhost/histocli/pruebas/getEvents",
+                        success: function (data, status, xhr) {
+                            calendario = $.parseJSON(data);  
+							console.log(calendario);                          
+                        }
+                    });     
+		});
+
+	</script>
+
 </head>
 <body>
 

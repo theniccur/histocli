@@ -2,6 +2,22 @@
 
 class Welcome extends CI_Controller {
 
+    function __construct() 
+    {
+		parent::__construct();		
+		$this->load->library('session');				
+		$this->load->helper('url');
+    //  $this->load->library('googleapi');
+    //  $this->calendarapi = new Google_Service_Calendar($this->googleapi->client());
+    
+		$user_logged = $this->session->userdata("usuario");
+		if (isset($user_logged) and $user_logged!='') {							
+		} else {
+			redirect("login");
+		}
+		
+    }
+
 	/**
 	 * Index Page for this controller.
 	 *
