@@ -28,6 +28,23 @@ class Pruebas extends CI_Controller {
 }
     
     /*-------------------------------------------------------------------*/
+    public function oauth() {
+        $code = $this->input->get('code', true);
+
+        $this->oauthLogin($code);
+        redirect('http://localhost/histocli/main');
+    }
+    public function oauthLogin($code) {
+        $login =$this->google_client->authenticate($code);
+
+        if ($login) {
+            $token =$this->google_client->getAccessToken();
+            $this->session->set_userdata('google_calendar_access_token', $token);
+            $this->session->set_userdata('is_authenticate_user', TRUE);
+
+            return true;
+        }
+    }
 
     function login()
     {
@@ -36,8 +53,9 @@ class Pruebas extends CI_Controller {
    
      $this->google_client->setClientSecret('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'); //Define your Client Secret Key
    
-     $this->google_client->setRedirectUri('http://localhost/histocli/main'); //Define your Redirect Uri
-   
+     //$this->google_client->setRedirectUri('http://localhost/histocli/main'); //Define your Redirect Uri
+     $this->google_client->setRedirectUri('http://localhost/histocli/pruebas/oauth'); //Define your Redirect Uri
+
      $this->google_client->addScope('email');
    
      $this->google_client->addScope('profile');
@@ -79,6 +97,7 @@ class Pruebas extends CI_Controller {
       $login_button = '<a href="'.$this->google_client->createAuthUrl().'"><img src="'.base_url().'asset/sign-in-with-google.png" /></a>';
       $data['login_button'] = $login_button;
       $this->load->view('google_login', $data);
+
      }
      else
      {
@@ -106,10 +125,7 @@ class Pruebas extends CI_Controller {
         $calendarId = '8apa2ir9806bl3bttn4cs3p33c@group.calendar.google.com';
         $timeMin = date("c", strtotime(date('Y-m-d ').' 00:00:00'));
         $timeMax = date("c", strtotime(date('Y-m-d ').' 23:59:59'));
-echo '<pre>';
-// //         //print_r($token);        
-var_dump($timeMax);
-exit;
+
         $optParams = array(
             'maxResults'   => 10,
             'orderBy'      => 'startTime',
@@ -198,8 +214,11 @@ exit;
 //        exit;	 
        
         $this->google_client->setApplicationName("Calendario_Histocli");
-        $token = $this->google_client->fetchAccessTokenWithAuthCode('507452867839-kh32ok72c1d8gj249su9r7t5s1h5qpg5.apps.googleusercontent.com');
-        $this->google_client->setAccessToken($token);
+       // $token = $this->google_client->fetchAccessTokenWithAuthCode('507452867839-kh32ok72c1d8gj249su9r7t5s1h5qpg5.apps.googleusercontent.com');
+       // $token = $this->google_client->getAccessToken();
+	
+
+        //$this->google_client->setAccessToken($token);
         //$google_service = new Google\Service\Oauth2($google_client);
         $google_service = new Google\Service\Calendar($this->google_client);
 
