@@ -51,45 +51,45 @@ class Pruebas extends CI_Controller {
    
      $this->google_client->setClientId('507452867839-kh32ok72c1d8gj249su9r7t5s1h5qpg5.apps.googleusercontent.com'); //Define your ClientID
    
-     $this->google_client->setClientSecret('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'); //Define your Client Secret Key
+     $this->google_client->setClientSecret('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'); //Define your Client Secret Key
    
      //$this->google_client->setRedirectUri('http://localhost/histocli/main'); //Define your Redirect Uri
-     $this->google_client->setRedirectUri('http://localhost/histocli/pruebas/oauth'); //Define your Redirect Uri
+     $this->google_client->setRedirectUri('http://localhost/histocli/pruebas/login'); //Define your Redirect Uri
 
      $this->google_client->addScope('email');
    
      $this->google_client->addScope('profile');
      
    
-    //  if(isset($_GET["code"]))
-    //  {
-    //   $token = $this->google_client->fetchAccessTokenWithAuthCode($_GET["code"]);
+     if(isset($_GET["code"]))
+     {
+      $token = $this->google_client->fetchAccessTokenWithAuthCode($_GET["code"]);
+
+      if(!isset($token["error"]))
+      {
+       $this->google_client->setAccessToken($token['access_token']);
    
-    //   if(!isset($token["error"]))
-    //   {
-    //    $this->google_client->setAccessToken($token['access_token']);
+       $this->session->set_userdata('access_token', $token['access_token']);
    
-    //    $this->session->set_userdata('access_token', $token['access_token']);
+       $google_service = new Google\Service\Oauth2($this->google_client);
    
-    //    $google_service = new Google\Service\Oauth2($this->google_client);
+       $data = $google_service->userinfo->get();
    
-    //    $data = $google_service->userinfo->get();
+       $current_datetime = date('Y-m-d H:i:s');
    
-    //    $current_datetime = date('Y-m-d H:i:s');
+               //insert data
+        $user_data = array(
+         'login_oauth_uid' => $data['id'],
+         'first_name'  => $data['given_name'],
+         'last_name'   => $data['family_name'],
+         'email_address'  => $data['email'],
+         'profile_picture' => $data['picture'],
+         'created_at'  => $current_datetime
+        );
    
-    //            //insert data
-    //     $user_data = array(
-    //      'login_oauth_uid' => $data['id'],
-    //      'first_name'  => $data['given_name'],
-    //      'last_name'   => $data['family_name'],
-    //      'email_address'  => $data['email'],
-    //      'profile_picture' => $data['picture'],
-    //      'created_at'  => $current_datetime
-    //     );
-   
-    //    $this->session->set_userdata('user_data', $user_data);
-    //   }
-    //  }
+       $this->session->set_userdata('user_data', $user_data);
+      }
+     }
      $login_button = '';
      $data['login_button'] = $login_button;
      if(!$this->session->userdata('access_token'))
@@ -208,18 +208,16 @@ class Pruebas extends CI_Controller {
         );
 
 
-//  echo '<pre>';
-// //         //print_r($token);        
-//         var_dump($this->session->userdata('access_token'));
-//        exit;	 
-       
+
+       $token = $this->session->userdata('access_token');
+echo '<pre>';
+//         //print_r($token);        
+var_dump($token);
+exit;	 
         $this->google_client->setApplicationName("Calendario_Histocli");
-       // $token = $this->google_client->fetchAccessTokenWithAuthCode('507452867839-kh32ok72c1d8gj249su9r7t5s1h5qpg5.apps.googleusercontent.com');
-       // $token = $this->google_client->getAccessToken();
-	
+
 
         //$this->google_client->setAccessToken($token);
-        //$google_service = new Google\Service\Oauth2($google_client);
         $google_service = new Google\Service\Calendar($this->google_client);
 
        // $results = $google_service->events->listEvents($calendarId, $optParams);
