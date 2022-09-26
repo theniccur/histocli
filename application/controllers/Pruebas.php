@@ -39,7 +39,7 @@ class Pruebas extends CI_Controller {
 
         if ($login) {
             $token =$this->google_client->getAccessToken();
-            $this->session->set_userdata('google_calendar_access_token', $token);
+            $this->session->set_userdata('access_token', $token);
             $this->session->set_userdata('is_authenticate_user', TRUE);
 
             return true;
@@ -55,9 +55,8 @@ class Pruebas extends CI_Controller {
    
      //$this->google_client->setRedirectUri('http://localhost/histocli/main'); //Define your Redirect Uri
      $this->google_client->setRedirectUri('http://localhost/histocli/pruebas/login'); //Define your Redirect Uri
-
-     $this->google_client->addScope('email');
-   
+     $this->client->addScope(Google\Service\Calendar::CALENDAR);
+     $this->google_client->addScope('email');   
      $this->google_client->addScope('profile');
      
    
@@ -209,19 +208,12 @@ class Pruebas extends CI_Controller {
 
 
 
-       $token = $this->session->userdata('access_token');
-echo '<pre>';
-//         //print_r($token);        
-var_dump($token);
-exit;	 
+        $token = $this->session->userdata('access_token');
+        $this->google_client->setAccessToken($token);
         $this->google_client->setApplicationName("Calendario_Histocli");
-
-
-        //$this->google_client->setAccessToken($token);
         $google_service = new Google\Service\Calendar($this->google_client);
 
        // $results = $google_service->events->listEvents($calendarId, $optParams);
-
 
         $event = $google_service->events->insert($calendarId, $event);
        // printf('Event created: %s\n', $event->htmlLink);
