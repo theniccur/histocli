@@ -28,23 +28,23 @@ class Pruebas extends CI_Controller {
 }
     
     /*-------------------------------------------------------------------*/
-    public function oauth() {
-        $code = $this->input->get('code', true);
+    // public function oauth() {
+    //     $code = $this->input->get('code', true);
 
-        $this->oauthLogin($code);
-        redirect('http://localhost/histocli/main');
-    }
-    public function oauthLogin($code) {
-        $login =$this->google_client->authenticate($code);
+    //     $this->oauthLogin($code);
+    //     redirect('http://localhost/histocli/main');
+    // }
+    // public function oauthLogin($code) {
+    //     $login =$this->google_client->authenticate($code);
 
-        if ($login) {
-            $token =$this->google_client->getAccessToken();
-            $this->session->set_userdata('access_token', $token);
-            $this->session->set_userdata('is_authenticate_user', TRUE);
+    //     if ($login) {
+    //         $token =$this->google_client->getAccessToken();
+    //         $this->session->set_userdata('access_token', $token);
+    //         $this->session->set_userdata('is_authenticate_user', TRUE);
 
-            return true;
-        }
-    }
+    //         return true;
+    //     }
+    // }
 
     function login()
     {
@@ -55,7 +55,7 @@ class Pruebas extends CI_Controller {
    
      //$this->google_client->setRedirectUri('http://localhost/histocli/main'); //Define your Redirect Uri
      $this->google_client->setRedirectUri('http://localhost/histocli/pruebas/login'); //Define your Redirect Uri
-     $this->client->addScope(Google\Service\Calendar::CALENDAR);
+     $this->google_client->addScope(Google\Service\Calendar::CALENDAR);
      $this->google_client->addScope('email');   
      $this->google_client->addScope('profile');
      
@@ -87,6 +87,7 @@ class Pruebas extends CI_Controller {
         );
    
        $this->session->set_userdata('user_data', $user_data);
+       redirect('http://localhost/histocli/main');
       }
      }
      $login_button = '';
@@ -209,6 +210,10 @@ class Pruebas extends CI_Controller {
 
 
         $token = $this->session->userdata('access_token');
+echo '<pre>';
+// //         //print_r($token);        
+var_dump($token);
+exit;
         $this->google_client->setAccessToken($token);
         $this->google_client->setApplicationName("Calendario_Histocli");
         $google_service = new Google\Service\Calendar($this->google_client);
