@@ -101,7 +101,9 @@ class Pruebas extends CI_Controller {
      }
      else
      {
-      $this->load->view('google_login', $data);
+      //$this->load->view('google_login', $data);
+      redirect('http://localhost/histocli/main');
+
      }
     }
    
@@ -117,17 +119,19 @@ class Pruebas extends CI_Controller {
 
     /***----------------------------------------------------------------- */
     function calendar(){
-        $apiKey = $this->getApiKey();
-
-        $this->google_client->setDeveloperKey($apiKey);        
+        $token = $this->session->userdata('access_token');
+        $this->google_client->setAccessToken($token);
+        $this->google_client->setApplicationName("Calendario_Histocli");   
         $google_service = new Google\Service\Calendar($this->google_client);
        
-        $calendarId = '8apa2ir9806bl3bttn4cs3p33c@group.calendar.google.com';
+        $calendarId = 'amh4ibgjt09q6tq8f9tamkuais@group.calendar.google.com';
         $timeMin = date("c", strtotime(date('Y-m-d ').' 00:00:00'));
         $timeMax = date("c", strtotime(date('Y-m-d ').' 23:59:59'));
-
+        echo '<pre>';
+        // //         //print_r($token);        
+        var_dump($timeMax);
         $optParams = array(
-            'maxResults'   => 10,
+            'maxResults'   => 50,
             'orderBy'      => 'startTime',
             'singleEvents' => true,
             'timeMin'      => $timeMin,
@@ -136,8 +140,144 @@ class Pruebas extends CI_Controller {
         );
 
         $events = $google_service->events->listEvents($calendarId, $optParams);
+        echo '<pre>';
+        // //         //print_r($token);        
+        var_dump($events);
+        exit;
+                
+    }
+    function calendar2(){
+        try{
+
+            $token = $this->session->userdata('access_token');
+            $this->google_client->setAccessToken($token);
+            $this->google_client->setApplicationName("Calendario_Histocli");   
+            $service = new Google\Service\Calendar($this->google_client);
+
+            // Do stuff with the $service object
+            $calendarList = $service->calendarList->listCalendarList();
+
+            while(true) {
+                foreach ($calendarList->getItems() as $calendarListEntry) {
+                    echo $calendarListEntry->getSummary();
+                }
+                $pageToken = $calendarList->getNextPageToken();
+                if ($pageToken) {
+                    $optParams = array('pageToken' => $pageToken);
+                    $calendarList = $service->calendarList->listCalendarList($optParams);
+                } else {
+                    break;
+                }
+            }
+        } 
+        catch (Google\Exception $e) {
+                echo "Caught Google_ClientException:";
+                print_r($e);
+        }
+        catch (Google\Service\Exception $e) {
+                echo "Caught Google_ServiceException:";
+        }
+    }
+    function editar(){
+        $token = $this->session->userdata('access_token');
+        $this->google_client->setAccessToken($token);
+        $this->google_client->setApplicationName("Calendario_Histocli");   
+        $service = new Google\Service\Calendar($this->google_client);
+
+        $calendarId = 'primary';
+        $eventId = '0aa2l2fe0jd5eramus6ajrbk1r';
+
+        $event = $service->events->get($calendarId, $eventId);
+        $event->setSummary('Prueba 1');
+        $descripcion = $event->getDescription();
+        $event->setDescription('agrego algo nuevo '.$descripcion);
 
 
+        $updatedEvent = $service->events->update('primary', $event->getId(), $event);
+        echo $updatedEvent->getUpdated();
+
+    }
+    function hoy() { //$calendarId, $timeMin = false, $timeMax = false, $maxResults = 100){
+        try{
+            $timeMin = false;
+            $timeMax = false;
+            $maxResults = 100;
+
+            $token = $this->session->userdata('access_token');
+            $this->google_client->setAccessToken($token);
+            $this->google_client->setApplicationName("Calendario_Histocli");   
+            $service = new Google\Service\Calendar($this->google_client);
+
+            $calendarId = 'primary';
+
+            // Do stuff with the $service object
+            if ( ! $timeMin) {
+                $timeMin = date("c", strtotime(date('Y-m-d ').' 00:00:00'));
+    
+            } else {
+                $timeMin = date("c", strtotime($timeMin));
+            }
+    
+            if ( ! $timeMax) {
+                $timeMax = date("c", strtotime(date('Y-m-d ').' 23:59:59'));
+            } else {  
+                $timeMax = date("c", strtotime($timeMax));
+    
+            }
+            $optParams = array(
+                'maxResults'   => $maxResults,
+                'orderBy'      => 'startTime',
+                'singleEvents' => true,
+                'timeMin'      => $timeMin,
+                'timeMax'      => $timeMax,
+                'timeZone'     => 'Asia/Kolkata',
+            );
+    
+            $results = $service->events->listEvents($calendarId, $optParams);
+           
+            $data = array();
+           // $creator = new Google_Service_Calendar_EventCreator();
+            foreach ($results->getItems() as $item) {
+    
+                if(!empty($item->getStart()->date) && !empty($item->getEnd()->date)) {
+                    $startDate = date('d-m-Y H:i', strtotime($item->getStart()->date));
+                    $endDate = date('d-m-Y H:i', strtotime($item->getEnd()->date));
+                } else {
+                    $startDate = date('d-m-Y H:i', strtotime($item->getEnd()->dateTime));
+                    $endDate = date('d-m-Y H:i', strtotime($item->getEnd()->dateTime));
+                }
+                
+                $created = date('d-m-Y H:i', strtotime($item->getCreated()));
+                $updated = date('d-m-Y H:i', strtotime($item->getUpdated()));
+                
+                array_push(
+                    $data,
+                    array(
+                        'id'          => $item->getId(),
+                        'summary'     => trim($item->getSummary()),
+                        'description' => trim($item->getDescription()),
+                        'creator'     => $item->getCreator()->getEmail(),
+                        'organizer'     => $item->getOrganizer()->getEmail(),
+                        'creatorDisplayName'     => $item->getCreator()->getDisplayName(),
+                        'organizerDisplayName'     => $item->getOrganizer()->getDisplayName(),
+                        'created'         => $created,
+                        'updated'       => $updated,
+                        'start_date'       => $startDate,
+                        'end_date'         => $endDate,
+                        'status'          => $item->getStatus(),
+                    )
+                );
+            }
+            //return $data;
+            echo json_encode($data);
+        } 
+        catch (Google\Exception $e) {
+                echo "Caught Google_ClientException:";
+                print_r($e);
+        }
+        catch (Google\Service\Exception $e) {
+                echo "Caught Google_ServiceException:";
+        }
     }
 
     function books(){
@@ -210,15 +350,14 @@ class Pruebas extends CI_Controller {
 
 
         $token = $this->session->userdata('access_token');
-echo '<pre>';
-// //         //print_r($token);        
-var_dump($token);
-exit;
+        
         $this->google_client->setAccessToken($token);
         $this->google_client->setApplicationName("Calendario_Histocli");
+        //$google_service = new Google\Service\Oauth2($this->google_client);
+
         $google_service = new Google\Service\Calendar($this->google_client);
 
-       // $results = $google_service->events->listEvents($calendarId, $optParams);
+       $results = $google_service->events->listEvents($calendarId, $optParams);
 
         $event = $google_service->events->insert($calendarId, $event);
        // printf('Event created: %s\n', $event->htmlLink);
