@@ -1,7 +1,7 @@
 <html>
  <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <title>Login with Google in Codeigniter</title>
+  <title>Google login</title>
   <meta content='width=device-width, initial-scale=1, maximum-scale=1' name='viewport'/>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
@@ -11,7 +11,7 @@
  <body>
   <div class="container">
    <br />
-   <h2 align="center">Login using Google Account with Codeigniter</h2>
+   <h4 align="center">Debe dar acceso a google para completar el login</h4>
    <br />
    <div class="panel panel-default">
    <?php

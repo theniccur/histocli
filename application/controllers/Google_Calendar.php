@@ -1,6 +1,6 @@
 <?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 
-class Pruebas extends CI_Controller {
+class Google_Calendar extends CI_Controller {
     
     function __construct() 
     {
@@ -54,10 +54,10 @@ class Pruebas extends CI_Controller {
      $this->google_client->setClientSecret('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'); //Define your Client Secret Key
    
      //$this->google_client->setRedirectUri('http://localhost/histocli/main'); //Define your Redirect Uri
-     $this->google_client->setRedirectUri('http://localhost/histocli/pruebas/login'); //Define your Redirect Uri
+     $this->google_client->setRedirectUri(base_url().'Google_Calendar/login'); //Define your Redirect Uri
      $this->google_client->addScope(Google\Service\Calendar::CALENDAR);
-     $this->google_client->addScope('email');   
-     $this->google_client->addScope('profile');
+     //$this->google_client->addScope('email');   
+     //$this->google_client->addScope('profile');
      
    
      if(isset($_GET["code"]))
@@ -87,14 +87,14 @@ class Pruebas extends CI_Controller {
         );
    
        $this->session->set_userdata('user_data', $user_data);
-       redirect('http://localhost/histocli/main');
+       redirect(base_url().'main');
       }
      }
      $login_button = '';
      $data['login_button'] = $login_button;
      if(!$this->session->userdata('access_token'))
      {
-      $login_button = '<a href="'.$this->google_client->createAuthUrl().'"><img src="'.base_url().'asset/sign-in-with-google.png" /></a>';
+      $login_button = '<a href="'.$this->google_client->createAuthUrl().'"><img src="'.base_url().'img/google_login.jpg" /></a>';
       $data['login_button'] = $login_button;
       $this->load->view('google_login', $data);
 
@@ -102,7 +102,7 @@ class Pruebas extends CI_Controller {
      else
      {
       //$this->load->view('google_login', $data);
-      redirect('http://localhost/histocli/main');
+      redirect(base_url().'main');
 
      }
     }
@@ -185,12 +185,12 @@ class Pruebas extends CI_Controller {
         $service = new Google\Service\Calendar($this->google_client);
 
         $calendarId = 'primary';
-        $eventId = '0aa2l2fe0jd5eramus6ajrbk1r';
+        $eventId = '0u0rr66c3ccnv7m6nsqm45csmr_20220927T120000Z';
 
         $event = $service->events->get($calendarId, $eventId);
-        $event->setSummary('Prueba 1');
+       // $event->setSummary('Prueba 1');
         $descripcion = $event->getDescription();
-        $event->setDescription('agrego algo nuevo '.$descripcion);
+        $event->setDescription('Lucy'.$descripcion);
 
 
         $updatedEvent = $service->events->update('primary', $event->getId(), $event);

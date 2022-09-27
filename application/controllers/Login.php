@@ -9,7 +9,13 @@ class Login extends CI_Controller{
 		//$this->output->enable_profiler(TRUE);			
 		$this->load->library('session');				
 		$this->load->helper('url');
-                
+        require_once BASEPATH.'../vendor/autoload.php';
+        $this->google_client = new Google\Client();
+        $this->google_client->setClientId('507452867839-kh32ok72c1d8gj249su9r7t5s1h5qpg5.apps.googleusercontent.com'); //Define your ClientID
+        $this->google_client->setClientSecret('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'); //Define your Client Secret Key
+        $this->google_client->setRedirectUri(base_url().'Google_Calendar/login'); //Define your Redirect Uri
+        $this->google_client->addScope(Google\Service\Calendar::CALENDAR);
+    
     }
 	
     function index()
@@ -70,12 +76,14 @@ class Login extends CI_Controller{
 	// Función logout. Elimina las variables de sesión y redirige al controlador principal
     function logout()
     {
-		// creamos un array con las variables de sesión en blanco
-		//$datasession = array('usuario' => '','id_usuario' => '', 'id_empresa' => '', 'x_usuario'=>'', 'x_clave'=>'', 'c_empresa' =>'');
-          // y eliminamos la sesión
-          //$this->session->unset_userdata($datasession);
-		  $this->session->sess_destroy();
-		  redirect("login");
+		$token = $this->session->userdata('access_token');
+		$this->google_client->setAccessToken($token);
+
+		$this->google_client->revokeToken();
+        $this->session->unset_userdata('access_token');
+       
+		$this->session->sess_destroy();
+		redirect("login");
 		  
 	}
 

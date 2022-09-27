@@ -161,7 +161,7 @@
 								});
 							
 							} else {
-                                window.location.href = "<?php echo base_url().'main';?>";	
+                                window.location.href = "<?php echo base_url().'Google_Calendar/login';?>";	
 							}
 						}
 					},
