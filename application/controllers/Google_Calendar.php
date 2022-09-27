@@ -15,6 +15,10 @@ class Google_Calendar extends CI_Controller {
 		}
         require_once BASEPATH.'../vendor/autoload.php';
         $this->google_client = new Google\Client();
+        $this->google_client->setClientId('507452867839-kh32ok72c1d8gj249su9r7t5s1h5qpg5.apps.googleusercontent.com'); //Define your ClientID
+        $this->google_client->setClientSecret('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'); //Define your Client Secret Key
+        $this->google_client->setRedirectUri(base_url().'Google_Calendar/login'); //Define your Redirect Uri
+        $this->google_client->addScope(Google\Service\Calendar::CALENDAR);
 
     }
  
@@ -48,17 +52,6 @@ class Google_Calendar extends CI_Controller {
 
     function login()
     {
-   
-     $this->google_client->setClientId('507452867839-kh32ok72c1d8gj249su9r7t5s1h5qpg5.apps.googleusercontent.com'); //Define your ClientID
-   
-     $this->google_client->setClientSecret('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'); //Define your Client Secret Key
-   
-     //$this->google_client->setRedirectUri('http://localhost/histocli/main'); //Define your Redirect Uri
-     $this->google_client->setRedirectUri(base_url().'Google_Calendar/login'); //Define your Redirect Uri
-     $this->google_client->addScope(Google\Service\Calendar::CALENDAR);
-     //$this->google_client->addScope('email');   
-     //$this->google_client->addScope('profile');
-     
    
      if(isset($_GET["code"]))
      {
