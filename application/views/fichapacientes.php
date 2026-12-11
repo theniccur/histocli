@@ -2,9 +2,11 @@
 <html>
 <head>
     <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/media/css/jquery.dataTables.css" >
-    <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/css/dataTables.responsive.css" >             	
+    <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/css/dataTables.responsive.css" >
+    <link rel="stylesheet" href="<?=base_url();?>js/DataTables-1.10.6/extensions/Scroller/css/dataTables.scroller.min.css" >             	
     
-    <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/media/js/jquery.dataTables.js"></script>
+    <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/media/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Scroller/js/dataTables.scroller.min.js"></script>
     <script type="text/javascript" src="<?=base_url();?>js/DataTables-1.10.6/extensions/Responsive/js/dataTables.responsive.min.js"></script>
 
     <script>
@@ -51,8 +53,11 @@
                     "searchPlaceholder": "Buscar..."													
                 },
                 "responsive": false,
-                "scrollY": 300,     
-                "paging": false,
+                "scrollY": 300,
+                // Solo se dibujan las filas visibles (antes se creaban ~15.000 nodos para 962 pacientes)
+                "deferRender": true,
+                "dom": "frtS", // S = Scroller (scroll virtual), sin paginador ni selector de cantidad
+                "paging": true,
                 "columns": [
                     {
                      "className": 'details-control',

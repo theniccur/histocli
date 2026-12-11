@@ -20,7 +20,7 @@ class Login extends CI_Controller{
 	
     function index()
 	{
-       // $this->load->view('encabezado');
+        //$this->load->view('encabezado');
 		//$this->load->view('login');
 		//$this->load->view('pie');
       
@@ -76,10 +76,15 @@ class Login extends CI_Controller{
 	// Función logout. Elimina las variables de sesión y redirige al controlador principal
     function logout()
     {
+		// Solo revoca el token si quedo alguno de cuando se usaba Google
 		$token = $this->session->userdata('access_token');
-		$this->google_client->setAccessToken($token);
-
-		$this->google_client->revokeToken();
+		if (!empty($token)) {
+			try {
+				$this->google_client->setAccessToken($token);
+				$this->google_client->revokeToken();
+			} catch (Exception $e) {
+			}
+		}
         $this->session->unset_userdata('access_token');
        
 		$this->session->sess_destroy();

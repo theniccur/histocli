@@ -50,12 +50,8 @@
         <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxrangeselector.js"></script>
         <script type="text/javascript" src="<?=base_url();?>js/jqwidgets/jqxvalidator.js"></script>
 	
-	<!-- bootstrap-select https://silviomoreto.github.io/bootstrap-select/ -->
-	<!-- Latest compiled and minified CSS -->
-	<link rel="stylesheet" href="<?=base_url();?>js/bootstrap-select-1.12.4/dist/css/bootstrap-select.css">
-
-	<!-- Latest compiled and minified JavaScript -->
-	<script src="<?=base_url();?>js/bootstrap-select-1.12.4/js/bootstrap-select.js"></script>
+	<!-- bootstrap-select 1.12.4 no está en el repo: la referencia daba 404 y un error JS en cada página.
+	     Las <select class="selectpicker"> funcionan como select comunes. -->
 
     
 </head>

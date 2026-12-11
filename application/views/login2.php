@@ -22,11 +22,7 @@
     <!-- MetisMenu CSS -->
     <link href="<?=base_url();?>css/metisMenu.min.css" rel="stylesheet" type="text/css">
 
-    <!-- Custom CSS -->
-    <link href="<?=base_url();?>css/sb-admin-2.css" rel="stylesheet" type="text/css">
 
-    <!-- Custom Fonts -->
-    <link href="<?=base_url();?>css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -161,7 +157,8 @@
 								});
 							
 							} else {
-                                window.location.href = "<?php echo base_url().'Google_Calendar/login';?>";	
+                                // Ya no se pide la conexion con Google: entra directo al sistema
+                                window.location.href = "<?php echo base_url().'main';?>";
 							}
 						}
 					},
